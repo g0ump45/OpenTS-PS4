@@ -1,0 +1,38 @@
+[
+  {
+    "path": "platform/launch/access.c",
+    "sha256": "0a87f0bdc73df0943a4d9fec67b272f1dd51aee5e31e71b3ab13e170438c4ece"
+  },
+  {
+    "path": "platform/launch/access.h",
+    "sha256": "a034c3dc126c454b0da19675469e4118333544dbe11bc085ba199d207b6f9544"
+  },
+  {
+    "path": "platform/launch/access_probe.c",
+    "sha256": "84eeb8644e283ed972168d767e2ce4b23af7151705c627ddcc35525abc7ccc9e"
+  },
+  {
+    "path": "platform/launch/access_screen.c",
+    "sha256": "abb6c66dfae8f23a01122d5abd1a0a7424e6c7ba48c8598a14bbfae724d414e0"
+  },
+  {
+    "path": "platform/launch/access_screen.h",
+    "sha256": "217dee2423c27019cb3e864716673ee87ef8ec209e93323bd63001148c2927fc"
+  },
+  {
+    "path": "platform/launch/path_glyphs.h",
+    "sha256": "bcf247e223cdbef4fb4422d59feafac1b44b8cdcd4d0ac70a788191edb224230"
+  },
+  {
+    "path": "platform/launch/goldhen/GoldHEN.h",
+    "sha256": "959a68ebc9b1fbb2e319d854a1679a603a427b69df0d07769b0f457952e16032"
+  },
+  {
+    "path": "platform/launch/goldhen/LICENSE",
+    "sha256": "fea871966de39ea6ef5ee584246bdbe60ef233f5847b9cf44edaf0b6cd798b42"
+  },
+  {
+    "path": "scripts/build-access-probe.sh",
+    "sha256": "f73d22ab910a5f4da0ec4ef49b1c187537b28abdecd94a4d4ae8abf792006944"
+  }
+]

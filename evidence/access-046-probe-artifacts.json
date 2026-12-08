@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40014",
+  "contentId": "IV0000-OTPS40014_00-OPENTSPS4ACCS001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/access-probe/probe.elf",
+      "bytes": 104960,
+      "sha256": "ca3e136b1e9e25e91ccff07d35600a0d8c09e850ce5df5e04aba29ff13351665"
+    },
+    {
+      "path": "build/access-probe/probe/probe.oelf",
+      "bytes": 108416,
+      "sha256": "647f9860c9fd82e2d44ab6216cfde617329dd5ba31a65c26d4a6d89b060798f1"
+    },
+    {
+      "path": "build/access-probe/probe/eboot.bin",
+      "bytes": 87744,
+      "sha256": "dd5c68b823f9a726405aa27e3f2ed00a35ad5bf4f7e1c38bdf82f29f145af7e5"
+    },
+    {
+      "path": "build/access-probe/probe/IV0000-OTPS40014_00-OPENTSPS4ACCS001.pkg",
+      "bytes": 6619136,
+      "sha256": "e0ad8f91ffe70e347aad8dde8a4f73ced7305b93e736e9125a004219cf256624"
+    }
+  ]
+}

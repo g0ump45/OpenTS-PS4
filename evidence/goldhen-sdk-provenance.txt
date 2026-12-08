@@ -1,0 +1,3 @@
+GoldHEN/GoldHEN_Plugins_SDK revision bcea3c7ef01dac6d7f9f49ebf9e90fe66d86f5f7
+Imported include/GoldHEN.h and LICENSE unchanged.
+Minimal syscall adapter follows source/Syscall.c and source/GoldHEN.c; only VERSION and JAILBREAK commands used.

@@ -1,4 +1,16 @@
-# OpenTS-PS4 - USB mount check 0.4.5
+# OpenTS-PS4 - GoldHEN USB access test 0.4.6
+
+The user's 0.4.5 photo shows `/` and `/data` open successfully, but `/mnt` and all sixteen candidate USB roots return `0x80020002`. Internal write/read-back succeed. The same FAT32 USB installs these packages successfully. This points to the app's filesystem view/access, rather than failure of console-wide USB detection.
+
+**USB Access Test 0.4.6** (`OTPS40014`) checks the existing GoldHEN SDK service and, when `/mnt` is inaccessible and a recognized API version is reported, requests GoldHEN's current-process access setup. It displays `/mnt` before/after, API/request return codes and the USB directory/write table. This is an actual access-request candidate; success on the user's console is not yet established.
+
+Install `OpenTS-PS4-0.4.6-usb-access-test.pkg` with USB connected; no game data is needed. Close through the PS menu. [Scope, instructions and validation](docs/ACCESS-046-RELEASE-NOTES.md).
+
+The call uses the existing installed GoldHEN session and changes the calling process's runtime credentials/filesystem view if granted. It does not install another exploit, patch firmware, update GoldHEN, change persistent console settings, read/write other processes, mount drives or reformat storage. Original builds and source are retained privately.
+
+---
+
+## Historical USB mount check 0.4.5
 
 **Confirmed by the user's photograph:** USB Results Screen 0.4.4 displayed on PS4 Pro / 11.00 / GoldHEN 2.4b18.9. Internal write, read-back and fsync succeeded. All four USB0/USB1 file opens returned `0x80020002`. The user confirms a FAT32 USB was connected throughout and that the PKG was installed from this same USB. The console can read the drive; access from the app remains unresolved. No full-engine, SDL, pad or audio success is claimed.
 

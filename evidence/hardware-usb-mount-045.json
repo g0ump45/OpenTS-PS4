@@ -1,0 +1,38 @@
+{
+  "evidence": "User-supplied 0.4.5 photograph; original image not uploaded",
+  "testedBy": "user",
+  "model": "PS4 Pro",
+  "firmware": "11.00",
+  "goldhen": "2.4b18.9",
+  "usbFormatReported": "FAT32",
+  "packageInstalledFromSameUsbReported": true,
+  "screenDisplayed": true,
+  "destination": "/data/opents-ps4/user/launch-probe.log",
+  "write": "OK",
+  "readback": "VERIFIED",
+  "baseDirectoryOpen": {
+    "/": "0x0000000F",
+    "/mnt": "0x80020002",
+    "/data": "0x0000000F"
+  },
+  "usbDirectories": {
+    "/mnt/usb0": "0x80020002",
+    "/mnt/usb1": "0x80020002",
+    "/mnt/usb2": "0x80020002",
+    "/mnt/usb3": "0x80020002",
+    "/mnt/usb4": "0x80020002",
+    "/mnt/usb5": "0x80020002",
+    "/mnt/usb6": "0x80020002",
+    "/mnt/usb7": "0x80020002",
+    "/usb0": "0x80020002",
+    "/usb1": "0x80020002",
+    "/usb2": "0x80020002",
+    "/usb3": "0x80020002",
+    "/usb4": "0x80020002",
+    "/usb5": "0x80020002",
+    "/usb6": "0x80020002",
+    "/usb7": "0x80020002"
+  },
+  "fileOpens": "NOT TRIED for all USB candidates because directory open failed",
+  "interpretation": "App sees root/data but not mnt or USB candidates; installer reads same drive. Consistent with restricted app filesystem view, not a confirmed physical USB fault."
+}
