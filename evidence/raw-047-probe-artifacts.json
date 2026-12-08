@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40015",
+  "contentId": "IV0000-OTPS40015_00-OPENTSPS4RAW0001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/raw-probe/probe.elf",
+      "bytes": 104792,
+      "sha256": "89d03e2b07dd1568ac31707ca38ae77a4cf1122ab0599b7910f0432c3c761398"
+    },
+    {
+      "path": "build/raw-probe/probe/probe.oelf",
+      "bytes": 108168,
+      "sha256": "c66369aee0d83e679c57c43bd00004518b4584bd92e14ed78335b261fe31761a"
+    },
+    {
+      "path": "build/raw-probe/probe/eboot.bin",
+      "bytes": 87664,
+      "sha256": "ed58d071e0d4734b50b6584039d12c0bb0b41cbb2a1d9b036f84895590ea180c"
+    },
+    {
+      "path": "build/raw-probe/probe/IV0000-OTPS40015_00-OPENTSPS4RAW0001.pkg",
+      "bytes": 6619136,
+      "sha256": "4d4e56748a109e74e4c2f46d66c6f16529f9b8fe739acd7b0e1b22e025aaac88"
+    }
+  ]
+}

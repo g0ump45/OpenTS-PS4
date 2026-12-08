@@ -1,0 +1,17 @@
+{
+  "evidence": "User photograph of USB Access Test 0.4.6; original photograph not distributed",
+  "testedBy": "user",
+  "model": "PS4 Pro",
+  "firmware": "11.00",
+  "goldhen": "2.4b18.9",
+  "destination": "/data/opents-ps4/user/launch-probe.log",
+  "write": "OK",
+  "readback": "VERIFIED",
+  "mntBefore": "0x80020002",
+  "mntAfter": "0x80020002",
+  "sdkDisplayed": "0xFFFFFFFF",
+  "errnoDisplayed": "0x00000100",
+  "accessRequest": "NOT CALLED",
+  "usbDirectories": "All sixteen candidates returned 0x80020002; file opens NOT TRIED",
+  "interpretation": "Version gate skipped the access request. errno 0x100 matches the published SDK version constant; old wrapper converts carry-set raw RAX into errno. Raw reply/CF need separate preservation; USB success not established."
+}

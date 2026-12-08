@@ -1,0 +1,42 @@
+[
+  {
+    "path": "platform/launch/access_raw.c",
+    "sha256": "5d591f60c7a1ff5b33d48bd3456d400dd83f7d6a373de2c4d514d2ef5d06f110"
+  },
+  {
+    "path": "platform/launch/access_raw.h",
+    "sha256": "0bd6ae82ebf922cad00535260247f12d2f49c85ccb4fe927b9a9f779493deb15"
+  },
+  {
+    "path": "platform/launch/goldhen_raw.S",
+    "sha256": "346665cbbde48a9bc6b163db469cf504afeb254e0cbca5a648083262802fd42a"
+  },
+  {
+    "path": "platform/launch/raw_probe.c",
+    "sha256": "4fdeb7d89890c85fa74839ce58877130ed2dcc3372a76015b0b2b5358e5f51f7"
+  },
+  {
+    "path": "platform/launch/raw_screen.c",
+    "sha256": "8336d90d6850880e13a4f732dacd4286acf2b65cb7be05987271808040ec98df"
+  },
+  {
+    "path": "platform/launch/raw_screen.h",
+    "sha256": "68d360985dc69c0cb303fa1ca56cf249c257a41fcb5243d43b032ead7622eba8"
+  },
+  {
+    "path": "platform/launch/path_glyphs.h",
+    "sha256": "bcf247e223cdbef4fb4422d59feafac1b44b8cdcd4d0ac70a788191edb224230"
+  },
+  {
+    "path": "platform/launch/goldhen/GoldHEN.h",
+    "sha256": "959a68ebc9b1fbb2e319d854a1679a603a427b69df0d07769b0f457952e16032"
+  },
+  {
+    "path": "platform/launch/goldhen/LICENSE",
+    "sha256": "fea871966de39ea6ef5ee584246bdbe60ef233f5847b9cf44edaf0b6cd798b42"
+  },
+  {
+    "path": "scripts/build-raw-probe.sh",
+    "sha256": "2858d21e769a361be864089f3adf0aaedb3f5913645505c8c68edf6bc06be011"
+  }
+]

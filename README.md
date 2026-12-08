@@ -1,4 +1,16 @@
-# OpenTS-PS4 - GoldHEN USB access test 0.4.6
+# OpenTS-PS4 - raw GoldHEN reply test 0.4.7
+
+The user's 0.4.6 photo shows **SDK `0xFFFFFFFF`, errno `0x00000100`, ACCESS REQUEST NOT CALLED**, with `/mnt` still inaccessible and internal write/read-back working. `0x100` matches the official SDK version constant. The old POSIX-style wrapper maps a carry-set raw value into errno, so the access request was blocked before being tried. Raw-return handling is the next compatibility issue to verify; USB logging is not yet confirmed.
+
+**USB Raw Reply Test 0.4.7** (`OTPS40015`) preserves raw RAX and carry separately. It accepts only the exact published `0x100` version marker, including the observed carry-style form, then makes the same single current-process GoldHEN access request and measures `/mnt`/USB outcomes. Ordinary errors, zero, other versions and unknown upper bits still block the request. No request return alone is treated as filesystem success.
+
+Install `OpenTS-PS4-0.4.7-usb-raw-reply-test.pkg` with the USB connected, then photograph the persistent screen. No game data needed; close through the PS menu. [Scope, results and checks](docs/RAW-047-RELEASE-NOTES.md).
+
+The existing GoldHEN process-access scope from 0.4.6 is unchanged: no new exploit, firmware/GoldHEN update, persistent settings change, process-memory access or drive formatting. All previous builds and source remain preserved privately.
+
+---
+
+## Historical GoldHEN USB access test 0.4.6
 
 The user's 0.4.5 photo shows `/` and `/data` open successfully, but `/mnt` and all sixteen candidate USB roots return `0x80020002`. Internal write/read-back succeed. The same FAT32 USB installs these packages successfully. This points to the app's filesystem view/access, rather than failure of console-wide USB detection.
 
