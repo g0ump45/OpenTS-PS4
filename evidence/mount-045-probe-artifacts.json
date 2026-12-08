@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40013",
+  "contentId": "IV0000-OTPS40013_00-OPENTSPS4MONT001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/mount-probe/probe.elf",
+      "bytes": 88264,
+      "sha256": "44307edb7954abb2938a7f5c1ecae3c3e90055919c7b95ec8fb9069232e82a87"
+    },
+    {
+      "path": "build/mount-probe/probe/probe.oelf",
+      "bytes": 91720,
+      "sha256": "703a6404e77b9b6e5219f73bb99af3884ef189770fc8811d55f29091a9a34031"
+    },
+    {
+      "path": "build/mount-probe/probe/eboot.bin",
+      "bytes": 71328,
+      "sha256": "95eab59b2d5506b8e62e8bd657e4bb5454141861beb22fd37c1c4724e6bf362c"
+    },
+    {
+      "path": "build/mount-probe/probe/IV0000-OTPS40013_00-OPENTSPS4MONT001.pkg",
+      "bytes": 6619136,
+      "sha256": "447586ce62733632d8f6b780cfa768f638d205f498e0a9d0955c58e4db8b40b4"
+    }
+  ]
+}

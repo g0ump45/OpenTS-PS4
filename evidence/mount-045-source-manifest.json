@@ -1,0 +1,22 @@
+[
+  {
+    "path": "platform/launch/mount_probe.c",
+    "sha256": "5b805490f386a54555587a60a898b8e1a024fdc2e17f3852d9cf1a05db01a9d7"
+  },
+  {
+    "path": "platform/launch/mount_screen.c",
+    "sha256": "a5c1f8ca7ef8e76269e87da04ecd8b2070f297160d7be2612192238ab4694efe"
+  },
+  {
+    "path": "platform/launch/mount_screen.h",
+    "sha256": "f1193aaa038181f10c106d4435d3f0954dce5509915b7def24ebb8f8036611f5"
+  },
+  {
+    "path": "platform/launch/path_glyphs.h",
+    "sha256": "bcf247e223cdbef4fb4422d59feafac1b44b8cdcd4d0ac70a788191edb224230"
+  },
+  {
+    "path": "scripts/build-mount-probe.sh",
+    "sha256": "71fc2f1fcdd50256aa76120f689ef3c29c9fa645057ac2c388046fe24a298884"
+  }
+]

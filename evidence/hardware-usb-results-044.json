@@ -1,0 +1,21 @@
+{
+  "evidence": "User-supplied photograph of USB Results Screen 0.4.4 and follow-up messages; original photo is not uploaded",
+  "testedBy": "user",
+  "model": "PS4 Pro",
+  "firmware": "11.00",
+  "goldhen": "2.4b18.9",
+  "usbFormatReported": "FAT32",
+  "usbConnectedBeforeLaunchReported": true,
+  "packageInstalledFromSameUsbReported": true,
+  "screenDisplayed": true,
+  "destination": "/data/opents-ps4/user/launch-probe.log",
+  "write": "OK",
+  "readback": "VERIFIED",
+  "fsync": "0x00000000",
+  "usb0FolderOpen": "0x80020002",
+  "usb0RootOpen": "0x80020002",
+  "usb1FolderOpen": "0x80020002",
+  "usb1RootOpen": "0x80020002",
+  "internalOpen": "0x0000000F",
+  "interpretation": "Internal I/O and direct display succeeded; USB paths inaccessible to this app at test time. Cause not established. No engine/SDL/pad/audio test follows."
+}

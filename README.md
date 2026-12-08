@@ -1,4 +1,14 @@
-# OpenTS-PS4 - persistent USB results screen 0.4.4
+# OpenTS-PS4 - USB mount check 0.4.5
+
+**Confirmed by the user's photograph:** USB Results Screen 0.4.4 displayed on PS4 Pro / 11.00 / GoldHEN 2.4b18.9. Internal write, read-back and fsync succeeded. All four USB0/USB1 file opens returned `0x80020002`. The user confirms a FAT32 USB was connected throughout and that the PKG was installed from this same USB. The console can read the drive; access from the app remains unresolved. No full-engine, SDL, pad or audio success is claimed.
+
+**USB Mount Check 0.4.5** (`OTPS40013`) tests existing `/mnt/usb0` through `/mnt/usb7` and candidate `/usb0` through `/usb7` paths, with separate directory-open and test-log results on a persistent screen. It does not mount drives, change access permissions, execute a jailbreak payload or modify firmware/settings. New package: `OpenTS-PS4-0.4.5-usb-mount-check.pkg`.
+
+[Instructions and result meanings](docs/MOUNT-045-RELEASE-NOTES.md) | [game data folder tree](docs/GAME-DATA.md)
+
+---
+
+## Historical persistent USB results screen 0.4.4
 
 **USB Results Screen 0.4.4** keeps the selected log destination, write/read-back results and all USB open error codes visible on the television until the app is closed using the PS menu. No game data, pad or audio initialization is required. Install `OpenTS-PS4-0.4.4-usb-results-screen.pkg`, title `OTPS40012`.
 

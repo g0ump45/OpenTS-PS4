@@ -1,0 +1,10 @@
+PASS mount case 0: selection 0, directory gating, read-back and persistent screen state
+PASS mount case 1: selection 7, directory gating, read-back and persistent screen state
+PASS mount case 2: selection 8, directory gating, read-back and persistent screen state
+PASS mount case 3: selection 15, directory gating, read-back and persistent screen state
+PASS mount case 4: selection 16, directory gating, read-back and persistent screen state
+PASS mount case 5: selection 16, directory gating, read-back and persistent screen state
+PASS mount case 6: selection 6, directory gating, read-back and persistent screen state
+PASS mount case 7: selection 0, directory gating, read-back and persistent screen state
+PASS mount case 8: selection -1, directory gating, read-back and persistent screen state
+PASS persistent results rendering, bounds guards and missing-destination case
