@@ -5,3 +5,5 @@ The boot-test package links SDL2 from OpenOrbis v0.5.4 and OpenOrbis runtime lib
 The icon and diagnostic glyphs are original simple geometry authored for this project. No external font or FreeType library is used.
 
 The retained engine snapshot includes miniaudio, LZO, JSON and VQALib sources and their existing notices. Those are not linked into this boot test. The GPL engine license and dependency notices must remain available with any future distribution.
+
+The 0.2 menu package also links the retained OpenTS engine, VQALib, LZO and miniaudio decoding/resampling code. Their original source notices and licenses are retained under `engine/` and the root license. Audio device I/O and networking are disabled in this milestone. The menu screenshots are local validation captures using the user's existing game data; original game archives are not included in the source or release artifacts.

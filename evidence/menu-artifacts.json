@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40002",
+  "contentId": "IV0000-OTPS40002_00-OPENTSPS4MENU001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/menu-ps4/opents-ps4-menu.elf",
+      "bytes": 67507840,
+      "sha256": "d4714f276da1c895e9ba1efe7362b1a78f13f4e94f21b9bb6342a4cfc3f96441"
+    },
+    {
+      "path": "build/menu-package/menu.oelf",
+      "bytes": 67906544,
+      "sha256": "00c37fa62a7bbb5e68a2f23de955941adbfd9cd485a1530c6f702afcfd611a2c"
+    },
+    {
+      "path": "build/menu-package/eboot.bin",
+      "bytes": 8585136,
+      "sha256": "d5bd78fbe2386c31ac0a450534df7ac34c5357f67b7abf73f7fab772adbaf228"
+    },
+    {
+      "path": "build/menu-package/IV0000-OTPS40002_00-OPENTSPS4MENU001.pkg",
+      "bytes": 10944512,
+      "sha256": "1a781493961a51f89fa4103890bf92899041e308c5d072b7ca22e1b1e25c2086"
+    }
+  ]
+}

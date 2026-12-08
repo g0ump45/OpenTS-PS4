@@ -1,4 +1,6 @@
-# Dependency audit — 8 December 2026
+# Initial 0.1 dependency audit — 8 December 2026
+
+Historical findings below describe the initial boot-test audit. The 0.2 engine target now compiles and links successfully; POSIX declaration, source-location, range-header and INI lookup blockers are resolved. See [engine integration](ENGINE-INTEGRATION.md) and [menu verification](MENU-TEST-RESULTS.md) for current status. Audio and networking remain disabled for the menu milestone.
 
 The imported PortMaster tree is the latest local `fixes-20261208/arm64` development snapshot. It uses C++20, SDL2 software presentation, miniaudio, LZO, VQALib, POSIX threading and OpenSSL relay networking. The boot test uses C11 and SDL2 only, with OpenOrbis platform imports. `evidence/engine-audit.txt` contains representative SDK syntax-probe failures, not an exhaustive engine build.
 

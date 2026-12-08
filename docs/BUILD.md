@@ -45,3 +45,7 @@ SDL_VIDEODRIVER=dummy build/host-cmake/opents-ps4-boot --frames 5
 `tests/virtual_input.c` requires host SDL >=2.0.14. Compile `src/main.c` separately with `-Dmain=ot_boot_main`, then link it with that test, `src/platform.c` and SDL2. The project-specific host script used here is retained as `scripts/host-lab.sh`; it uses existing `/opt/opents-tools` in WSL `OpenTS-Display-Build`. It creates clearly labeled fixture files, tests synthetic input, and saves a BMP. These are Linux tests, not native PS4 execution.
 
 The engine snapshot is not connected to these builds. Its existing CMake rejects non-Linux PortMaster targets. Do not rename Linux binaries or packages to imply a PS4 game build.
+
+## Engine menu build
+
+The separate full engine target and package are built with `bash scripts/build-menu.sh`. See [engine integration](ENGINE-INTEGRATION.md) for dependencies, outputs and console paths. The commands above remain the original 0.1 diagnostic build.

@@ -1,0 +1,2 @@
+Building CXX object CMakeFiles/opents-ps4-menu.dir/menu_probe.cpp.obj
+Linking CXX executable opents-ps4-menu.elf

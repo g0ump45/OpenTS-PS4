@@ -57,8 +57,10 @@
 #include <cstdlib>
 #include <cstring>
 #include <initializer_list>
+#if __has_include(<ranges>)
 #include <ranges>
-#include <source_location>
+#endif
+#include "sourceinfo.h"
 #include <span>
 #include <type_traits>
 #include <utility>
@@ -117,7 +119,7 @@ class VectorClass
 		 * elements. Loading sizes it before any element registers the slot it occupies.
 		 */
 		template<typename S>
-		void Serialize(S & stream, std::source_location const & where = std::source_location::current())
+		void Serialize(S & stream, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			int count = VectorMax;
 			stream.Serialize(count);
@@ -511,7 +513,7 @@ class DynamicVectorClass : public VectorClass<T>
 		 * elements. Loading sizes it before any element registers the slot it occupies.
 		 */
 		template<typename S>
-		void Serialize(S & stream, std::source_location const & where = std::source_location::current())
+		void Serialize(S & stream, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			int count = ActiveCount;
 			stream.Serialize(count);
@@ -930,7 +932,12 @@ void DynamicVectorClass<T>::Delete_All(void)
 
 
 // The save/load and sorting code takes pointers into the element storage and walks them.
+#if __has_include(<ranges>)
 static_assert(std::ranges::contiguous_range<VectorClass<int>>);
 static_assert(std::ranges::contiguous_range<DynamicVectorClass<int>>);
+#else
+static_assert(std::is_same_v<decltype(std::declval<VectorClass<int> &>().begin()), int *>);
+static_assert(std::is_same_v<decltype(std::declval<DynamicVectorClass<int> &>().begin()), int *>);
+#endif
 
 

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-08",
+  "nativeEngineCompileAndLink": true,
+  "nativePackageExtractAndCompare": true,
+  "hostRealDataInitialization": true,
+  "hostGameSelectionVisuallyInspected": true,
+  "hostSyntheticMouseNavigation": true,
+  "hostTiberianSunMenuVisuallyInspected": true,
+  "hostMenuExitCode": 0,
+  "hostMissingDataExitCode": 0,
+  "sdkSourceLocationStaticAssertions": true,
+  "physicalPS4Tested": false,
+  "audioEnabled": false,
+  "networkEnabled": false,
+  "preExistingDistributionFilesVerified": 35,
+  "originalSourceFilesVerified": 1423
+}

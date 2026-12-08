@@ -1,5 +1,8 @@
 #include "video.h"
 #include <math.h>
+#ifdef OPENTS_PS4
+#include "menu_probe.h"
+#endif
 
 static SDL_Rect Frame_Source(const PortMasterVideo *video)
 {
@@ -66,6 +69,16 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
     SDL_Log("OpenTS display-test 20261205-mp2 SDL=%u.%u.%u driver=%s requested=%dx%d",
         version.major, version.minor, version.patch, SDL_GetCurrentVideoDriver(), width, height);
     SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "linear");
+#ifdef OPENTS_PS4
+    SDL_DisplayMode mode;
+    int output_w=1920, output_h=1080;
+    if (SDL_GetCurrentDisplayMode(0,&mode)==0 && mode.w>0 && mode.h>0) {output_w=mode.w;output_h=mode.h;}
+    video->window=SDL_CreateWindow(title,SDL_WINDOWPOS_UNDEFINED,SDL_WINDOWPOS_UNDEFINED,output_w,output_h,0);
+    if (!video->window) return -1;
+    SDL_Surface *window_surface=SDL_GetWindowSurface(video->window);
+    if (!window_surface) goto failure;
+    video->renderer=SDL_CreateSoftwareRenderer(window_surface);
+#else
     video->window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         width, height, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_RESIZABLE);
     if (!video->window) {
@@ -86,6 +99,7 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
         SDL_Log("OpenTS renderer failed: %s; trying software", SDL_GetError());
         video->renderer = SDL_CreateRenderer(video->window, -1, SDL_RENDERER_SOFTWARE);
     }
+#endif
     if (!video->renderer) goto failure;
     int output_width = 0, output_height = 0;
     if (SDL_GetRendererOutputSize(video->renderer, &output_width, &output_height) != 0 ||
@@ -197,6 +211,10 @@ int PortMaster_PresentFrameWithCursor(PortMasterVideo *video, const void *pixels
             SDL_RenderSetClipRect(video->renderer, NULL) != 0) return -1;
     }
     SDL_RenderPresent(video->renderer);
+#ifdef OPENTS_PS4
+    if (SDL_UpdateWindowSurface(video->window)!=0) return -1;
+    OTPS4_Frame_Presented(video->window);
+#endif
     return 0;
 }
 

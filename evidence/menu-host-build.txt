@@ -1,0 +1,6 @@
+Terminated
+gmake[2]: *** [CMakeFiles/opents-ps4-menu.dir/build.make:7152: CMakeFiles/opents-ps4-menu.dir/depend] Error 143
+gmake[1]: *** [CMakeFiles/Makefile2:86: CMakeFiles/opents-ps4-menu.dir/all] Error 2
+gmake[1]: Target 'all' not remade because of errors.
+gmake: *** [Makefile:91: all] Error 2
+gmake: Target 'default_target' not remade because of errors.

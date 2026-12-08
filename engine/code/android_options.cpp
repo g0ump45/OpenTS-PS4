@@ -80,6 +80,9 @@
 #include <sstream>
 #include <string>
 #include <vector>
+#ifdef OPENTS_PS4
+#include "menu_probe.h"
+#endif
 
 namespace {
 
@@ -187,6 +190,9 @@ public:
 		std::function<void(int)> decorate = {})
 	{
 		PortMasterPresentationScope presentation(PortMasterPresentationMode::MenuTop);
+#ifdef OPENTS_PS4
+		OTPS4_Menu_Entered(title);
+#endif
 		int const ox = (HiddenSurface->Get_Width() - 640) / 2;
 		if (!numeric_input) Keyboard->Clear();
 		Surface * const page = MenuSurface ? static_cast<Surface *>(MenuSurface.get()) : HiddenSurface;
@@ -2022,6 +2028,9 @@ int Android_Shell_Menu(char const * section, DynamicVectorClass<int> const & dis
 			{GMENU_BACK, "Back", 150, 390, 340}};
 	}
 	for (auto & choice : choices) {
+#ifdef OPENTS_PS4
+		if(choice.ID==NSEL_LAN||choice.ID==NSEL_INTERNET) choice.Enabled=false;
+#endif
 		for (int id : disabled) if (choice.ID == id) choice.Enabled = false;
 	}
 	int const result = menu.Show(game_select ? "Main Menu" : section[0] == 'F' ? "Firestorm" : "Tiberian Sun", choices);

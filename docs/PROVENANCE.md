@@ -17,3 +17,7 @@ The existing root license was copied from `multiplayer-20261205/source/LICENSE.m
 OpenOrbis download SHA256: `3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`.
 
 Ubuntu OpenSSL compatibility package SHA256: `7cf39d70a639017d1dd7c8d36daa2258063608688e449fddf40ffdd46f992a78`.
+
+## Engine menu milestone
+
+The 0.2 milestone intentionally edits the engine inside this repository to add PS4 compatibility and menu presentation. The original imported tree remains available in commit `0b65be11262ee4029e5e1e96409887f62685519a` and the untouched external `fixes-20261208/arm64` source. The initial engine manifest describes that baseline, not the edited 0.2 files. `evidence/pre-menu-builds-manifest.json` records all 35 distribution files present before menu development, including the 0.1 boot-test artifacts; final delivery checks verify those files remain unchanged.

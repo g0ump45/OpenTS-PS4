@@ -10,6 +10,12 @@
 #include "always.h"
 
 #include "grphmenu.h"
+#ifdef OPENTS_PS4
+#include "menu_probe.h"
+#include "portmaster_input.h"
+#include "newmenu.h"
+#include "video.h"
+#endif
 #ifdef OPENTS_PORTMASTER
 #include "portmaster_presentation.h"
 #endif
@@ -181,6 +187,9 @@ void GraphicMenu::Set_Item_Enabled(int id, bool enabled)
 /// <returns>Returns with the identifier of the menu item the player chose.</returns>
 int GraphicMenu::Presentation(void)
 {
+#ifdef OPENTS_PS4
+	std::fprintf(stderr,"PS4_MENU_LOADING artwork\n");
+#endif
 #ifdef OPENTS_PORTMASTER
 	PortMasterPresentationScope presentation(PortMasterPresentationMode::MenuCentered);
 #endif
@@ -196,6 +205,9 @@ int GraphicMenu::Presentation(void)
 	AlternateSurface->Fill(0);
 
 	bool done = false;
+#ifdef OPENTS_PS4
+	bool requested_exit = false;
+#endif
 	GraphicMenuItem * item = NULL;
 
 	Keyboard->Clear();
@@ -206,8 +218,18 @@ int GraphicMenu::Presentation(void)
 
 	Engine.Restore_Anims(AlternateSurface->Get_Rect());
 	Engine.Restore_And_Advance();
+#ifdef OPENTS_PS4
+	// Publish readiness only after drawing the menu, never for a stale loading frame.
+	OTPS4_Menu_Entered("Artwork main menu");
+	Engine.Blit_All(HiddenSurface);
+	Video_Present();
+#endif
 
 	while (!done) {
+#ifdef OPENTS_PS4
+		PortMaster_Poll_Input();
+		if(PortMaster_Quit_Requested()) {requested_exit=true;break;}
+#endif
 		Hide_Mouse();
 		Engine.Wait_For_Focus();
 		Show_Mouse();
@@ -256,6 +278,9 @@ int GraphicMenu::Presentation(void)
 	}
 
 	OwnerDraw::Release_Mouse();
+#ifdef OPENTS_PS4
+	if(requested_exit) return NSEL_EXIT;
+#endif
 #ifdef __ANDROID__
 	Android_Show_Import_Button(false);
 	if (importSelected) return NSEL_ANDROID_IMPORT;

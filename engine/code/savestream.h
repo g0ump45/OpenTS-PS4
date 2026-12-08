@@ -19,7 +19,7 @@
 #include <deque>
 #include <new>
 #include <optional>
-#include <source_location>
+#include "sourceinfo.h"
 #include <string>
 #include <type_traits>
 #include <typeinfo>
@@ -46,7 +46,7 @@ concept HasSerializeMember = requires(T & object, SaveStreamClass & stream) {
  * the member it belongs to rather than the loop inside the container.
  */
 template<typename T>
-concept HasSerializeMemberWhere = requires(T & object, SaveStreamClass & stream, std::source_location const & where) {
+concept HasSerializeMemberWhere = requires(T & object, SaveStreamClass & stream, OpenTSSourceLocation const & where) {
 	object.Serialize(stream, where);
 };
 
@@ -204,7 +204,7 @@ class SaveStreamClass
 		 * it landed.
 		 */
 		template<SwizzleTarget T>
-		void Serialize(T * & pointer, std::source_location const & where = std::source_location::current())
+		void Serialize(T * & pointer, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			SwizzleIDType id = Is_Loading() ? 0 : Swizzler.ID_Of(pointer);
 			Serialize_Bytes(&id, sizeof(id));
@@ -227,7 +227,7 @@ class SaveStreamClass
 		 * The same, for one that wants the call site to report its elements against.
 		 */
 		template<typename T> requires HasSerializeMemberWhere<T>
-		void Serialize(T & object, std::source_location const & where = std::source_location::current())
+		void Serialize(T & object, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			object.Serialize(*this, where);
 		}
@@ -237,7 +237,7 @@ class SaveStreamClass
 		 * serialized in place, one element at a time.
 		 */
 		template<typename T, int N>
-		void Serialize(T (&array)[N], std::source_location const & where = std::source_location::current())
+		void Serialize(T (&array)[N], OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			if constexpr (std::is_arithmetic_v<T> || std::is_enum_v<T>) {
 				Serialize_Bytes(array, sizeof(array));
@@ -253,7 +253,7 @@ class SaveStreamClass
 		// every reader of these buffers treats them as C strings. This claims every
 		// char[N], so one holding bytes rather than text would be cut at its first zero.
 		template<int N>
-		void Serialize(char (&value)[N], std::source_location const & = std::source_location::current())
+		void Serialize(char (&value)[N], OpenTSSourceLocation const & = OpenTSSourceLocation::current())
 		{
 			int count = 0;
 
@@ -285,7 +285,7 @@ class SaveStreamClass
 		 * The standard library's fixed size array travels as the built in one does.
 		 */
 		template<typename T, std::size_t N>
-		void Serialize(std::array<T, N> & value, std::source_location const & where = std::source_location::current())
+		void Serialize(std::array<T, N> & value, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			if constexpr (std::is_arithmetic_v<T> || std::is_enum_v<T>) {
 				if constexpr (N > 0) {
@@ -303,7 +303,7 @@ class SaveStreamClass
 		 * full before any element registers the slot address it occupies.
 		 */
 		template<typename T> requires (!std::is_same_v<T, bool>)
-		void Serialize(std::vector<T> & value, std::source_location const & where = std::source_location::current())
+		void Serialize(std::vector<T> & value, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			int count = (int)value.size();
 			Serialize(count);
@@ -332,7 +332,7 @@ class SaveStreamClass
 		 * An optional value is a flag followed by the value itself when there is one.
 		 */
 		template<typename T>
-		void Serialize(std::optional<T> & value, std::source_location const & where = std::source_location::current())
+		void Serialize(std::optional<T> & value, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			bool present = value.has_value();
 			Serialize(present);
@@ -354,7 +354,7 @@ class SaveStreamClass
 		 * in, since adding to either end leaves the elements already in it where they are.
 		 */
 		template<typename T>
-		void Serialize(std::deque<T> & value, std::source_location const & where = std::source_location::current())
+		void Serialize(std::deque<T> & value, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			int count = (int)value.size();
 			Serialize(count);
@@ -419,7 +419,7 @@ class SaveStreamClass
 		 * A pair travels as its two halves, in order.
 		 */
 		template<typename A, typename B>
-		void Serialize(std::pair<A, B> & value, std::source_location const & where = std::source_location::current())
+		void Serialize(std::pair<A, B> & value, OpenTSSourceLocation const & where = OpenTSSourceLocation::current())
 		{
 			Serialize_Element(value.first, where);
 			Serialize_Element(value.second, where);
@@ -431,7 +431,7 @@ class SaveStreamClass
 		 * a container nested inside another included.
 		 */
 		template<typename T>
-		void Serialize_Element(T & element, std::source_location const & where)
+		void Serialize_Element(T & element, OpenTSSourceLocation const & where)
 		{
 			if constexpr (requires { Serialize(element, where); }) {
 				Serialize(element, where);

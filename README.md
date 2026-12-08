@@ -1,26 +1,29 @@
-# OpenTS-PS4 — 0.1 boot test
+# OpenTS-PS4 — 0.2 engine menu test
 
-Private experimental PS4 homebrew development, started 8 December 2026. Primary intended test device: a homebrew-enabled PS4 Pro; firmware and GoldHEN version are unknown.
+Private experimental PS4 homebrew port. The **full engine now compiles and links for PS4**, and a homebrew PKG has been generated and extraction-verified. **No physical PS4 testing has occurred.** Firmware/homebrew compatibility with the user's PS4 Pro remains unknown.
 
-**A native x86-64 ELF, OELF, eboot and homebrew PKG have been built. This is a diagnostic application, not playable Tiberian Sun. No physical PS4 testing has occurred.**
+The same PS4 startup and software-rendering code was also built for Linux validation. With the user's existing game data it completed engine initialization, rendered the Tiberian Sun / Firestorm selection screen, accepted a synthetic mouse selection, rendered the Tiberian Sun main menu, and exited cleanly. The screenshots are **Linux captures**, not console screenshots.
 
-The boot test shows SDL2 software graphics, SDL-reported output dimensions, aspect-preserving scaling, joystick connection and raw input activity, game-data candidate detection and diagnostic logging. It recognizes the two common Sony DS4 USB VID/PID pairs when SDL exposes them, and records the name and GUID otherwise. PS4 SDL may expose synthetic IDs; actual DS4 identification and hotplug behavior need console testing.
+![Local Tiberian Sun menu validation](evidence/menu-host-main-menu.png)
 
 | Check | Result |
 |---|---|
-| PS4 compile/link, LLVM 18 + OpenOrbis v0.5.4 | Passed |
-| OELF / eboot conversion and PKG generation | Passed |
-| Extracted PKG executable matches built eboot | Passed |
-| Linux SDL dummy-video boot, 5 frames | Passed |
-| Synthetic SDL controller button and axis, 5 frames | Passed; this is not a DS4 hardware test |
-| Scaling, missing/empty/mixed-case/non-file data tests | Passed |
-| Full engine, audio, campaigns, skirmish | Not built for PS4; dependency blockers documented |
-| Installation, controller, TV output, filesystem on PS4 | Untested |
+| Full engine compile/link against OpenOrbis v0.5.4 / LLVM 18 | Passed |
+| ELF/OELF/eboot conversion and menu PKG | Passed |
+| PKG extraction, eboot and runtime module byte comparisons | Passed |
+| Linux run using the PS4 startup/presentation path | Passed |
+| Game selection → Tiberian Sun menu → normal exit | Passed with synthetic mouse input |
+| Missing-data diagnostic and normal exit | Passed locally |
+| PS4 installation, TV output and DualShock 4 input | Untested |
 
-See [installation and console test steps](docs/INSTALL-TEST.md), [build instructions](docs/BUILD.md), [dependency audit and blockers](docs/AUDIT.md), and [source provenance](docs/PROVENANCE.md). Evidence is under `evidence/`; its image is a Linux dummy-video capture, not a PS4 screenshot.
+[Build and console test instructions](docs/ENGINE-INTEGRATION.md) · [verification details](docs/MENU-TEST-RESULTS.md) · [source provenance](docs/PROVENANCE.md)
 
-The existing PortMaster source is preserved verbatim under `engine/` for the next stage. The root build deliberately builds `src/` only. Existing Android, ARM64 and RISC-V build directories and repositories were not modified.
+Use `bash scripts/build-menu.sh` for the new engine target. Its package is `build/menu-package/IV0000-OTPS40002_00-OPENTSPS4MENU001.pkg`, development title ID `OTPS40002`, app version `00.20`. Logs and settings go to `/data/opents-ps4/user/`; collect `menu.log` after testing.
 
-No original game data is included. File detection checks only for nonempty regular files named `tibsun.mix` and `local.mix`, ignoring case. It does not verify archive contents, ownership, completeness, or playability. Gameplay, save integration, touchpad cursor control, audio and networking remain future work.
+Copy the **complete** legally obtained game-data folder to `/data/opents-ps4/data` or `opents-ps4/data` on a console-readable USB drive. No game data is included. The startup file probe is only a hint; the real engine loads and parses the archives and resources.
 
-New code uses GPL-3.0-or-later; see [LICENSE.md](LICENSE.md). Existing dependency licenses remain in the engine snapshot. SDL2 and OpenOrbis tool/runtime notices are documented in [third-party notices](docs/THIRD-PARTY.md).
+Audio and networking are disabled for this milestone. Original artwork may still show network labels, but those choices are disabled. Campaigns, skirmish, save/load, touchpad and actual DS4 mapping have not been validated on PS4. This is a menu milestone, not a verified playable console port.
+
+The original 0.1 diagnostic target and artifacts remain intact; see [boot-test build instructions](docs/BUILD.md) and [boot-test installation steps](docs/INSTALL-TEST.md). Existing Android, ARM64 and RISC-V repositories and builds were not modified. The initial PortMaster snapshot is preserved in the first commit; current `engine/` files contain targeted PS4 compatibility edits.
+
+New code uses GPL-3.0-or-later; see [LICENSE.md](LICENSE.md) and [third-party notices](docs/THIRD-PARTY.md).

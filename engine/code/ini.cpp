@@ -1880,7 +1880,7 @@ bool INIClass::Is_A_Section(char * buffer)
 
 INIClass::INISection & INIClass::Find_Or_Add_Section(std::string_view name, INICommentBlock prefix)
 {
-	auto found = SectionIndex.find(name);
+	auto found = SectionIndex.find(std::string(name));
 	if (found != SectionIndex.end()) {
 		return(*found->second);
 	}
@@ -1905,7 +1905,7 @@ INIClass::INISection & INIClass::Find_Or_Add_Section(std::string_view name, INIC
 /// <returns>The entry the value was stored on.</returns>
 INIClass::INIEntry & INIClass::Store_Entry(INISection & section, std::string_view entry, std::string_view value)
 {
-	auto found = section.EntryIndex.find(entry);
+	auto found = section.EntryIndex.find(std::string(entry));
 	if (found != section.EntryIndex.end()) {
 		INIEntry & existing = *found->second;
 		existing.Value = value;

@@ -1,0 +1,92 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+#define SDL_MAIN_HANDLED
+#include "always.h"
+#include "_alpha.h"
+#include "_deploymentconfig.h"
+#include "_keyboar.h"
+#include "_map.h"
+#include "_rect.h"
+#include "_surface.h"
+#include "_zbuffer.h"
+#include "audio/audioengine.h"
+#include "classfactory.h"
+#include "conquer.h"
+#include "deploymentconfig.h"
+#include "dsurface.h"
+#include "gamedirs.h"
+#include "globals.h"
+#include "goptions.h"
+#include "init.h"
+#include "keyboard.h"
+#include "misc.h"
+#include "sidebar.h"
+#include "video.h"
+#include "wwmouse.h"
+#include "zbuffer.h"
+#include <SDL.h>
+#include <string>
+#include <sys/stat.h>
+extern "C" {
+#include "../../src/platform.h"
+}
+extern bool GameInFocus;
+extern "C" int ot_boot_main(int,char **);
+void Reset_Surfaces();
+bool WindowedMode=false;
+void Emergency_Exit() {AudioEngine.End();Reset_Surfaces();SDL_Quit();std::exit(EXIT_FAILURE);}
+static bool OpenSurfaces() {
+    Options.ScreenWidth=VideoModeWidth;Options.ScreenHeight=VideoModeHeight;
+    VisibleRect=Rect(0,0,VideoModeWidth,VideoModeHeight);
+    VisibleSurface=DSurface::Create_Primary();if(!VisibleSurface) return false;
+    VisibleSurface->Fill(0);
+    Rect sidebar(0,0,SidebarClass::SIDE_WIDTH,VideoModeHeight);
+    Rect tactical(0,0,VideoModeWidth-sidebar.Width,VideoModeHeight);
+    TacticalRect=Rect(0,16,tactical.Width,tactical.Height-16);
+    if(!Allocate_Surfaces(VisibleRect,tactical,tactical,sidebar,false)) return false;
+    LogicalSurface=HiddenSurface;DepthBuffer=new ZBuffer(TacticalRect);
+    DepthBuffer->Set_Scroll(ZBUFFER_MAX);AlphaBuffer=new ABuffer(TacticalRect);return true;
+}
+int main(int argc,char **argv) {
+    const char *user="/data/opents-ps4/user";
+#ifdef OPENTS_PS4_HOST_TEST
+    if(SDL_getenv("OPENTS_PS4_TEST_USER")) user=SDL_getenv("OPENTS_PS4_TEST_USER");
+#else
+    mkdir("/data/opents-ps4",0777);
+#endif
+    mkdir(user,0777);
+    std::string logpath=std::string(user)+"/menu.log";
+    if(FILE *f=fopen(logpath.c_str(),"w")) {
+        fclose(f);freopen(logpath.c_str(),"a",stdout);freopen(logpath.c_str(),"a",stderr);
+    }
+    setvbuf(stdout,nullptr,_IONBF,0);setvbuf(stderr,nullptr,_IONBF,0);
+    fprintf(stderr,"PS4_ENGINE_START 0.2 menu test: audio and networking disabled\n");
+    const char *data=nullptr;
+#ifdef OPENTS_PS4_HOST_TEST
+    data=SDL_getenv("OPENTS_PS4_TEST_DATA");
+#endif
+    if(!data)
+    for(auto path:{"/data/opents-ps4/data","/mnt/usb0/opents-ps4/data","/mnt/usb1/opents-ps4/data","/app0/data"}) {
+        unsigned mask=ot_data_probe(path);fprintf(stderr,"PS4_DATA %s mask=%u\n",path,mask);
+        if(mask==3) {data=path;break;}
+    }
+    if(!data) {fprintf(stderr,"PS4_DATA_MISSING: opening diagnostic screen\n");return ot_boot_main(argc,argv);}
+    std::string dataarg=std::string("-DATADIR=")+data,userarg=std::string("-USERDIR=")+user;
+    char *engineargs[]={argv[0],dataarg.data(),userarg.data()};
+    if(!Parse_Command_Line(3,engineargs)||!Apply_Game_Directories()) return EXIT_FAILURE;
+    // Resource fallbacks in the inherited engine also use relative file names.
+    if(chdir(data)) {fprintf(stderr,"PS4_DATA_CHDIR_FAILED\n");return EXIT_FAILURE;}
+    DeploymentConfig.Read_File(Data_Directory().c_str());Init_Search_Folders(DeploymentConfig.SearchPaths.c_str());
+    SDL_SetMainReady();if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMECONTROLLER|SDL_INIT_JOYSTICK)) {fprintf(stderr,"PS4_SDL_FAIL %s\n",SDL_GetError());return EXIT_FAILURE;}
+    int result=EXIT_FAILURE;
+    if(Video_Init({},0,0,60)&&OpenSurfaces()) {
+        fprintf(stderr,"PS4_SURFACES_READY %dx%d\n",VideoModeWidth,VideoModeHeight);
+        KeyboardClass keyboard;WWMouseClass mouse(nullptr);Keyboard=&keyboard;MouseCursor=&mouse;
+        keyboard.Set_Mouse_Position(VideoModeWidth/2,VideoModeHeight/2);GameInFocus=true;
+        RegisterClasses();
+        fprintf(stderr,"PS4_ENGINE_MAIN_GAME\n");
+        int status=Main_Game(3,engineargs);
+        AudioEngine.End();Map.Shutdown();Reset_Surfaces();Keyboard=nullptr;MouseCursor=nullptr;
+        result=status==0?EXIT_SUCCESS:EXIT_FAILURE;
+    } else {fprintf(stderr,"PS4_SURFACES_FAILED\n");Reset_Surfaces();}
+    SDL_Quit();return result;
+}

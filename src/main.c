@@ -74,7 +74,11 @@ int main(int argc,char **argv) {
     snprintf(logpath,sizeof(logpath),"boot.log");
 #endif
     logfile=fopen(logpath,"w");
+#ifdef OPENTS_PORTMASTER
+    report("OpenTS-PS4 0.2 engine menu; waiting for game data; log_file=%s writable=%d",logpath,logfile!=NULL);
+#else
     report("OpenTS-PS4 0.1 boot test; engine not linked; log_file=%s writable=%d",logpath,logfile!=NULL);
+#endif
     if(root) { data=ot_data_probe(root); report("DATA root=%s mask=%u",root,data); }
     else {
         const char *paths[]={"/data/opents-ps4/data","/mnt/usb0/opents-ps4/data","/mnt/usb1/opents-ps4/data","/app0/data"};
@@ -117,7 +121,11 @@ int main(int argc,char **argv) {
         SDL_SetRenderDrawColor(r,12,20,30,255);SDL_RenderClear(r);
         SDL_SetRenderDrawColor(r,45,95,120,255);
         SDL_Rect edge={8,8,944,524};SDL_RenderDrawRect(r,&edge);
+#ifdef OPENTS_PORTMASTER
+        label(r,40,40,"OPENTS-PS4 0.2 GAME DATA REQUIRED");
+#else
         label(r,40,40,"OPENTS-PS4 0.1 BOOT TEST");
+#endif
         label(r,40,80,"GRAPHICS: SDL2 SOFTWARE RENDERER");
         char line[80];snprintf(line,sizeof(line),"OUTPUT: %d X %d",surface->w,surface->h);label(r,40,110,line);
         label(r,40,140,"SCALING: 960 X 540 ASPECT FIT");
@@ -126,7 +134,11 @@ int main(int argc,char **argv) {
         label(r,40,250,data==3?"DATA: CANDIDATE FILES FOUND":"DATA: TIBSUN.MIX / LOCAL.MIX MISSING");
         label(r,40,280,"DATA CHECK IS NOT ARCHIVE VALIDATION");
         label(r,40,330,logfile?"LOG: WRITING BOOT.LOG":"LOG: FILE UNAVAILABLE - STDOUT ONLY");
+#ifdef OPENTS_PORTMASTER
+        label(r,40,370,"ENGINE: WAITING FOR COMPLETE GAME DATA");
+#else
         label(r,40,370,"ENGINE GAMEPLAY AND AUDIO NOT LINKED");
+#endif
         label(r,40,410,"OPTIONS IF MAPPED / ESC TO EXIT");
         snprintf(line,sizeof(line),"FRAME: %d INPUT EVENTS: %u",frames,buttons);label(r,40,460,line);
         SDL_RenderPresent(r);

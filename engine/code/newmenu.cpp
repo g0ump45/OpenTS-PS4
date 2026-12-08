@@ -213,6 +213,11 @@ int NewMenuClass::Display_Game_Select_Menu(char const * section)
 /// could not be built.</returns>
 int NewMenuClass::Display_Menu(char const * section, DynamicVectorClass<int> & options)
 {
+#ifdef OPENTS_PS4
+	// This milestone is offline; disable the buttons in the original artwork too.
+	options.Add(NSEL_LAN);
+	options.Add(NSEL_INTERNET);
+#endif
 	GraphicMenu * menu = Do_Graphic_Menu("NewMenu.INI", section);
 
 	if (menu == NULL) {
