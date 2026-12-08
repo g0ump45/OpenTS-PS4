@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40012",
+  "contentId": "IV0000-OTPS40012_00-OPENTSPS4SCRN001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/screen-probe/probe.elf",
+      "bytes": 88224,
+      "sha256": "a1af78c6d61db7283a14f3a084f233e890d6e8859f7cb7e03a0dfe561cce8990"
+    },
+    {
+      "path": "build/screen-probe/probe/probe.oelf",
+      "bytes": 91168,
+      "sha256": "71e5d60faa67864942c904ea510a6e5d6bf31890d1425bf6247c03c74563c793"
+    },
+    {
+      "path": "build/screen-probe/probe/eboot.bin",
+      "bytes": 70816,
+      "sha256": "f559a2b26c9787d43b70111f2a951b8ff44f4f592a45ab4cafccc93004f06f3a"
+    },
+    {
+      "path": "build/screen-probe/probe/IV0000-OTPS40012_00-OPENTSPS4SCRN001.pkg",
+      "bytes": 6619136,
+      "sha256": "f67267700bd3fc7a5b2670eee7f96cfb16ad6cb9eb0300257fb97ea9dce3dc54"
+    }
+  ]
+}

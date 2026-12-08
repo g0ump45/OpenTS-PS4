@@ -1,4 +1,14 @@
-# OpenTS-PS4 - USB path diagnostic 0.4.3
+# OpenTS-PS4 - persistent USB results screen 0.4.4
+
+**USB Results Screen 0.4.4** keeps the selected log destination, write/read-back results and all USB open error codes visible on the television until the app is closed using the PS menu. No game data, pad or audio initialization is required. Install `OpenTS-PS4-0.4.4-usb-results-screen.pkg`, title `OTPS40012`.
+
+The user reported that 0.4.3 appeared to select internal storage, but its notification disappeared before the USB codes could be read. This build adds a persistent display using direct PS4 VideoOut. The new display has been locally rendered and the native package built/inspected, but has not yet been physically verified.
+
+[Instructions and host-rendered example](docs/SCREEN-044-RELEASE-NOTES.md) | [game data locations](docs/GAME-DATA.md)
+
+---
+
+## Historical USB path diagnostic 0.4.3
 
 **New console evidence:** Launch Probe 0.4.2 displayed “main reached, log opened” on the user's PS4 Pro (11.00, GoldHEN 2.4b18.9). This confirms that probe reached main. No USB report was found; 0.4.2 did not identify its selected destination or verify writes, so internal fallback remains a possibility. The full engine and SDL startup are still unverified.
 

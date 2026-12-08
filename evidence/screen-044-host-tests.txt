@@ -1,0 +1,8 @@
+PASS path scenario 0: exact destination, errors and write/read-back status
+PASS path scenario 1: exact destination, errors and write/read-back status
+PASS path scenario 2: exact destination, errors and write/read-back status
+PASS path scenario 3: exact destination, errors and write/read-back status
+PASS path scenario 4: exact destination, errors and write/read-back status
+PASS path scenario 5: exact destination, errors and write/read-back status
+PASS path scenario 6: exact destination, errors and write/read-back status
+PASS persistent results rendering, bounds guards and missing-destination case

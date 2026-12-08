@@ -1,0 +1,22 @@
+[
+  {
+    "path": "platform/launch/screen_probe.c",
+    "sha256": "e922c7cf43c7c97a89bda75093087a025f2467ed06fc5db79c957f86369f25ae"
+  },
+  {
+    "path": "platform/launch/path_screen.c",
+    "sha256": "058ec50cffafeb91e5939d907b591dfd2ec0f8d64a8de02e3efa751fcb197c15"
+  },
+  {
+    "path": "platform/launch/path_screen.h",
+    "sha256": "89344029c884e868e6669fe10715beec38fc67a23be93536171b0c86672d8cb1"
+  },
+  {
+    "path": "platform/launch/path_glyphs.h",
+    "sha256": "bcf247e223cdbef4fb4422d59feafac1b44b8cdcd4d0ac70a788191edb224230"
+  },
+  {
+    "path": "scripts/build-screen-probe.sh",
+    "sha256": "ee0403fd9d462579715ce40a7c911870853b9f67d9f6a45fd99fc5e405397175"
+  }
+]
