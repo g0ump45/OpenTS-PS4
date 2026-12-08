@@ -1,0 +1,10 @@
+[
+  {
+    "path": "platform/launch/path_probe.c",
+    "sha256": "5da51b209590cd381386e7817e6eecf7e2928b9fc2ead72aeede0970ef0fedd5"
+  },
+  {
+    "path": "scripts/build-path-probe.sh",
+    "sha256": "88b8b601f47dde73a479bbf4b9a3f908165674cc9d8b4caac947332ac701de49"
+  }
+]

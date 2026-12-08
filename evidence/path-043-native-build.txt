@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40011",
+  "contentId": "IV0000-OTPS40011_00-OPENTSPS4PATH001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/path-probe/probe.elf",
+      "bytes": 87520,
+      "sha256": "4bc3395dc3276a23cb9b39e85639342c0659996ebed0bd0110f4c88415ac27ec"
+    },
+    {
+      "path": "build/path-probe/probe/probe.oelf",
+      "bytes": 89504,
+      "sha256": "ff0cd80ac3f60508e3073895a3e173a28e74ce088b818359d3f239d7ac665c81"
+    },
+    {
+      "path": "build/path-probe/probe/eboot.bin",
+      "bytes": 69856,
+      "sha256": "e3ebcb4e6d168f7b901004d7930806cfdaa2cafc0b87528ed13bc1ee76d0f5c2"
+    },
+    {
+      "path": "build/path-probe/probe/IV0000-OTPS40011_00-OPENTSPS4PATH001.pkg",
+      "bytes": 6619136,
+      "sha256": "30acdd111eaf24773020af0374373a78d8e10878baf6db74ba427ce0e4d88cd2"
+    }
+  ]
+}

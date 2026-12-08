@@ -1,4 +1,14 @@
-# OpenTS-PS4 - launch-isolation candidates 0.4.2
+# OpenTS-PS4 - USB path diagnostic 0.4.3
+
+**New console evidence:** Launch Probe 0.4.2 displayed “main reached, log opened” on the user's PS4 Pro (11.00, GoldHEN 2.4b18.9). This confirms that probe reached main. No USB report was found; 0.4.2 did not identify its selected destination or verify writes, so internal fallback remains a possibility. The full engine and SDL startup are still unverified.
+
+Try **OpenTS-PS4-0.4.3-usb-path-probe.pkg**, title `OTPS40011`. It identifies the exact USB/internal path, reports open error codes, and checks write/read-back. Insert USB before launch; no game data is needed. A black surface is expected. Close using the PS menu.
+
+[0.4.3 test instructions and possible log locations](docs/PATH-043-RELEASE-NOTES.md) | [game data folder tree](docs/GAME-DATA.md)
+
+---
+
+## Historical launch-isolation candidates 0.4.2
 
 **Console reports:** Controls Test 0.4 and both 0.4.1 diagnostics failed to open with CE-34878-0; the two 0.4.1 builds produced no USB logs. Target now confirmed: **PS4 Pro, firmware 11.00, GoldHEN 2.4b18.9**. No successful console launch is claimed.
 
