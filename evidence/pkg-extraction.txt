@@ -1,0 +1,7 @@
+Extracting in parallel...
+build/ps4/extracted/uroot/eboot.bin
+build/ps4/extracted/uroot/sce_module/libc.prx
+build/ps4/extracted/uroot/sce_module/libSceFios2.prx
+build/ps4/extracted/uroot/sce_sys/about/right.sprx
+build/ps4/extracted/uroot/sce_sys/keystone
+PASS packaged eboot matches built eboot

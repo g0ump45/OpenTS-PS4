@@ -1,0 +1,7 @@
+# Third-party notices
+
+The boot-test package links SDL2 from OpenOrbis v0.5.4 and OpenOrbis runtime libraries. SDL2 is by Sam Lantinga and contributors, under the zlib license; its unmodified license notice is reproduced in `SDL2-LICENSE.txt`. OpenOrbis is an open source toolchain; its SDK license is reproduced in `OPENORBIS-LICENSE.txt`. Runtime stub modules `libc.prx`, `libSceFios2.prx` and `right.sprx` are copied from the official SDK sample, not from a console or Sony SDK. Review the upstream notices when distributing a later build.
+
+The icon and diagnostic glyphs are original simple geometry authored for this project. No external font or FreeType library is used.
+
+The retained engine snapshot includes miniaudio, LZO, JSON and VQALib sources and their existing notices. Those are not linked into this boot test. The GPL engine license and dependency notices must remain available with any future distribution.

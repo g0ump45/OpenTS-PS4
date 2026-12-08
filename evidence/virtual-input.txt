@@ -1,0 +1,9 @@
+OpenTS-PS4 0.1 boot test; engine not linked; log_file=boot.log writable=1
+DATA root=build/host/fixture mask=3
+SDL linked=2.0.20 driver=dummy
+DISPLAY 1024x768 hz=0
+SCALING output=1024x768 logical=960x540 dest=0,96 1024x576
+PAD name=Virtual Joystick vendor=0000 product=0000 ds4_usb_id=0 guid=00000000000000000000000000007601 axes=6 buttons=16
+PAD mapped_controller=1
+INPUT BUTTON 0 DOWN
+BOOT_TEST_COMPLETE frames=5 input_events=1 data_mask=3

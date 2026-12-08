@@ -1,0 +1,12 @@
+build/
+*.pkg
+*.elf
+*.oelf
+eboot.bin
+pkg.gp4
+sce_sys/
+*.log
+__pycache__/
+core
+core.*
+.tools/

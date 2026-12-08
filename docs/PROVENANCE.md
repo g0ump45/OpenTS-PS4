@@ -1,0 +1,19 @@
+# Source provenance and preservation
+
+Imported `engine/` from local `fixes-20261208/arm64`, without editing it. All **1,423 files** were compared by SHA256 after copying; see `evidence/engine-import-manifest.json`. This local development tree contains later work than the ARM64 repository's default branch and is not represented as an exact checkout of that branch.
+
+GitHub default branches inspected read-only on 8 December 2026:
+
+| Repository | Visibility | Revision observed |
+|---|---|---|
+| g0ump45/OpenTS-A | Public | `bbd5c60932f9cca40a2cc71f4fcd678cad497bbd` |
+| g0ump45/OpenTS-ARM64 | Public | `4c717554b330d1c031a6d5e680a1af2d32ae49e2` |
+| g0ump45/OpenTS-RISCV | Private | `bffbe083eab9bdce746ebe18d4b76c30c4e2f1ff` |
+
+Only the newly created **private** `g0ump45/OpenTS-PS4` repository receives this work. No existing repository branches, releases or visibility settings were changed. The original local builds remain in place. `evidence/existing-builds-manifest.json` records all 31 pre-existing files in the workspace's `dist/` directory; their hashes are verified again before delivery. PS4 development tools live separately in `ps4-work/`, and PS4 code lives in `OpenTS-PS4/`.
+
+The existing root license was copied from `multiplayer-20261205/source/LICENSE.md`; source notices and dependency licenses remain in the snapshot. No game archives, console firmware, credentials or SDK downloads are part of the source commit.
+
+OpenOrbis download SHA256: `3c7cd5bb593ca74fa1c13fd59f3938dc0fc07985167f7275063019e63abe4526`.
+
+Ubuntu OpenSSL compatibility package SHA256: `7cf39d70a639017d1dd7c8d36daa2258063608688e449fddf40ffdd46f992a78`.

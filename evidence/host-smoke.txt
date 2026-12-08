@@ -1,0 +1,9 @@
+OpenTS-PS4 0.1 boot test; engine not linked; log_file=boot.log writable=1
+DATA root=/data/opents-ps4/data mask=0
+DATA root=/mnt/usb0/opents-ps4/data mask=0
+DATA root=/mnt/usb1/opents-ps4/data mask=0
+DATA root=/app0/data mask=0
+SDL linked=2.0.20 driver=dummy
+DISPLAY 1024x768 hz=0
+SCALING output=1024x768 logical=960x540 dest=0,96 1024x576
+BOOT_TEST_COMPLETE frames=5 input_events=0 data_mask=0

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+engine/** -text
+LICENSE.md -text
+*.png -text
+*.flac -text
+*.opus -text
+*.wav -text

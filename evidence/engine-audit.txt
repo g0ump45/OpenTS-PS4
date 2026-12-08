@@ -1,0 +1,108 @@
+PROBE engine/code/portmaster_main.cpp (existing Linux platform, not a PS4 engine target)
+In file included from engine/code/portmaster_main.cpp:7:
+In file included from engine/code/always.h:7:
+In file included from engine/code/android_compat.h:47:
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/cmath:341:9: error: no member named 'abs' in the global namespace; did you mean 'fabs'?
+  341 | using ::abs;
+      |       ~~^
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/math.h:295:13: note: 'fabs' declared here
+  295 | double      fabs(double);
+      |             ^
+In file included from engine/code/portmaster_main.cpp:7:
+In file included from engine/code/always.h:7:
+In file included from engine/code/android_compat.h:53:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/algorithm:643:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/memory:681:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/atomic:571:
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/__threading_support:539:11: error: use of undeclared identifier 'nanosleep'
+  539 |    while (nanosleep(&__ts, &__ts) == -1 && errno == EINTR);
+      |           ^
+In file included from engine/code/portmaster_main.cpp:7:
+In file included from engine/code/always.h:7:
+engine/code/android_compat.h:382:30: error: use of undeclared identifier 'usleep'; did you mean 'sleep'?
+  382 | inline void Sleep(DWORD ms){ usleep(ms*1000); }
+      |                              ^~~~~~
+      |                              sleep
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/unistd.h:81:10: note: 'sleep' declared here
+   81 | unsigned sleep(unsigned);
+      |          ^
+In file included from engine/code/portmaster_main.cpp:7:
+In file included from engine/code/always.h:7:
+engine/code/android_compat.h:1197:14: error: use of undeclared identifier 'fileno'
+ 1197 |     int fd = fileno(f);
+      |              ^
+In file included from engine/code/portmaster_main.cpp:12:
+In file included from engine/code/_map.h:22:
+In file included from engine/code/mouse.h:37:
+In file included from engine/code/scroll.h:35:
+In file included from engine/code/tab.h:36:
+In file included from engine/code/sidebar.h:37:
+In file included from engine/code/power.h:35:
+In file included from engine/code/radar.h:36:
+In file included from engine/code/display.h:38:
+In file included from engine/code/layer.h:35:
+In file included from engine/code/object.h:35:
+engine/code/abstract.h:142:16: warning: 'Post_Load' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+  142 |                 virtual void Post_Load(void);
+      |                              ^
+engine/code/persist.h:28:15: note: overridden virtual function is here
+   28 |         virtual void Post_Load(void) {}
+      |                      ^
+In file included from engine/code/portmaster_main.cpp:12:
+In file included from engine/code/_map.h:22:
+In file included from engine/code/mouse.h:37:
+In file included from engine/code/scroll.h:35:
+In file included from engine/code/tab.h:36:
+In file included from engine/code/sidebar.h:37:
+In file included from engine/code/power.h:35:
+In file included from engine/code/radar.h:36:
+In file included from engine/code/display.h:38:
+In file included from engine/code/layer.h:36:
+engine/code/vector.h:60:10: fatal error: 'ranges' file not found
+   60 | #include <ranges>
+      |          ^~~~~~~~
+1 warning and 5 errors generated.
+BLOCKED
+PROBE engine/code/portmaster_network.cpp (existing Linux platform, not a PS4 engine target)
+In file included from engine/code/portmaster_network.cpp:3:
+In file included from engine/code/android_relay_socket.h:4:
+In file included from engine/code/netsocket.h:23:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/memory:681:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/atomic:571:
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/__threading_support:539:11: error: use of undeclared identifier 'nanosleep'
+  539 |    while (nanosleep(&__ts, &__ts) == -1 && errno == EINTR);
+      |           ^
+In file included from engine/code/portmaster_network.cpp:5:
+In file included from engine/platform/portmaster/json.hpp:4643:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/filesystem:238:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/locale:181:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/__locale:42:
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/support/musl/xlocale.h:28:35: error: unknown type name 'locale_t'
+   28 |                                   locale_t) {
+      |                                   ^
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/support/musl/xlocale.h:33:55: error: unknown type name 'locale_t'
+   33 |                                             int base, locale_t) {
+      |                                                       ^
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/support/musl/xlocale.h:38:45: error: unknown type name 'locale_t'
+   38 |                                   int base, locale_t) {
+      |                                             ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+5 errors generated.
+BLOCKED
+PROBE engine/code/audio/audiodevice_ma.cpp (existing Linux platform, not a PS4 engine target)
+In file included from engine/code/audio/audiodevice_ma.cpp:14:
+In file included from engine/code/audio/audiodevice.h:18:
+In file included from /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/atomic:571:
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/OpenOrbis/PS4Toolchain/include/c++/v1/__threading_support:539:11: error: use of undeclared identifier 'nanosleep'
+  539 |    while (nanosleep(&__ts, &__ts) == -1 && errno == EINTR);
+      |           ^
+1 error generated.
+BLOCKED
+C PROBE engine/platform/portmaster/video.c
+PASS
+C PROBE engine/thirdparty/lzo/src/lzo1x_1.c
+PASS
+C PROBE engine/thirdparty/lzo/src/lzo1x_d2.c
+PASS
+C PROBE engine/thirdparty/lzo/src/lzo_init.c
+PASS
