@@ -1,0 +1,3 @@
+PASS 52 previous distribution artifacts unchanged
+PASS 1423 original external source files unchanged
+PASS 1450 native snapshot input hashes still match current source

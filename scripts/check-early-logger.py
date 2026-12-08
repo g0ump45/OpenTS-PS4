@@ -3,10 +3,15 @@
 from pathlib import Path
 import re
 import subprocess
+import argparse
 
 root=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument('--report',default='usb-early-logger.txt')
+parser.add_argument('files',nargs='*')
+args=parser.parse_args()
 lines=[]
-for file in ('build/menu-ps4/opents-ps4-menu.elf','build/startup-ps4/opents-ps4-startup.elf'):
+for file in args.files or ('build/menu-ps4/opents-ps4-menu.elf','build/startup-ps4/opents-ps4-startup.elf'):
     elf=root/file
     sections=subprocess.check_output(['readelf','-SW',str(elf)],text=True)
     address=int(re.search(r'\.init_array\s+INIT_ARRAY\s+([0-9a-f]+)',sections)[1],16)
@@ -17,5 +22,5 @@ for file in ('build/menu-ps4/opents-ps4-menu.elf','build/startup-ps4/opents-ps4-
     assert match and int(match[1],16)==logger, file
     lines.append(f'PASS {file}: first init_array relocation 0x{address:x} -> ot_log_early 0x{logger:x}')
 report='\n'.join(lines)+'\n'
-(root/'evidence/usb-early-logger.txt').write_text(report)
+(root/'evidence'/args.report).write_text(report)
 print(report,end='')

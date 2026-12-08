@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40009",
+  "contentId": "IV0000-OTPS40009_00-OPENTSPS4STRT002",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/launch-fix/startup.elf",
+      "bytes": 2352992,
+      "sha256": "401136ab120834cc092b963431edb4ab174469190e6605a207b93d9dcea43146"
+    },
+    {
+      "path": "build/launch-fix/startup/startup.oelf",
+      "bytes": 2378128,
+      "sha256": "d17ca92df2cad1c489c632188f8fc4edea9906624791f89c5001c34917172f14"
+    },
+    {
+      "path": "build/launch-fix/startup/eboot.bin",
+      "bytes": 2183136,
+      "sha256": "ef673d06ad4265cf070693d6a5d69a1f2f2922ed9e003eb4bd3e413cb57aa1f4"
+    },
+    {
+      "path": "build/launch-fix/startup/IV0000-OTPS40009_00-OPENTSPS4STRT002.pkg",
+      "bytes": 6619136,
+      "sha256": "17ce53c2ec5f4f7eb61365819c881ccb43da7b3f1fbe04f8c27f2b838fe7355e"
+    }
+  ]
+}

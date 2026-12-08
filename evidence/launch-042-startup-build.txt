@@ -1,0 +1,7 @@
+gmake: Warning: File 'Makefile' has modification time 0.083 s in the future
+[ 50%] Building CXX object CMakeFiles/opents-ps4-startup.dir/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA_Portmaster/OpenTS-PS4/platform/ps4/startup_check.cpp.obj
+[ 50%] Building C object CMakeFiles/opents-ps4-startup.dir/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA_Portmaster/OpenTS-PS4/src/logging.c.obj
+[ 75%] Building CXX object CMakeFiles/opents-ps4-startup.dir/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA_Portmaster/OpenTS-PS4/platform/ps4/pad_input.cpp.obj
+[100%] Linking CXX executable opents-ps4-startup.elf
+[100%] Built target opents-ps4-startup
+gmake: warning:  Clock skew detected.  Your build may be incomplete.

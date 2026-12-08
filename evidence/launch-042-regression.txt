@@ -1,0 +1,7 @@
+PASS rejects old duplicate interpreter: build/startup-package/startup.oelf
+PASS rejects old duplicate interpreter: build/usb-logs-package/usb-logs.oelf
+PASS input=0 and converted=1 interpreter; entry/process/alignment: probe
+PASS input=0 and converted=1 interpreter; entry/process/alignment: startup
+PASS input=0 and converted=1 interpreter; entry/process/alignment: engine
+PASS probe object only imports kernel calls/SDK entry, executable NEEDED only libkernel
+PASS restoring renamed probe CRT symbol reproduces canonical SDK object byte-for-byte

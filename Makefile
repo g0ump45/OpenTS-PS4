@@ -9,7 +9,7 @@ VERSION := 00.10
 SDK_BIN := $(SDK)/bin/linux
 # Bundled .NET packager predates Ubuntu 24.04 ICU; metadata uses ASCII only.
 export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT := 1
-OBJ := build/ps4/main.o build/ps4/platform.o
+OBJ := build/ps4/logging.o build/ps4/main.o build/ps4/platform.o
 CFLAGS := --target=x86_64-pc-freebsd12-elf -std=c11 -O2 -Wall -Wextra -fPIC -funwind-tables -DOPENTS_PS4 -isysroot $(SDK) -isystem $(SDK)/include -I$(SDK)/include/SDL2
 LIBS := -lSDL2 -lc -lkernel -lc++ -lSceUserService -lSceVideoOut -lSceAudioOut -lScePad -lSceSysmodule
 .PHONY: all elf check-sdk

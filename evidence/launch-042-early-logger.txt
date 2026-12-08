@@ -1,0 +1,2 @@
+PASS build/launch-fix/engine.elf: first init_array relocation 0x7aecc0 -> ot_log_early 0x20
+PASS build/launch-fix/startup.elf: first init_array relocation 0x1fc780 -> ot_log_early 0x20

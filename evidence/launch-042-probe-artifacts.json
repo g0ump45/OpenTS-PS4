@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40008",
+  "contentId": "IV0000-OTPS40008_00-OPENTSPS4LNCH001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/launch-fix/probe.elf",
+      "bytes": 87120,
+      "sha256": "7d76cf727927b7ac7942594195fb24beb552c721e5388be9ae1e0532f3e5e795"
+    },
+    {
+      "path": "build/launch-fix/probe/probe.oelf",
+      "bytes": 88656,
+      "sha256": "ae41c712f7f3498fe084347f607ecbe6a1bee91b5e9fa6d4ad68bfb22feb24a7"
+    },
+    {
+      "path": "build/launch-fix/probe/eboot.bin",
+      "bytes": 69392,
+      "sha256": "3f9c9bf5c597016eee9808163f6d371f1be451e5e86dc293591eda7b572afda0"
+    },
+    {
+      "path": "build/launch-fix/probe/IV0000-OTPS40008_00-OPENTSPS4LNCH001.pkg",
+      "bytes": 6619136,
+      "sha256": "208711e46eeaa543bd9218fc027dd9da01682c0e16d3b299243062e404c15335"
+    }
+  ]
+}

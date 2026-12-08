@@ -77,14 +77,18 @@ int main(int argc,char **argv) {
         bool cross=pad.buttons[SDL_CONTROLLER_BUTTON_A];
         if(cross&&!pressed) {SDL_AtomicSet(&tone,!SDL_AtomicGet(&tone));fprintf(stderr,"STARTUP_TONE enabled=%d\n",SDL_AtomicGet(&tone));}
         pressed=cross;
+#ifdef OPENTS_PS4_HOST_TEST
         if(pad.buttons[SDL_CONTROLLER_BUTTON_START]) quit=true;
+#else
+        if(pad.buttons[SDL_CONTROLLER_BUTTON_START]) {SDL_AtomicSet(&tone,0);status="USE PS MENU TO CLOSE THIS TEST";}
+#endif
         SDL_SetRenderDrawColor(renderer,12,25,35,255);SDL_RenderClear(renderer);
         label(renderer,30,35,"OPENTS PS4 STARTUP CHECK - NO GAME DATA NEEDED");
         label(renderer,30,90,status);
         label(renderer,30,145,pad.connected?"PAD CONNECTED":"PAD NOT CONNECTED OR NOT CHECKED YET");
         char text[100];snprintf(text,sizeof(text),"LEFT STICK %d %d",pad.axes[0],pad.axes[1]);label(renderer,30,180,text);
         label(renderer,30,235,"LOGS: USB / OPENTS-PS4 / LOGS");
-        label(renderer,30,270,"OPTIONS TO EXIT AFTER PAD CHECK");
+        label(renderer,30,270,"USE PS MENU TO CLOSE THIS TEST");
         label(renderer,30,330,"GAME DATA: USB / OPENTS-PS4 / DATA");
         label(renderer,30,365,"TIBSUN.MIX AND LOCAL.MIX DIRECTLY INSIDE DATA");
 #ifdef OPENTS_PS4_HOST_TEST

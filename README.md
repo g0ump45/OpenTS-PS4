@@ -1,4 +1,18 @@
-# OpenTS-PS4 - USB logging diagnostic 0.4.1
+# OpenTS-PS4 - launch-isolation candidates 0.4.2
+
+**Console reports:** Controls Test 0.4 and both 0.4.1 diagnostics failed to open with CE-34878-0; the two 0.4.1 builds produced no USB logs. Target now confirmed: **PS4 Pro, firmware 11.00, GoldHEN 2.4b18.9**. No successful console launch is claimed.
+
+The native link step had produced an extra interpreter header, resulting in two `PT_INTERP` entries after OpenOrbis conversion. The 0.4.2 candidates suppress the compiler-added interpreter and validate the converted layout. This is a confirmed artifact correction, **not a confirmed diagnosis or hardware fix**.
+
+Try **OpenTS-PS4-0.4.2-launch-probe.pkg** (`OTPS40008`) first. It uses direct kernel calls to request an entry notification before the C runtime, then another notification from main. It needs no game data, SDL, controller or audio initialization. Leave USB connected before launch; it tries `opents-ps4/logs/launch-probe.log`, then internal storage. Close it from the PS menu; a black application surface is expected.
+
+[0.4.2 installation, test order and interpretation](docs/LAUNCH-042-RELEASE-NOTES.md) | [game data folder tree](docs/GAME-DATA.md)
+
+The corrected Startup Check (`OTPS40009`) and Engine Retry (`OTPS40010`) are separate candidate installations. Only proceed to them after the simpler probe succeeds. Full engine data belongs at **`USB/opents-ps4/data/`** or **`/data/opents-ps4/data/`**; saves/settings remain at `/data/opents-ps4/user`. Earlier packages and the external PortMaster source are preserved. Source and packages remain private and unpublished.
+
+---
+
+## Historical 0.4.1 diagnostic implementation
 
 **Hardware report:** the user's first console test, Controls Test 0.4, failed with CE-34878-0. No console log or firmware version is available yet. The cause is undiagnosed. New builds below are not physically verified and are not a confirmed crash fix.
 

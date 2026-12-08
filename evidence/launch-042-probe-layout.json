@@ -1,0 +1,160 @@
+[
+  {
+    "path": "/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/launch-fix/probe.elf",
+    "entry": 32,
+    "interpreterCount": 0,
+    "headers": [
+      {
+        "type": 1,
+        "flags": 5,
+        "offset": 16384,
+        "address": 0,
+        "filesz": 1872,
+        "memsz": 1872,
+        "alignment": 16384
+      },
+      {
+        "type": 1,
+        "flags": 4,
+        "offset": 18256,
+        "address": 1872,
+        "filesz": 1856,
+        "memsz": 1856,
+        "alignment": 4096
+      },
+      {
+        "type": 1,
+        "flags": 6,
+        "offset": 32768,
+        "address": 16384,
+        "filesz": 16400,
+        "memsz": 16400,
+        "alignment": 16384
+      },
+      {
+        "type": 1,
+        "flags": 6,
+        "offset": 65536,
+        "address": 49152,
+        "filesz": 16624,
+        "memsz": 19816,
+        "alignment": 16384
+      },
+      {
+        "type": 2,
+        "flags": 6,
+        "offset": 33256,
+        "address": 16872,
+        "filesz": 352,
+        "memsz": 352,
+        "alignment": 8
+      },
+      {
+        "type": 1685382482,
+        "flags": 4,
+        "offset": 32768,
+        "address": 16384,
+        "filesz": 16400,
+        "memsz": 16400,
+        "alignment": 1
+      },
+      {
+        "type": 1685382480,
+        "flags": 4,
+        "offset": 20060,
+        "address": 3676,
+        "filesz": 52,
+        "memsz": 52,
+        "alignment": 4
+      },
+      {
+        "type": 1685382481,
+        "flags": 6,
+        "offset": 0,
+        "address": 0,
+        "filesz": 0,
+        "memsz": 0,
+        "alignment": 0
+      }
+    ]
+  },
+  {
+    "path": "/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/launch-fix/probe/probe.oelf",
+    "entry": 32,
+    "interpreterCount": 1,
+    "headers": [
+      {
+        "type": 1,
+        "flags": 5,
+        "offset": 16384,
+        "address": 0,
+        "filesz": 16384,
+        "memsz": 16384,
+        "alignment": 16384
+      },
+      {
+        "type": 1627389968,
+        "flags": 4,
+        "offset": 32768,
+        "address": 16384,
+        "filesz": 49152,
+        "memsz": 49152,
+        "alignment": 16384
+      },
+      {
+        "type": 1,
+        "flags": 6,
+        "offset": 81920,
+        "address": 65536,
+        "filesz": 240,
+        "memsz": 3440,
+        "alignment": 16384
+      },
+      {
+        "type": 1627389953,
+        "flags": 4,
+        "offset": 81920,
+        "address": 65536,
+        "filesz": 80,
+        "memsz": 80,
+        "alignment": 8
+      },
+      {
+        "type": 2,
+        "flags": 6,
+        "offset": 88208,
+        "address": 88208,
+        "filesz": 448,
+        "memsz": 448,
+        "alignment": 8
+      },
+      {
+        "type": 3,
+        "flags": 4,
+        "offset": 16384,
+        "address": 0,
+        "filesz": 21,
+        "memsz": 21,
+        "alignment": 1
+      },
+      {
+        "type": 1685382480,
+        "flags": 4,
+        "offset": 20060,
+        "address": 3676,
+        "filesz": 52,
+        "memsz": 52,
+        "alignment": 4
+      },
+      {
+        "type": 1627389952,
+        "flags": 4,
+        "offset": 87120,
+        "address": 0,
+        "filesz": 1536,
+        "memsz": 0,
+        "alignment": 16
+      }
+    ]
+  }
+]

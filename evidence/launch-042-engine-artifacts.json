@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40010",
+  "contentId": "IV0000-OTPS40010_00-OPENTSPS4ENGN002",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/launch-fix/engine.elf",
+      "bytes": 67744072,
+      "sha256": "292125920f58b04d8ad3d7845c99334aeb115dcd66fe69a667b1f0d16090658d"
+    },
+    {
+      "path": "build/launch-fix/engine/engine.oelf",
+      "bytes": 68143304,
+      "sha256": "47806a66e0c60a6696715b2c1ae2cb233e666157498d833b2ad815a2824b5c33"
+    },
+    {
+      "path": "build/launch-fix/engine/eboot.bin",
+      "bytes": 8569152,
+      "sha256": "00cc9df60cc7cac5e57bae48030019ab1dbbc07084a35bb5d2070f6dad6c8ef1"
+    },
+    {
+      "path": "build/launch-fix/engine/IV0000-OTPS40010_00-OPENTSPS4ENGN002.pkg",
+      "bytes": 10944512,
+      "sha256": "c58520c2138dce8059045014703da4fe20c6c1e2ee44b1f7005fbd0087660385"
+    }
+  ]
+}
