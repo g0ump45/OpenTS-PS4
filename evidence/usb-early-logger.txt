@@ -1,0 +1,2 @@
+PASS build/menu-ps4/opents-ps4-menu.elf: first init_array relocation 0x7b2cc0 -> ot_log_early 0x4020
+PASS build/startup-ps4/opents-ps4-startup.elf: first init_array relocation 0x200780 -> ot_log_early 0x4020

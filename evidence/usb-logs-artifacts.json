@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40006",
+  "contentId": "IV0000-OTPS40006_00-OPENTSPS4LOGS001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/menu-ps4/opents-ps4-menu.elf",
+      "bytes": 67744144,
+      "sha256": "6aa8dccbd4be4633051380e53334a5a427d0cb2febb26f3bb0ccbdc6d11f4192"
+    },
+    {
+      "path": "build/usb-logs-package/usb-logs.oelf",
+      "bytes": 68143392,
+      "sha256": "b58926780a3ff8b0bd3b07178d7dc0df45643c0ea2a37cc216f53027f5ea9089"
+    },
+    {
+      "path": "build/usb-logs-package/eboot.bin",
+      "bytes": 8569216,
+      "sha256": "038db257461fc0c0309d10f9c2d428e2f9f03b3e41f3116373603e26f127070e"
+    },
+    {
+      "path": "build/usb-logs-package/IV0000-OTPS40006_00-OPENTSPS4LOGS001.pkg",
+      "bytes": 10944512,
+      "sha256": "3743df41f4f41303b027681c246572e40a561abdc1c55a77374fb8e8aebb8853"
+    }
+  ]
+}

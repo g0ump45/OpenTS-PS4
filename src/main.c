@@ -2,6 +2,7 @@
 #define SDL_MAIN_HANDLED
 #include <SDL.h>
 #include "platform.h"
+#include "logging.h"
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -73,7 +74,9 @@ int main(int argc,char **argv) {
 #else
     snprintf(logpath,sizeof(logpath),"boot.log");
 #endif
-    logfile=fopen(logpath,"w");
+    ot_log_init();
+    ot_log_stage("BOOT_DIAGNOSTIC_MAIN");
+    logfile=fopen(logpath,"a");
 #ifdef OPENTS_PORTMASTER
     report("OpenTS-PS4 0.4 controls test; waiting for game data; log_file=%s writable=%d",logpath,logfile!=NULL);
 #else

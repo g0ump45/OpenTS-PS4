@@ -1,0 +1,3 @@
+PASS usb0 live stdout/stderr/stage writes; append and previous log preservation
+PASS usb1 live stdout/stderr/stage writes; append and previous log preservation
+PASS internal live stdout/stderr/stage writes; append and previous log preservation

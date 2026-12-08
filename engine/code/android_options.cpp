@@ -82,6 +82,7 @@
 #include <vector>
 #ifdef OPENTS_PS4
 #include "menu_probe.h"
+#include "campaign_probe.h"
 #endif
 
 namespace {
@@ -1331,7 +1332,12 @@ bool Save_Menu(Menu & menu, int mode)
 		} else if (mode == 2) {
 			ScenarioActive = false;
       TacticalActive = false;
-      if (Load_Game(filename.c_str())) return true;
+      if (Load_Game(filename.c_str())) {
+#ifdef OPENTS_PS4
+        PS4_Campaign_Load_Observed();
+#endif
+        return true;
+      }
 			menu.Message("Load failed", "This save could not be loaded.");
 		} else {
 			std::error_code error;

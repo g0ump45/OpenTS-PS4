@@ -2309,7 +2309,7 @@ void DisplayClass::Mouse_Left_Release(Coord const & coord, Cell const & cell, Ob
 			ProximityCheck = Passes_Proximity_Check(PendingObject, PendingHouse, CursorSize, placement);
 		}
 		DebugString("PortMaster placement: %s at (%d,%d), proximity=%d shroud=%d.\n",
-			PendingObject->IniName, placement.X, placement.Y, ProximityCheck, ShroudCheck);
+			PendingObject->IniName.c_str(), placement.X, placement.Y, ProximityCheck, ShroudCheck);
 #else
 		if (PendingObject->RTTI == RTTI_BUILDINGTYPE) {
 			ProximityCheck = Passes_Proximity_Check(PendingObject, PendingHouse, CursorSize, ZoneCell+ZoneOffset);

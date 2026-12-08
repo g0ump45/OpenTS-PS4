@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40007",
+  "contentId": "IV0000-OTPS40007_00-OPENTSPS4DIAG001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/startup-ps4/opents-ps4-startup.elf",
+      "bytes": 2352776,
+      "sha256": "4ee59aeaabf358c10398f5fe5163a6e86d409ed4adb72c2d11d1585efd20f567"
+    },
+    {
+      "path": "build/startup-package/startup.oelf",
+      "bytes": 2377944,
+      "sha256": "2c0a671abce269921540bb2a42091ee159b932b0511f9831f3ace6e3bc9e0631"
+    },
+    {
+      "path": "build/startup-package/eboot.bin",
+      "bytes": 2183216,
+      "sha256": "713beb60be2d0cefe71f7c396908da7d80587262c478c85a22666c93860f21dd"
+    },
+    {
+      "path": "build/startup-package/IV0000-OTPS40007_00-OPENTSPS4DIAG001.pkg",
+      "bytes": 6619136,
+      "sha256": "5a4f884861f78e2e148ee91cbc3249a23b68158106a8d9b198ed41f80038e106"
+    }
+  ]
+}

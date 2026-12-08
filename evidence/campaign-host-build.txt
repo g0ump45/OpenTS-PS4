@@ -1,0 +1,5 @@
+[  0%] Building C object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/src/logging.c.o
+[  0%] Building C object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/src/main.c.o
+[  1%] Building CXX object CMakeFiles/opents-ps4-menu.dir/main.cpp.o
+[  2%] Linking CXX executable opents-ps4-menu
+[100%] Built target opents-ps4-menu

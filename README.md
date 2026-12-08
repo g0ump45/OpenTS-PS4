@@ -1,4 +1,19 @@
-# OpenTS-PS4 - 0.4 DualShock 4 controls test
+# OpenTS-PS4 - USB logging diagnostic 0.4.1
+
+**Hardware report:** the user's first console test, Controls Test 0.4, failed with CE-34878-0. No console log or firmware version is available yet. The cause is undiagnosed. New builds below are not physically verified and are not a confirmed crash fix.
+
+**Put game data at `USB/opents-ps4/data/`**, with `tibsun.mix`, `local.mix` and the remaining complete game data directly inside that folder. Internal alternative: `/data/opents-ps4/data`. See [game data, saves and USB logs](docs/GAME-DATA.md) for the folder tree.
+
+USB logging diagnostic builds append immediately to **`USB/opents-ps4/logs/opents-ps4.log`**. Insert a writable USB drive before launch. USB0 is preferred, then USB1; internal fallback is `/data/opents-ps4/user/menu.log`. Prior internal logs are copied to USB when available. Saves/settings remain internal at `/data/opents-ps4/user`.
+
+- **Startup Check**, title `OTPS40007`: separate app without engine/game data; staged video, direct pad and quiet audio-tone checks. Try this first for the launch failure. Cross toggles tone after initialization; Options exits.
+- **USB Logs Test**, title `OTPS40006`: full engine with early USB logging and startup markers. Separate installation from Controls Test 0.4.
+
+[Installation and diagnostic release notes](docs/USB-LOGS-RELEASE-NOTES.md). Both packages are private, unpublished test builds. No firmware changes are needed or requested. The ongoing base production/save/load fixture is experimental; campaign completion is not certified.
+
+---
+
+## Historical 0.4 local validation
 
 Native PS4 executable and homebrew PKG built with direct OpenOrbis pad input. Local Linux tests using the PS4 frontend navigated the real menus and exercised campaign/skirmish selection, move orders, drag selection, camera control, groups, pause/resume and input recovery.
 

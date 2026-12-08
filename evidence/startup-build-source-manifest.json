@@ -1,0 +1,30 @@
+[
+  {
+    "path": "src/logging.c",
+    "sha256": "72264776b677c6b98c250a009276b2827c67223c33b6b32bb8a0285d05b40253"
+  },
+  {
+    "path": "src/logging.h",
+    "sha256": "97b2ab3712e84642b9efd658312c9e1d80f13d741bff6f27da6e57f6ce6e03a1"
+  },
+  {
+    "path": "src/debug_draw.h",
+    "sha256": "ce92ce6263c9ea401be34d6a46beb5cb9c8887f338fdb4d8b4c316db5d8681ad"
+  },
+  {
+    "path": "platform/ps4/startup_check.cpp",
+    "sha256": "2610e6c691a5407fab678680b059545c0f455b45670e247ee013b87ef3ee8a72"
+  },
+  {
+    "path": "platform/ps4/pad_input.cpp",
+    "sha256": "a44991a682ec1f898a55f293ef8f551dc06f18e10857adf0b0ada305a0f1df4e"
+  },
+  {
+    "path": "platform/ps4/pad_input.h",
+    "sha256": "dd2bca4179270322ba1bb915d663f7f90819d4c3e159b810de4649eceaaa5c97"
+  },
+  {
+    "path": "platform/startup/CMakeLists.txt",
+    "sha256": "79850873b3fcc4dbcd0f1f464369081361ec7f9a96fdf5db0dd874af4f4c8b76"
+  }
+]

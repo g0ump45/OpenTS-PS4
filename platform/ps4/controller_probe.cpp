@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include "controller_probe.h"
+#include "campaign_probe.h"
 #ifdef OPENTS_PS4_HOST_TEST
 #include "always.h"
 #include "pad_input.h"
@@ -23,7 +24,7 @@
 #include <cmath>
 #include <cstring>
 namespace {
-bool Enabled() {return SDL_getenv("OPENTS_PS4_CONTROLLER_TEST")!=nullptr;}
+bool Enabled() {return SDL_getenv("OPENTS_PS4_CONTROLLER_TEST")!=nullptr||PS4_Campaign_Test_Enabled();}
 PS4PadRaw raw;
 int target_x=0,target_y=0,target_stage=0,completed=0,game_stage=0;
 bool target_click=true,drag_seen=false;
@@ -56,8 +57,11 @@ void Target(int x,int y,bool click=true) {target_x=x;target_y=y;target_click=cli
 void Focus(Uint8 event) {SDL_Event message{};message.type=SDL_WINDOWEVENT;message.window.event=event;message.window.windowID=1;SDL_PushEvent(&message);}
 void Mark(char const *what) {std::fprintf(stderr,"PS4_CONTROLLER_PASS %s frame=%d selected=%d\n",what,Frame,CurrentObject.Count());}
 }
-bool PS4_Controller_Test_Ready() {return !Enabled()||game_stage==14;}
+void PS4_Lab_Target(int x,int y,bool click) {Target(x,y,click);}
+bool PS4_Lab_Target_Busy() {return target_stage!=0;}
+bool PS4_Controller_Test_Ready() {return PS4_Campaign_Test_Enabled()?PS4_Campaign_Test_Ready():!Enabled()||game_stage==14;}
 void PS4_Controller_Mouse_Dispatched(bool pressed,int queued_before) {
+    if(PS4_Campaign_Test_Enabled()) {PS4_Campaign_Test_Mouse(pressed,queued_before);return;}
     if(!Enabled()||pressed) return;
     if(game_stage==1&&unit) {
         std::fprintf(stderr,"PS4_CONTROLLER_SELECT_DISPATCH selected=%d count=%d own=%d loaner=%d player_house=%d ignore=%d band=%d pending=%d\n",unit->IsSelected,CurrentObject.Count(),unit->IsOwnedByPlayer,unit->IsALoaner,unit->House==PlayerPtr,IgnoreInput,TacticalMap->RubberBandStart!=Point2D(0,0),Map.PendingObjectPtr!=nullptr);
@@ -123,9 +127,11 @@ void PS4_Controller_Host_Poll() {
     if(game_stage==11&&Sint32(now-game_deadline)<0) raw.buttons=0x2000;
     if(game_stage==12&&Sint32(now-game_deadline)<0) raw.buttons=0x0008;
     if(game_stage==13&&Sint32(now-game_deadline)>=-200&&Sint32(now-game_deadline)<-100) raw.buttons=0x0008;
+    if(PS4_Campaign_Test_Enabled()) PS4_Campaign_Test_Poll(raw);
     PS4_Pad_Host_Set(raw);
 }
 void PS4_Controller_Game_Tick() {
+    if(PS4_Campaign_Test_Enabled()) {PS4_Campaign_Test_Tick();return;}
     if(!Enabled()) return;
     if(Frame==20) std::fprintf(stderr,"PS4_CONTROLLER_STATE game=%d scenario=%d tactical=%d presentation=%d ignore=%d movie=%d dialog=%d map=%d stage=%d target=%d\n",GameActive,ScenarioActive,TacticalActive,PortMaster_Presentation_Is_Game(),IgnoreInput,Movie_Is_Playing(),int(SpecialDialog),TacticalMap!=nullptr,game_stage,target_stage);
     if(!TacticalMap||!PortMaster_Battlefield_Input_Active()) return;
@@ -224,6 +230,7 @@ void PS4_Controller_Game_Tick() {
 }
 // Called at the actual modal menu boundary to prove the button opened it.
 void PS4_Controller_Menu_Observed(char const *title) {
+    if(PS4_Campaign_Test_Enabled()) {PS4_Campaign_Test_Menu(title);return;}
     if(!Enabled()) return;
     if(game_stage==10&&std::strcmp(title,"Control Groups")==0) {Mark("Touchpad opened Control Groups");game_stage=11;game_deadline=SDL_GetTicks()+300;}
     else if(game_stage==12) {std::fprintf(stderr,"PS4_CONTROLLER_PAUSE_MENU %s\n",title);Mark("Options opened modal menu");game_stage=13;game_deadline=SDL_GetTicks()+400;}
@@ -232,6 +239,7 @@ void PS4_Controller_Menu_Observed(char const *title) {
 bool PS4_Controller_Test_Ready() {return true;}
 void PS4_Controller_Host_Poll() {}
 void PS4_Controller_Menu_Target(int,int) {}
-void PS4_Controller_Game_Tick() {}
+void PS4_Controller_Game_Tick() {
+    if(PS4_Campaign_Test_Enabled()) {PS4_Campaign_Test_Tick();return;}}
 void PS4_Controller_Menu_Observed(char const *) {}
 #endif

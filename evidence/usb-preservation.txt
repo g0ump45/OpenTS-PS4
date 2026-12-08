@@ -1,0 +1,3 @@
+PASS 1423 original external source files preserved
+PASS 47 previous distribution artifacts preserved
+PASS 1446 engine snapshot source hashes still match
