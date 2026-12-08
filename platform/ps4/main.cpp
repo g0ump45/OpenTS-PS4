@@ -59,7 +59,7 @@ int main(int argc,char **argv) {
         fclose(f);freopen(logpath.c_str(),"a",stdout);freopen(logpath.c_str(),"a",stderr);
     }
     setvbuf(stdout,nullptr,_IONBF,0);setvbuf(stderr,nullptr,_IONBF,0);
-    fprintf(stderr,"PS4_ENGINE_START 0.3 play test: SDL audio enabled, networking disabled\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.4 controls test: direct DS4, SDL audio enabled, networking disabled\n");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
     data=SDL_getenv("OPENTS_PS4_TEST_DATA");
@@ -76,7 +76,7 @@ int main(int argc,char **argv) {
     // Resource fallbacks in the inherited engine also use relative file names.
     if(chdir(data)) {fprintf(stderr,"PS4_DATA_CHDIR_FAILED\n");return EXIT_FAILURE;}
     DeploymentConfig.Read_File(Data_Directory().c_str());Init_Search_Folders(DeploymentConfig.SearchPaths.c_str());
-    SDL_SetMainReady();if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMECONTROLLER|SDL_INIT_JOYSTICK)) {fprintf(stderr,"PS4_SDL_FAIL %s\n",SDL_GetError());return EXIT_FAILURE;}
+    SDL_SetMainReady();if(SDL_Init(SDL_INIT_VIDEO)) {fprintf(stderr,"PS4_SDL_FAIL %s\n",SDL_GetError());return EXIT_FAILURE;}
     // Keep an application-level audio reference until SDL_Quit. The SDK backend
     // initializes SceAudioOut but has no matching backend deinitializer.
 #ifndef OPENTS_PS4_HOST_TEST

@@ -85,7 +85,11 @@ class TRect
 		**	Determine is rectangle is valid.
 		*/
 		[[nodiscard]] constexpr bool Is_Valid(void) const {return(Width > 0 && Height > 0);}
-		 bool IsValid;
+#ifdef OPENTS_PS4
+        __declspec(property(get=Is_Valid)) bool IsValid;
+#else
+         bool IsValid;
+#endif
 
 		/*
 		**	Returns size of rectangle if each discrete location within it is presumed
@@ -97,16 +101,32 @@ class TRect
 		**	Fetch points of rectangle (used as a convenience for the programmer).
 		*/
 		[[nodiscard]] constexpr TPoint2D<T> Top_Left(void) const {return(TPoint2D<T>(X, Y));}
-		 TPoint2D<T> TopLeft;
+#ifdef OPENTS_PS4
+        __declspec(property(get=Top_Left)) TPoint2D<T> TopLeft;
+#else
+         TPoint2D<T> TopLeft;
+#endif
 
 		[[nodiscard]] constexpr TPoint2D<T> Top_Right(void) const {return(TPoint2D<T>(T(X + Width - 1), Y));}
-		 TPoint2D<T> TopRight;
+#ifdef OPENTS_PS4
+        __declspec(property(get=Top_Right)) TPoint2D<T> TopRight;
+#else
+         TPoint2D<T> TopRight;
+#endif
 
 		[[nodiscard]] constexpr TPoint2D<T> Bottom_Left(void) const {return(TPoint2D<T>(X, T(Y + Height - 1)));}
-		 TPoint2D<T> BottomLeft;
+#ifdef OPENTS_PS4
+        __declspec(property(get=Bottom_Left)) TPoint2D<T> BottomLeft;
+#else
+         TPoint2D<T> BottomLeft;
+#endif
 
 		[[nodiscard]] constexpr TPoint2D<T> Bottom_Right(void) const {return(TPoint2D<T>(T(X + Width - 1), T(Y + Height - 1)));}
-		 TPoint2D<T> BottomRight;
+#ifdef OPENTS_PS4
+        __declspec(property(get=Bottom_Right)) TPoint2D<T> BottomRight;
+#else
+         TPoint2D<T> BottomRight;
+#endif
 
 
 		/*
@@ -311,5 +331,8 @@ template<class T>
 **	is composed of integers.
 */
 typedef TRect<int> Rect;
+#ifdef OPENTS_PS4
+static_assert(sizeof(Rect)==4*sizeof(int), "PS4 rectangles contain only X, Y, Width and Height");
+#endif
 
 inline const Rect RECT_NONE(0, 0, 0, 0);

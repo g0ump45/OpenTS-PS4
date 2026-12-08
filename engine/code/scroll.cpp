@@ -681,6 +681,11 @@ void ScrollClass::Message_Handler(HWND hwnd, UINT message, WPARAM wParam, LPARAM
 #ifdef __ANDROID__
 	__android_log_print(ANDROID_LOG_INFO, "OpenTS-Tactical", "msg=%u Tactical=%d Scenario=%d Game=%d Map=%p Mouse=%p Dialog=%d Ignore=%d", message, TacticalActive, ScenarioActive, GameActive, TacticalMap, MouseCursor, SpecialDialog, IgnoreInput);
 #endif
+#ifdef OPENTS_PS4
+    if(message==WM_LBUTTONDOWN||message==WM_LBUTTONUP)
+        std::fprintf(stderr,"PS4_POINTER_EDGE message=%u down=%d ignore=%d tactical=%d scenario=%d game=%d dialog=%d\n",message,IsMouseDown,IgnoreInput,TacticalActive,ScenarioActive,GameActive,int(SpecialDialog));
+#endif
+
 	if (!TacticalActive) {
 		return;
 	}
@@ -764,7 +769,10 @@ void ScrollClass::Message_Handler(HWND hwnd, UINT message, WPARAM wParam, LPARAM
 #ifdef OPENTS_PORTMASTER
 				bool const in_view = TacticalRect.Is_Point_Within(Point2D(pts.x, pts.y));
 				if (on_map && in_view) {
-					Map.Mouse_Left_Release(coord, cell, object, What_Action(cell, object, false));
+					#ifdef OPENTS_PS4
+                    std::fprintf(stderr,"PS4_POINTER_RELEASE on_map=%d object=%d action=%d\n",on_map,object!=nullptr,int(What_Action(cell,object,false)));
+#endif
+                    Map.Mouse_Left_Release(coord, cell, object, What_Action(cell, object, false));
 				} else if (IsRubberBand) {
 					Map.Mouse_Left_Release(coord, cell, nullptr, ACTION_NONE);
 				}

@@ -1,0 +1,16 @@
+PS4_PAD_INIT transport=host-raw-fixture physical=0
+PS4_PAD_CONNECTION connected=1
+PASS raw DS4 buttons, signed axes, right stick, triggers, neutral reset and disconnect
+PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=42 handle=7 owned=1
+PS4_PAD_CONNECTION connected=1
+PS4_PAD_CONNECTION connected=0
+PS4_PAD_CONNECTION connected=1
+PS4_PAD_READ_FAILED code=0xffffffff; releasing input and retrying
+PS4_PAD_CONNECTION connected=0
+PS4_PAD_OPEN user=42 handle=7 owned=1
+PS4_PAD_CONNECTION connected=1
+PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=42 handle=7 owned=0
+PS4_PAD_CONNECTION connected=1
+PASS direct Orbis transport: right-stick axes, recenter, reconnect, read failure, handle ownership

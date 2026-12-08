@@ -1,0 +1,3 @@
+[  0%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/object.cpp.o
+[  1%] Linking CXX executable opents-ps4-menu
+[100%] Built target opents-ps4-menu

@@ -1,3 +1,5 @@
+> Historical milestone. For current DS4 controls and test coverage, see [DualShock 4 guide](DUALSHOCK4.md) and [controls results](CONTROLS-RESULTS.md).
+
 # OpenTS-PS4 0.3 — audio and gameplay play test
 
 This build adds the engine's SDL audio output adapter and addresses an object-lifecycle failure found while quitting a campaign. The full engine and homebrew package build for PS4. Campaign and skirmish startup have passed **local Linux validation using the PS4 frontend code**. No physical PS4 execution or audio output has been tested.

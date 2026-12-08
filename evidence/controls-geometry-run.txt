@@ -1,0 +1,1 @@
+PASS computed rectangle corners/validity, updates/copies, 16-byte layout, four-field serialization and 16-pixel tactical input round trip

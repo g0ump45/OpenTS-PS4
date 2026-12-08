@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40004",
+  "contentId": "IV0000-OTPS40004_00-OPENTSPS4CTRL001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/menu-ps4/opents-ps4-menu.elf",
+      "bytes": 67736344,
+      "sha256": "5481715b51141d4601112989dce117fc340dfde732f65eec7b5aa7d9edfcde11"
+    },
+    {
+      "path": "build/controls-package/controls.oelf",
+      "bytes": 68135432,
+      "sha256": "9ee313c7a9f7a3602a57e3935ad248196d7c7197c3be8606a33d5bd4fc12b3ad"
+    },
+    {
+      "path": "build/controls-package/eboot.bin",
+      "bytes": 8569040,
+      "sha256": "a9abe60ec288375f2ae4646c84ec6724fbb88a3d82848943f012a4a5c62e4e23"
+    },
+    {
+      "path": "build/controls-package/IV0000-OTPS40004_00-OPENTSPS4CTRL001.pkg",
+      "bytes": 10944512,
+      "sha256": "5c3cd9d15c2f16261edab3cebeecbe6db02511de08ce22de7d3cb8d71ed53a92"
+    }
+  ]
+}

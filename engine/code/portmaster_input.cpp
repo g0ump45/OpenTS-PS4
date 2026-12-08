@@ -25,18 +25,37 @@
 #include "sidebar.h"
 
 #include <SDL.h>
+#ifdef OPENTS_PS4
+#include "pad_input.h"
+#include "controller_probe.h"
+#ifdef OPENTS_PS4_HOST_TEST
+#include "event.h"
+#endif
+#endif
 
 namespace {
 SDL_GameController *Controller = nullptr;
 SDL_JoystickID ControllerId = -1;
 Uint32 LastMove = 0;
+#ifdef OPENTS_PS4
+PS4PadState PadState;
+bool PadBlocked=false;
+bool PadFocused=true;
+float CursorRemainderX=0,CursorRemainderY=0;
+#endif
 bool LeftHeld = false;
 bool RightHeld = false;
 bool QuitRequested = false;
 bool KeysHeld[256]{};
 int ControlButtons[PM_CONTROL_COUNT] = {SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_BUTTON_B,
 	SDL_CONTROLLER_BUTTON_BACK, SDL_CONTROLLER_BUTTON_START, SDL_CONTROLLER_BUTTON_X,
-	SDL_CONTROLLER_BUTTON_Y, SDL_CONTROLLER_BUTTON_LEFTSHOULDER, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER, -1};
+	SDL_CONTROLLER_BUTTON_Y, SDL_CONTROLLER_BUTTON_LEFTSHOULDER, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER,
+#ifdef OPENTS_PS4
+    SDL_CONTROLLER_BUTTON_LEFTSTICK
+#else
+    -1
+#endif
+};
 int CursorSpeed = 6;
 int CaptureAction = -1;
 int CapturedButton = -1;
@@ -51,7 +70,13 @@ void Load_Controls()
 {
 	if (ControlsLoaded) return;
 	ControlsLoaded = true;
-	FILE *file = std::fopen(User_File_Write_Name("PORTMASTER-CONTROLS.cfg").c_str(), "r");
+	FILE *file = std::fopen(User_File_Write_Name(
+#ifdef OPENTS_PS4
+        "DS4-CONTROLS.cfg"
+#else
+        "PORTMASTER-CONTROLS.cfg"
+#endif
+).c_str(), "r");
 	if (!file) return;
 	int version = 0, values[PM_CONTROL_COUNT]{};
 	bool valid = std::fscanf(file, "%d", &version) == 1 && (version == 1 || version == 2);
@@ -130,7 +155,11 @@ void Set_Pointer_From_Frame(int x, int y)
 	Point2D const point = PortMaster_Pointer_From_Frame(
 		Point2D(std::clamp(x, left, left + width - 1), std::clamp(y, top, top + height - 1)));
 	Keyboard->Set_Mouse_Position(point.X, point.Y);
-	Video_Mark_Dirty();
+#ifdef OPENTS_PS4
+    if(PortMaster_Battlefield_Input_Active())
+        Map.Message_Handler(nullptr,WM_MOUSEMOVE,KeysHeld[VK_SHIFT]?0x0004u:0,MAKELPARAM(point.X,point.Y));
+#endif
+    Video_Mark_Dirty();
 }
 
 bool Set_Pointer_From_Window(float x, float y)
@@ -159,12 +188,28 @@ void SendClick(unsigned short key, bool pressed, bool &held)
 		UINT const message = key == KN_LMOUSE
 			? (pressed ? WM_LBUTTONDOWN : WM_LBUTTONUP)
 			: (pressed ? WM_RBUTTONDOWN : WM_RBUTTONUP);
-		Map.Message_Handler(nullptr, message, 0, MAKELPARAM(point.X, point.Y));
-	}
+#ifdef OPENTS_PS4_HOST_TEST
+        int queued_before=int(OutList.size());
+#endif
+        Map.Message_Handler(nullptr, message,
+#ifdef OPENTS_PS4
+            KeysHeld[VK_SHIFT]?0x0004u:0,
+#else
+            0,
+#endif
+            MAKELPARAM(point.X, point.Y));
+#ifdef OPENTS_PS4_HOST_TEST
+        if(key==KN_LMOUSE) PS4_Controller_Mouse_Dispatched(pressed,queued_before);
+#endif
+    }
 }
 
 void ReleaseClicks()
 {
+#ifdef OPENTS_PS4
+    // Focus/disconnect must cancel a drag, not commit an order at its endpoint.
+    if((LeftHeld||RightHeld)&&ScenarioActive&&TacticalActive) Map.Abort_Drag_Select();
+#endif
 	SendClick(KN_LMOUSE, false, LeftHeld);
 	SendClick(KN_RMOUSE, false, RightHeld);
 }
@@ -191,20 +236,53 @@ int AxisMovement(Sint16 value)
 	return std::abs(static_cast<int>(value)) >= 8192 ? value / (16000 / CursorSpeed) : 0;
 }
 
+#ifdef OPENTS_PS4
+Sint16 PadAxis(SDL_GameControllerAxis axis) {return PadState.axes[axis];}
+int PadButton(SDL_GameControllerButton button) {return PadState.buttons[button];}
+#else
+Sint16 PadAxis(SDL_GameControllerAxis axis) {return SDL_GameControllerGetAxis(Controller,axis);}
+int PadButton(SDL_GameControllerButton button) {return SDL_GameControllerGetButton(Controller,button);}
+#endif
 void MovePointer()
 {
 	Uint32 const now = SDL_GetTicks();
-	if (!Controller || !Keyboard || now - LastMove < 16) {
+	if (
+#ifdef OPENTS_PS4
+        !PadState.connected || PadBlocked || !PadFocused ||
+#else
+        !Controller ||
+#endif
+        !Keyboard || now - LastMove < 16) {
 		return;
 	}
-	LastMove = now;
+	#ifdef OPENTS_PS4
+    float const elapsed=std::min<Uint32>(now-LastMove,50)/1000.0f;
+#endif
+    LastMove = now;
 
-	int const dx = AxisMovement(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_LEFTX)) +
-		CursorSpeed * (SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_RIGHT) -
-		     SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_LEFT));
-	int const dy = AxisMovement(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_LEFTY)) +
-		CursorSpeed * (SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_DOWN) -
-		     SDL_GameControllerGetButton(Controller, SDL_CONTROLLER_BUTTON_DPAD_UP));
+#ifdef OPENTS_PS4
+    // Continuous deadzone/curve and elapsed time prevent an abrupt jump at
+    // the deadzone edge and polling-rate-dependent cursor speed.
+    auto velocity=[](Sint16 raw) {
+        float value=std::abs(int(raw))/32768.0f;
+        if(value<=0.20f) return 0.0f;
+        value=(value-0.20f)/0.80f;
+        return (raw<0?-1.0f:1.0f)*value*value;
+    };
+    bool const precision=PadAxis(SDL_CONTROLLER_AXIS_TRIGGERLEFT)>8192;
+    float const speed=CursorSpeed*60.0f*(precision?0.25f:1.0f);
+    CursorRemainderX+=(velocity(PadAxis(SDL_CONTROLLER_AXIS_LEFTX))*speed+
+        (PadButton(SDL_CONTROLLER_BUTTON_DPAD_RIGHT)-PadButton(SDL_CONTROLLER_BUTTON_DPAD_LEFT))*speed*0.35f)*elapsed;
+    CursorRemainderY+=(velocity(PadAxis(SDL_CONTROLLER_AXIS_LEFTY))*speed+
+        (PadButton(SDL_CONTROLLER_BUTTON_DPAD_DOWN)-PadButton(SDL_CONTROLLER_BUTTON_DPAD_UP))*speed*0.35f)*elapsed;
+    int const dx=int(CursorRemainderX),dy=int(CursorRemainderY);
+    CursorRemainderX-=dx;CursorRemainderY-=dy;
+#else
+    int const dx = AxisMovement(PadAxis(SDL_CONTROLLER_AXIS_LEFTX)) +
+        CursorSpeed * (PadButton(SDL_CONTROLLER_BUTTON_DPAD_RIGHT)-PadButton(SDL_CONTROLLER_BUTTON_DPAD_LEFT));
+    int const dy = AxisMovement(PadAxis(SDL_CONTROLLER_AXIS_LEFTY)) +
+        CursorSpeed * (PadButton(SDL_CONTROLLER_BUTTON_DPAD_DOWN)-PadButton(SDL_CONTROLLER_BUTTON_DPAD_UP));
+#endif
 
 	auto const &scale = Video_Get_Scale_Info();
 	if ((dx || dy) && scale.GameWidth > 0 && scale.GameHeight > 0) {
@@ -213,8 +291,12 @@ void MovePointer()
 	}
 
 	if (PortMaster_Battlefield_Input_Active() && !LeftHeld && !RightHeld) {
-		int pan_x = AxisMovement(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_RIGHTX));
-		int pan_y = AxisMovement(SDL_GameControllerGetAxis(Controller, SDL_CONTROLLER_AXIS_RIGHTY));
+		int pan_x = AxisMovement(PadAxis(SDL_CONTROLLER_AXIS_RIGHTX));
+        int pan_y = AxisMovement(PadAxis(SDL_CONTROLLER_AXIS_RIGHTY));
+#ifdef OPENTS_PS4
+        pan_x=int(velocity(PadAxis(SDL_CONTROLLER_AXIS_RIGHTX))*600*elapsed);
+        pan_y=int(velocity(PadAxis(SDL_CONTROLLER_AXIS_RIGHTY))*600*elapsed);
+#endif
 		if (pan_x) {
 			int distance = std::abs(pan_x) * 2;
 			Map.Scroll_Map(pan_x > 0 ? FACING_E : FACING_W, distance, true);
@@ -271,7 +353,10 @@ void Handle_Button_Event(int button, bool pressed, bool &group_menu_open, bool &
 	}
 	if (button == ControlButtons[PM_CONTROL_OPTIONS]) {
 		Keyboard->Put(pressed ? KN_ESC : KN_ESC | KN_RLSE_BIT);
-		if (pressed) DebugString("PortMaster: Options button received (%d).\n", button);
+		#ifdef OPENTS_PS4
+        KeysHeld[VK_ESCAPE]=pressed;
+#endif
+        if (pressed) DebugString("PortMaster: Options button received (%d).\n", button);
 		return;
 	}
 	if (button == ControlButtons[PM_CONTROL_LEFT_CLICK]) {
@@ -296,7 +381,11 @@ void Handle_Button_Event(int button, bool pressed, bool &group_menu_open, bool &
 				Cell const cell = TacticalMap->Pixel_To_Cell(cursor);
 				if (Map.In_Radar(cell)) Map.Active_Click(nullptr, cell, ACTION_PATROL_WAYPOINT);
 			}
-		} else if (button == ControlButtons[PM_CONTROL_ZOOM_OUT]) PortMaster_Adjust_Zoom(-1);
+		}
+#ifdef OPENTS_PS4
+        else if(button==SDL_CONTROLLER_BUTTON_RIGHTSTICK) Execute_Command(PadAxis(SDL_CONTROLLER_AXIS_TRIGGERLEFT)>8192?"StopObject":"DeployObject");
+#endif
+        else if (button == ControlButtons[PM_CONTROL_ZOOM_OUT]) PortMaster_Adjust_Zoom(-1);
 		else if (button == ControlButtons[PM_CONTROL_ZOOM_IN]) PortMaster_Adjust_Zoom(1);
 	}
 }
@@ -310,7 +399,13 @@ int PortMaster_Cursor_Speed() { Load_Controls(); return CursorSpeed; }
 void PortMaster_Adjust_Cursor_Speed(int delta) { Load_Controls(); CursorSpeed = std::clamp(CursorSpeed + delta, 1, 16); }
 const char *PortMaster_Button_Name(int button)
 {
-	static const char *names[] = {"A", "B", "X", "Y", "Back", "Guide", "Start", "L3", "R3", "L1", "R1", "D-pad Up", "D-pad Down", "D-pad Left", "D-pad Right", "Misc", "Paddle 1", "Paddle 2", "Paddle 3", "Paddle 4", "Touchpad"};
+	static const char *names[] = {
+#ifdef OPENTS_PS4
+        "Cross", "Circle", "Square", "Triangle", "Touchpad", "PS", "Options",
+#else
+        "A", "B", "X", "Y", "Back", "Guide", "Start",
+#endif
+        "L3", "R3", "L1", "R1", "D-pad Up", "D-pad Down", "D-pad Left", "D-pad Right", "Misc", "Paddle 1", "Paddle 2", "Paddle 3", "Paddle 4", "Touchpad"};
 	static char raw_name[32];
 	if (button >= 0 && button < static_cast<int>(SDL_arraysize(names))) return names[button];
 	if (button >= SDL_CONTROLLER_BUTTON_MAX && button < SDL_CONTROLLER_BUTTON_MAX + RawJoystickButtonCount) {
@@ -326,7 +421,13 @@ int PortMaster_Take_Name_Entry_Key() { int key = NameEntryPendingKey; NameEntryP
 bool PortMaster_Save_Controls()
 {
 	Load_Controls();
-	std::string path = User_File_Write_Name("PORTMASTER-CONTROLS.cfg"), temporary = path + ".tmp";
+	std::string path = User_File_Write_Name(
+#ifdef OPENTS_PS4
+        "DS4-CONTROLS.cfg"
+#else
+        "PORTMASTER-CONTROLS.cfg"
+#endif
+), temporary = path + ".tmp";
 	FILE *file = std::fopen(temporary.c_str(), "w");
 	if (!file) return false;
 	bool ok = std::fprintf(file, "2") > 0;
@@ -354,13 +455,18 @@ bool PortMaster_Key_Down(unsigned short key)
 void PortMaster_Open_Input()
 {
 	Load_Controls();
-	SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
+	#ifdef OPENTS_PS4
+    QuitRequested=false;PadState={};PadBlocked=true;PadFocused=true;LastMove=SDL_GetTicks();
+    PS4_Pad_Open();
+#else
+    SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
 	if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) == 0) {
 		FindController();
 		if (!Controller) {
 			DebugString("PortMaster: no SDL game controller detected (%d joystick devices).\n", SDL_NumJoysticks());
 		}
 	}
+#endif
 }
 
 static void CloseController()
@@ -376,7 +482,11 @@ static void CloseController()
 void PortMaster_Close_Input()
 {
 	CloseController();
-	SDL_QuitSubSystem(SDL_INIT_GAMECONTROLLER);
+	#ifdef OPENTS_PS4
+    PS4_Pad_Close();PadState={};
+#else
+    SDL_QuitSubSystem(SDL_INIT_GAMECONTROLLER);
+#endif
 }
 
 bool PortMaster_Quit_Requested()
@@ -388,10 +498,37 @@ void PortMaster_Poll_Input()
 {
 	static bool group_menu_open = false;
 	bool open_groups = false;
-	SDL_Event event;
-	while (SDL_PollEvent(&event)) {
+#ifdef OPENTS_PS4
+    PS4_Controller_Host_Poll();
+    PS4PadState const next=PS4_Pad_Poll();
+    // Do not carry buttons, clicks or stick motion across focus loss or a
+    // disconnect. Re-arm only after all buttons/triggers/sticks are neutral.
+    if(!next.connected) {
+        ReleaseClicks();
+        if(KeysHeld[VK_ESCAPE]&&Keyboard) Keyboard->Put(KN_ESC|KN_RLSE_BIT);
+        KeysHeld[VK_ESCAPE]=false;PadBlocked=true;
+        CursorRemainderX=CursorRemainderY=0;
+    }
+    bool neutral=true;
+    for(bool down:next.buttons) neutral=neutral&&!down;
+    for(int i=0;i<SDL_CONTROLLER_AXIS_MAX;++i) neutral=neutral&&std::abs(int(next.axes[i]))<8192;
+    if(PadBlocked) ReleaseClicks();
+    if(PadBlocked&&PadFocused&&next.connected&&neutral&&!LeftHeld&&!RightHeld) PadBlocked=false;
+    KeysHeld[VK_SHIFT]=!PadBlocked&&next.axes[SDL_CONTROLLER_AXIS_TRIGGERRIGHT]>8192;
+    PS4PadState const previous=PadState;
+    PadState=next; // chords read axes from the same sample as the button edge
+    if(!PadBlocked) {
+        for(int i=0;i<SDL_CONTROLLER_BUTTON_MAX;++i)
+            if(next.buttons[i]!=previous.buttons[i])
+                Handle_Button_Event(i,next.buttons[i],group_menu_open,open_groups);
+    }
+
+#endif
+    SDL_Event event;
+    while (SDL_PollEvent(&event)) {
 		switch (event.type) {
-		case SDL_CONTROLLERDEVICEADDED:
+		#ifndef OPENTS_PS4
+        case SDL_CONTROLLERDEVICEADDED:
 			if (!Controller) {
 				FindController();
 			}
@@ -416,7 +553,8 @@ void PortMaster_Poll_Input()
 					event.type == SDL_JOYBUTTONDOWN, group_menu_open, open_groups);
 			}
 			break;
-		case SDL_KEYDOWN:
+#endif
+        case SDL_KEYDOWN:
 		case SDL_KEYUP:
 			Update_Keyboard(event.key);
 			break;
@@ -471,14 +609,23 @@ void PortMaster_Poll_Input()
 			}
 			break;
 		case SDL_WINDOWEVENT:
+#ifdef OPENTS_PS4
+            if(event.window.event==SDL_WINDOWEVENT_FOCUS_GAINED) PadFocused=true;
+#endif
 			if (event.window.event == SDL_WINDOWEVENT_MINIMIZED) Android_LAN_Set_Foreground(false);
 			if (event.window.event == SDL_WINDOWEVENT_RESTORED) Android_LAN_Set_Foreground(true);
 			if (event.window.event == SDL_WINDOWEVENT_SIZE_CHANGED || event.window.event == SDL_WINDOWEVENT_RESIZED ||
 				event.window.event == SDL_WINDOWEVENT_EXPOSED || event.window.event == SDL_WINDOWEVENT_RESTORED)
 				Video_On_Resize(0, 0);
 			if (event.window.event == SDL_WINDOWEVENT_FOCUS_LOST) {
-				ReleaseClicks();
-				ActiveFinger = -1;
+#ifdef OPENTS_PS4
+                if(KeysHeld[VK_ESCAPE]&&Keyboard) Keyboard->Put(KN_ESC|KN_RLSE_BIT);
+#endif
+                ReleaseClicks();
+#ifdef OPENTS_PS4
+                PadFocused=false;PadBlocked=true;CursorRemainderX=CursorRemainderY=0;
+#endif
+                ActiveFinger = -1;
 				std::fill_n(KeysHeld, 256, false);
 			}
 			break;

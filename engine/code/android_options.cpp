@@ -1587,9 +1587,27 @@ void Touch_Controls(Menu & menu)
 			choices.push_back({10 + i, std::string(actions[i]) + ": " + PortMaster_Button_Name(PortMaster_Control_Button(i)),
 				100, 68 + i * 31, 440});
 		choices.push_back({30, "Cursor Speed: " + std::to_string(PortMaster_Cursor_Speed()), 150, 350, 340});
-		choices.push_back({31, "Slower", 100, 390, 130});
+		#ifdef OPENTS_PS4
+        choices.push_back({33, "DS4 Guide", 255, 390, 130});
+#endif
+        choices.push_back({31, "Slower", 100, 390, 130});
 		choices.push_back({32, "Faster", 410, 390, 130});
 		int const result = menu.Show("Controls", choices);
+#ifdef OPENTS_PS4
+        if(result==33) {
+            menu.Show("DualShock 4", {{1,"Back",220,390,200}}, {
+                "Left stick: cursor. D-pad: fine movement.",
+                "Right stick: camera. L2: precision cursor.",
+                "Cross: select, order, confirm. Hold + drag: box.",
+                "Circle: cancel / right click. R2: add selection.",
+                "Options: pause, back, skip movie.",
+                "Square: same type. Triangle: attack move.",
+                "L1 / R1: zoom. L3: place ready building.",
+                "R3: deploy. L2 + R3: stop selected units.",
+                "Touchpad click: groups / jump to base."
+            });continue;
+        }
+#endif
 		if (result >= 10 && result < 10 + PM_CONTROL_COUNT) {
 			int const action = result - 10;
 			PortMaster_Begin_Button_Capture(action);
@@ -2133,7 +2151,7 @@ void PortMaster_Group_Menu()
 		choices.push_back({group, "Select " + std::to_string(group), x, y, 130});
 		choices.push_back({10 + group, "Assign " + std::to_string(group), x, y + 33, 130});
 	}
-	choices.push_back({31, "Close (B)", 220, 400, 200});
+	choices.push_back({31, "Close", 220, 400, 200});
 	for (;;) {
 		int const action = menu.Show("Control Groups", choices);
 		if (action == 30) {

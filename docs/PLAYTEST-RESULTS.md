@@ -1,3 +1,5 @@
+> Historical milestone. For current DS4 controls and test coverage, see [DualShock 4 guide](DUALSHOCK4.md) and [controls results](CONTROLS-RESULTS.md).
+
 # Audio and gameplay verification — 8 December 2026
 
 ## Local results

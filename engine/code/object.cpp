@@ -1062,6 +1062,9 @@ void ObjectClass::Unselect(void)
 bool ObjectClass::Select(void)
 {
 	assert(this != NULL);
+#ifdef OPENTS_PS4
+    std::fprintf(stderr,"PS4_SELECTION_TRY active=%d limbo=%d selected=%d pending=%d\n",IsActive,IsInLimbo,IsSelected,Map.PendingObject!=nullptr);
+#endif
 
 	if (!Debug_Map && (IsInLimbo || IsSelected || !Class_Of()->IsSelectable)) {
 		return(false);
@@ -1101,6 +1104,9 @@ bool ObjectClass::Select(void)
 	}
 
 	IsSelected = true;
+#ifdef OPENTS_PS4
+    std::fprintf(stderr,"PS4_SELECTION_ADDED count=%d\n",CurrentObject.Count());
+#endif
 
 	return(true);
 }

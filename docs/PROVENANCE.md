@@ -25,3 +25,7 @@ The 0.2 milestone intentionally edits the engine inside this repository to add P
 ## Audio/gameplay milestone
 
 Version 0.3 continues from commit `a9ae4a1e0a656b0ac31c5f67cf955f5df42d1823`. It adds SDL audio and gameplay diagnostics, adjusts menu test readiness, and fixes renderer-reference cleanup during object destruction. Edits stay inside this private PS4 repository. `evidence/pre-playtest-builds-manifest.json` records the 39 pre-existing distribution files, including the 0.1 and 0.2 artifacts; all are verified unchanged before delivery. Short PCM recordings in the work bundle are local validation output and are not console captures.
+
+## DualShock 4 milestone
+
+Version 0.4 continues from commit `0d2a3037dc0c5a455830a73b53402f6abef7ba9b`. It adds a direct OpenOrbis pad transport, PS4 cursor/camera controls, safe drag cancellation and reconnection, restored PS4 computed rectangle properties, pointer/selection diagnostics, PlayStation labels, a guide and host regression fixtures. Only the private PS4 source tree is edited. `evidence/pre-controls-builds-manifest.json` records all 43 pre-existing distribution files, including 0.1, 0.2 and 0.3. The imported engine baseline remains described by the original manifest; the external PortMaster source is preserved.

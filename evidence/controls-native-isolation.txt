@@ -1,0 +1,1 @@
+PASS native ELF excludes host replay, raw-fixture injection, auto-exit and mocked-transport test markers

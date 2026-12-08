@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include "menu_probe.h"
 #include "gameplay_probe.h"
+#include "controller_probe.h"
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -9,6 +10,7 @@ static unsigned frames=0;
 static unsigned menus=0;
 static char title[128]{};
 void OTPS4_Menu_Entered(char const *name) {
+    PS4_Controller_Menu_Observed(name);
     active=true;frames=0;++menus;std::snprintf(title,sizeof(title),"%s",name);std::fprintf(stderr,"PS4_MENU_ENTERED %s\n",name);
 }
 void OTPS4_Frame_Presented(SDL_Window *window) {
@@ -28,6 +30,7 @@ void OTPS4_Frame_Presented(SDL_Window *window) {
             else if(std::strcmp(title,"Difficulty")==0) {y=195;}
             else if(std::strcmp(title,"Skirmish")==0) {x=217;y=405;}
             else {std::fprintf(stderr,"PS4_AUTOPLAY_UNEXPECTED menu=%s serial=%u\n",title,menus);return;}
+            if(SDL_getenv("OPENTS_PS4_CONTROLLER_TEST")) {PS4_Controller_Menu_Target(x,y);return;}
             int width=0,height=0;SDL_GetWindowSize(window,&width,&height);
             x=x*width/640;y=y*height/480;SDL_WarpMouseInWindow(window,x,y);
             SDL_Event motion{};motion.type=SDL_MOUSEMOTION;motion.motion.windowID=SDL_GetWindowID(window);motion.motion.x=x;motion.motion.y=y;SDL_PushEvent(&motion);

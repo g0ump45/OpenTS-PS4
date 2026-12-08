@@ -1,30 +1,32 @@
-# OpenTS-PS4 — 0.3 audio and gameplay play test
+# OpenTS-PS4 - 0.4 DualShock 4 controls test
 
-The full engine builds natively for PS4 with a new SDL2 output adapter for its real audio mixer. Local Linux tests using the PS4 frontend started a campaign and a skirmish through the actual menus, advanced simulation, rendered battlefields, produced nonzero gameplay PCM and exited normally.
+Native PS4 executable and homebrew PKG built with direct OpenOrbis pad input. Local Linux tests using the PS4 frontend navigated the real menus and exercised campaign/skirmish selection, move orders, drag selection, camera control, groups, pause/resume and input recovery.
 
-**No physical PS4 execution or audio output has been tested.** Firmware/homebrew compatibility and native controller/display/audio behavior remain unverified.
+**No physical PS4 controller, installation, gameplay or audio testing is claimed.** This is ready for a console test, not a completed campaign compatibility certification.
 
-![Local campaign validation — Linux capture](evidence/play-campaign.png)
+![Local Linux campaign capture after controller/camera checks](evidence/controls-campaign.png)
 
 | Check | Result |
-|---|---|
-| Native engine, ELF/OELF/eboot and homebrew PKG | Built and extraction-verified |
-| Local campaign: GDI1A.MAP | Frame 360, exit 0, gameplay audio captured |
-| Local skirmish: G_CANYON.MAP | Frame 396, exit 0, gameplay audio captured |
-| Audio format | Stereo, 48 kHz float mixer output; PCM capture validated |
-| Device lifecycle and invalid-sample tests | Passed |
-| Physical PS4 installation, sound and gameplay | Untested |
+| --- | --- |
+| Local campaign, GDI1A.MAP | Controller sequence passed, frame 1495, exit 0 |
+| Local skirmish, G_CANYON.MAP | Controller sequence passed, frame 14382, exit 0 |
+| Select / move / drag | Real unit selected; move mission queued; position changed; drag selected from empty selection |
+| Camera / modal menus | Right-stick pan, neutral stability, Touchpad groups, Circle close and Options pause/resume passed |
+| Recovery | Held click released on disconnect/focus loss; held input blocked until neutral on return |
+| Geometry | Fixed imported rectangle properties and a 16-pixel campaign targeting mismatch; both full targets rebuilt |
+| Native output | ELF, OELF, eboot and separate PS4 PKG built and extraction-verified |
+| Physical PS4 | Untested |
 
-[Install/test guide](docs/PLAYTEST.md) · [detailed results](docs/PLAYTEST-RESULTS.md) · [skirmish capture](evidence/play-skirmish.png) · [source provenance](docs/PROVENANCE.md)
+[Controls and installation](docs/DUALSHOCK4.md) | [exact validation results](docs/CONTROLS-RESULTS.md) | [source provenance](docs/PROVENANCE.md)
 
-Build with `bash scripts/build-playtest.sh`. The package is `build/playtest-package/IV0000-OTPS40003_00-OPENTSPS4PLAY001.pkg`, development title ID `OTPS40003`, app version `00.30`. The inherited engine base version remains separate from the PS4 port milestone number.
+Use left stick for the cursor, Cross to select/order, hold Cross and drag to box-select, Circle to cancel, right stick for camera and Options for pause. L2 provides precision, R2 additive selection, L3 ready-building placement, R3 deployment and L2+R3 stop. Touchpad click opens groups/base. The guide includes all defaults and an on-screen DS4 reference is available in Controls. PS4 mappings use a separate `DS4-CONTROLS.cfg`.
 
-Supply your complete, legally obtained game-data folder at `/data/opents-ps4/data` or `opents-ps4/data` on a console-readable USB drive. Logs/settings use `/data/opents-ps4/user/`; collect `menu.log` after console testing. The guide includes a conservative display configuration matching the local checks.
+Build with `bash scripts/build-controls.sh` after SDK setup. The output is `build/controls-package/IV0000-OTPS40004_00-OPENTSPS4CTRL001.pkg`, title ID `OTPS40004`, app version `00.40`. The inherited engine base version is separate from the port milestone. Host replay and automatic test exits are excluded from native builds.
 
-The audio callback connects the existing mixer/feeder/decoders to SDL, sanitizes invalid samples and reports callback activity. The campaign quit assertion found during testing was fixed by detaching renderer references safely during object destruction; normal rendering assertions remain enabled.
+Supply complete, legally obtained game data under `/data/opents-ps4/data` or `opents-ps4/data` on USB0/USB1. Logs/settings use `/data/opents-ps4/user/`; collect `menu.log`. Start with the guide's safe 640x480 logical layout. Keep the existing homebrew-enabled firmware.
 
-Networking remains disabled. Long playthroughs, mission completion/progression, save/load, native DS4 behavior, headset routing and firmware compatibility are not validated by these short tests. Native builds contain no autoplay or forced test-frame limit.
+SDL stereo audio remains enabled; both local controller runs produced nonzero 48 kHz PCM with no invalid mixer samples. Networking remains disabled. Deployment, building placement, attack commands, every modifier/zoom combination, save/load, long playthroughs and mission completion still need fuller gameplay and hardware coverage.
 
-The original 0.1 boot test and 0.2 menu test remain available in their private draft releases and source commits. All 39 pre-existing distribution files and the original external PortMaster source are preserved. No original game archives, console firmware or credentials are included. The work bundle includes short local validation recordings.
+All 43 prior distribution files (including 0.1, 0.2 and 0.3) and all 1,423 original external PortMaster source files are preserved. No game archives, firmware or credentials are included. The source/work/package delivery remains an unpublished draft in the private repository.
 
-Code is covered by [LICENSE.md](LICENSE.md) and the retained [third-party notices](docs/THIRD-PARTY.md). This repository and development releases remain private.
+[License](LICENSE.md) | [third-party notices](docs/THIRD-PARTY.md) | [historical 0.3 results](docs/PLAYTEST-RESULTS.md)

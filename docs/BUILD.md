@@ -50,6 +50,14 @@ The engine snapshot is not connected to these builds. Its existing CMake rejects
 
 The separate full engine target and package are built with `bash scripts/build-menu.sh`. See [engine integration](ENGINE-INTEGRATION.md) for dependencies, outputs and console paths. The commands above remain the original 0.1 diagnostic build.
 
-## Current 0.3 play-test build
+## Historical 0.3 play-test build
 
-Use `bash scripts/build-playtest.sh` for the current audio/gameplay target. `build-menu.sh` forwards to it on the current branch. Older release source archives retain their original scripts. See [the current guide](PLAYTEST.md).
+Use `bash scripts/build-playtest.sh` for the 0.3 package layout. Older release source archives retain their original scripts. See [the current guide](PLAYTEST.md).
+
+## Current 0.4 controls build
+
+Use `bash scripts/build-controls.sh` for the direct Orbis DS4 controller build. `build-menu.sh` now forwards to it. The native target still uses the internal name `opents-ps4-menu`; the package is written separately under `build/controls-package/`, title ID `OTPS40004`, app version `00.40`. Earlier release source archives and delivered builds are unchanged.
+
+Local lab checks use `scripts/test-pad-host-lab.sh` and `scripts/test-controls-host-lab.sh campaign` / `skirmish` in the existing WSL validation environment. These scripts require the retained `/opt/opents-tools` host dependencies and complete local game data. Raw decoding and native OS-call mocking are separate checks; neither is physical controller testing. Host-only replay, screenshots and automated exits are excluded from native builds. See [the controls guide](DUALSHOCK4.md).
+
+The 0.4 lab performed clean Linux-local source builds for both targets because the rectangle layout changed. `scripts/build-controls-clean-lab.sh host` / `native` retains the project-specific workflow; the copied engine/platform/source files are SHA256-checked against `evidence/controls-build-source-manifest.json`. Do not mix old objects with the corrected `rect.h`. Standard `build-controls.sh` uses CMake dependency tracking; start with a fresh build directory when rebuilding across these milestones. `scripts/test-geometry-host-lab.sh` checks the geometry layout, corners and tactical coordinate round trip.

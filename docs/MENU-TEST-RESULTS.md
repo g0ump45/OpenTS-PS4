@@ -1,3 +1,5 @@
+> Historical milestone. For current DS4 controls and test coverage, see [DualShock 4 guide](DUALSHOCK4.md) and [controls results](CONTROLS-RESULTS.md).
+
 # Engine menu verification — 8 December 2026
 
 Historical 0.2 menu milestone. For the current audio/gameplay build, see [0.3 play test](PLAYTEST.md) and [current results](PLAYTEST-RESULTS.md).

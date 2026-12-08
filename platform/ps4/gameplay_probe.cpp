@@ -2,6 +2,7 @@
 #include "always.h"
 #include "gameplay_probe.h"
 #include "audio_sdl.h"
+#include "controller_probe.h"
 #include "globals.h"
 #include "scenario.h"
 #include "session.h"
@@ -15,6 +16,7 @@ static bool captured=false;
 static unsigned last_report=0;
 void PS4_Game_Tick() {
     if(!ScenarioActive||!TacticalActive) return;
+    PS4_Controller_Game_Tick();
     if(!active||Frame==1) {
         active=true;captured=false;last_report=0;PS4_Audio_Gameplay_Begin();
         std::fprintf(stderr,"PS4_GAMEPLAY_START scenario=%s type=%d units=%d buildings=%d\n",Scen->ScenarioName,int(Session.Type),Units.Count(),Buildings.Count());
@@ -25,7 +27,7 @@ void PS4_Game_Frame_Presented(SDL_Window *window) {
     if(!active||captured||!ScenarioActive||!TacticalActive) return;
 #ifdef OPENTS_PS4_HOST_TEST
     const char *text=SDL_getenv("OPENTS_PS4_GAME_TEST_FRAMES");
-    if(text&&Frame>=std::atoi(text)) {
+    if(text&&Frame>=std::atoi(text)&&PS4_Controller_Test_Ready()) {
         const char *path=SDL_getenv("OPENTS_PS4_GAME_SNAPSHOT");
         SDL_Surface *surface=SDL_GetWindowSurface(window);
         if(path&&surface) std::fprintf(stderr,"PS4_HOST_GAME_SNAPSHOT result=%d\n",SDL_SaveBMP(surface,path));
