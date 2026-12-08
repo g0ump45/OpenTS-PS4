@@ -1,0 +1,38 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+#include "always.h"
+#include "gameplay_probe.h"
+#include "audio_sdl.h"
+#include "globals.h"
+#include "scenario.h"
+#include "session.h"
+#include "unit.h"
+#include "building.h"
+#include <SDL.h>
+#include <cstdio>
+#include <cstdlib>
+static bool active=false;
+static bool captured=false;
+static unsigned last_report=0;
+void PS4_Game_Tick() {
+    if(!ScenarioActive||!TacticalActive) return;
+    if(!active||Frame==1) {
+        active=true;captured=false;last_report=0;PS4_Audio_Gameplay_Begin();
+        std::fprintf(stderr,"PS4_GAMEPLAY_START scenario=%s type=%d units=%d buildings=%d\n",Scen->ScenarioName,int(Session.Type),Units.Count(),Buildings.Count());
+    }
+    if(unsigned(Frame)>=last_report+100) {last_report=Frame;std::fprintf(stderr,"PS4_GAMEPLAY_TICK frame=%d units=%d buildings=%d\n",Frame,Units.Count(),Buildings.Count());}
+}
+void PS4_Game_Frame_Presented(SDL_Window *window) {
+    if(!active||captured||!ScenarioActive||!TacticalActive) return;
+#ifdef OPENTS_PS4_HOST_TEST
+    const char *text=SDL_getenv("OPENTS_PS4_GAME_TEST_FRAMES");
+    if(text&&Frame>=std::atoi(text)) {
+        const char *path=SDL_getenv("OPENTS_PS4_GAME_SNAPSHOT");
+        SDL_Surface *surface=SDL_GetWindowSurface(window);
+        if(path&&surface) std::fprintf(stderr,"PS4_HOST_GAME_SNAPSHOT result=%d\n",SDL_SaveBMP(surface,path));
+        std::fprintf(stderr,"PS4_HOST_GAME_CHECK frame=%d scenario=%s type=%d\n",Frame,Scen->ScenarioName,int(Session.Type));
+        SDL_Event quit{};quit.type=SDL_QUIT;SDL_PushEvent(&quit);captured=true;
+    }
+#else
+    (void)window;
+#endif
+}

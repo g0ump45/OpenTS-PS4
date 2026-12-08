@@ -1,5 +1,7 @@
 # PS4 engine menu milestone
 
+Historical 0.2 menu milestone. For the current audio/gameplay build, see [0.3 play test](PLAYTEST.md) and [current results](PLAYTEST-RESULTS.md).
+
 The engine now has a distinct `platform/ps4` build. `OPENTS_PS4` selects PS4 startup and presentation, while `OPENTS_PORTMASTER` reuses the existing portable frontend and Win32 compatibility branches. CMake targets **Generic / x86-64 / FreeBSD ELF**, not Linux. The original 0.1 diagnostic build remains a separate target and package.
 
 ## Changes

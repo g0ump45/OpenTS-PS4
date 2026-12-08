@@ -1,20 +1,40 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include "menu_probe.h"
+#include "gameplay_probe.h"
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 static bool active=false;
 static unsigned frames=0;
 static unsigned menus=0;
+static char title[128]{};
 void OTPS4_Menu_Entered(char const *name) {
-    active=true;frames=0;++menus;std::fprintf(stderr,"PS4_MENU_ENTERED %s\n",name);
+    active=true;frames=0;++menus;std::snprintf(title,sizeof(title),"%s",name);std::fprintf(stderr,"PS4_MENU_ENTERED %s\n",name);
 }
 void OTPS4_Frame_Presented(SDL_Window *window) {
+    PS4_Game_Frame_Presented(window);
     if(!active) return;
     ++frames;
     if(frames==1) std::fprintf(stderr,"PS4_MENU_FRAME_PRESENTED\n");
 #ifdef OPENTS_PS4_HOST_TEST
     const char *limit=SDL_getenv("OPENTS_PS4_MENU_TEST_FRAMES");
     if(limit&&frames==unsigned(std::atoi(limit))) {
+        const char *play=SDL_getenv("OPENTS_PS4_AUTOPLAY");
+        if(play) {
+            int x=320,y=200;
+            if(menus==1) {x=160;y=240;}
+            else if(menus==2) {y=std::strcmp(play,"skirmish")==0?347:200;}
+            else if(std::strcmp(title,"New Campaign")==0) {y=100;}
+            else if(std::strcmp(title,"Difficulty")==0) {y=195;}
+            else if(std::strcmp(title,"Skirmish")==0) {x=217;y=405;}
+            else {std::fprintf(stderr,"PS4_AUTOPLAY_UNEXPECTED menu=%s serial=%u\n",title,menus);return;}
+            int width=0,height=0;SDL_GetWindowSize(window,&width,&height);
+            x=x*width/640;y=y*height/480;SDL_WarpMouseInWindow(window,x,y);
+            SDL_Event motion{};motion.type=SDL_MOUSEMOTION;motion.motion.windowID=SDL_GetWindowID(window);motion.motion.x=x;motion.motion.y=y;SDL_PushEvent(&motion);
+            SDL_Event down{};down.type=SDL_MOUSEBUTTONDOWN;down.button.windowID=SDL_GetWindowID(window);down.button.button=SDL_BUTTON_LEFT;down.button.state=SDL_PRESSED;down.button.x=x;down.button.y=y;SDL_PushEvent(&down);
+            down.type=SDL_MOUSEBUTTONUP;down.button.state=SDL_RELEASED;SDL_PushEvent(&down);
+            std::fprintf(stderr,"PS4_AUTOPLAY_CLICK menu=%s serial=%u x=%d y=%d\n",title,menus,x,y);return;
+        }
         const char *path=SDL_getenv("OPENTS_PS4_SNAPSHOT");
         if(path) {
             SDL_Surface *surface=SDL_GetWindowSurface(window);

@@ -1,0 +1,3 @@
+-- Configuring done (12.9s)
+-- Generating done (5.3s)
+-- Build files have been written to: /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/menu-host

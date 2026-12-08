@@ -190,9 +190,6 @@ public:
 		std::function<void(int)> decorate = {})
 	{
 		PortMasterPresentationScope presentation(PortMasterPresentationMode::MenuTop);
-#ifdef OPENTS_PS4
-		OTPS4_Menu_Entered(title);
-#endif
 		int const ox = (HiddenSurface->Get_Width() - 640) / 2;
 		if (!numeric_input) Keyboard->Clear();
 		Surface * const page = MenuSurface ? static_cast<Surface *>(MenuSurface.get()) : HiddenSurface;
@@ -224,6 +221,10 @@ public:
 		}
         list->Draw_All();
         VisibleSurface->Blit_From(*page);
+#ifdef OPENTS_PS4
+		OTPS4_Menu_Entered(title);
+		Video_Present();
+#endif
         Video_Present_If_Dirty();
 		for (;;) {
 			if (LiveMatch && !Session.NetOpen && !Session.Suspended) {

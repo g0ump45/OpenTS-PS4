@@ -1,5 +1,7 @@
 # Engine menu verification — 8 December 2026
 
+Historical 0.2 menu milestone. For the current audio/gameplay build, see [0.3 play test](PLAYTEST.md) and [current results](PLAYTEST-RESULTS.md).
+
 ## Native build
 
 The separate PS4 engine target compiled all selected engine, VQALib, LZO, miniaudio and frontend translation units and linked successfully as a native x86-64 ELF using OpenOrbis v0.5.4 and Clang/LLD 18 under WSL2 Ubuntu 24.04. The SDK generated OELF, eboot, SFO, GP4 and PKG outputs. Package identity is `OTPS40002`, content ID `IV0000-OTPS40002_00-OPENTSPS4MENU001`, version `00.20`.

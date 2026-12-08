@@ -59,7 +59,7 @@ int main(int argc,char **argv) {
         fclose(f);freopen(logpath.c_str(),"a",stdout);freopen(logpath.c_str(),"a",stderr);
     }
     setvbuf(stdout,nullptr,_IONBF,0);setvbuf(stderr,nullptr,_IONBF,0);
-    fprintf(stderr,"PS4_ENGINE_START 0.2 menu test: audio and networking disabled\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.3 play test: SDL audio enabled, networking disabled\n");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
     data=SDL_getenv("OPENTS_PS4_TEST_DATA");
@@ -77,12 +77,21 @@ int main(int argc,char **argv) {
     if(chdir(data)) {fprintf(stderr,"PS4_DATA_CHDIR_FAILED\n");return EXIT_FAILURE;}
     DeploymentConfig.Read_File(Data_Directory().c_str());Init_Search_Folders(DeploymentConfig.SearchPaths.c_str());
     SDL_SetMainReady();if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMECONTROLLER|SDL_INIT_JOYSTICK)) {fprintf(stderr,"PS4_SDL_FAIL %s\n",SDL_GetError());return EXIT_FAILURE;}
+    // Keep an application-level audio reference until SDL_Quit. The SDK backend
+    // initializes SceAudioOut but has no matching backend deinitializer.
+#ifndef OPENTS_PS4_HOST_TEST
+    SDL_setenv("SDL_AUDIODRIVER","ps4",0);
+#endif
+    int audio_system=SDL_InitSubSystem(SDL_INIT_AUDIO);
+    fprintf(stderr,"PS4_AUDIO_SYSTEM status=%d driver=%s error=%s\n",audio_system,
+        SDL_GetCurrentAudioDriver()?SDL_GetCurrentAudioDriver():"none",audio_system?SDL_GetError():"none");
     int result=EXIT_FAILURE;
     if(Video_Init({},0,0,60)&&OpenSurfaces()) {
         fprintf(stderr,"PS4_SURFACES_READY %dx%d\n",VideoModeWidth,VideoModeHeight);
         KeyboardClass keyboard;WWMouseClass mouse(nullptr);Keyboard=&keyboard;MouseCursor=&mouse;
         keyboard.Set_Mouse_Position(VideoModeWidth/2,VideoModeHeight/2);GameInFocus=true;
         RegisterClasses();
+        fprintf(stderr,"PS4_AUDIO_ENGINE_INIT available=%d\n",AudioEngine.Init());
         fprintf(stderr,"PS4_ENGINE_MAIN_GAME\n");
         int status=Main_Game(3,engineargs);
         AudioEngine.End();Map.Shutdown();Reset_Surfaces();Keyboard=nullptr;MouseCursor=nullptr;

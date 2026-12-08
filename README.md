@@ -1,29 +1,30 @@
-# OpenTS-PS4 — 0.2 engine menu test
+# OpenTS-PS4 — 0.3 audio and gameplay play test
 
-Private experimental PS4 homebrew port. The **full engine now compiles and links for PS4**, and a homebrew PKG has been generated and extraction-verified. **No physical PS4 testing has occurred.** Firmware/homebrew compatibility with the user's PS4 Pro remains unknown.
+The full engine builds natively for PS4 with a new SDL2 output adapter for its real audio mixer. Local Linux tests using the PS4 frontend started a campaign and a skirmish through the actual menus, advanced simulation, rendered battlefields, produced nonzero gameplay PCM and exited normally.
 
-The same PS4 startup and software-rendering code was also built for Linux validation. With the user's existing game data it completed engine initialization, rendered the Tiberian Sun / Firestorm selection screen, accepted a synthetic mouse selection, rendered the Tiberian Sun main menu, and exited cleanly. The screenshots are **Linux captures**, not console screenshots.
+**No physical PS4 execution or audio output has been tested.** Firmware/homebrew compatibility and native controller/display/audio behavior remain unverified.
 
-![Local Tiberian Sun menu validation](evidence/menu-host-main-menu.png)
+![Local campaign validation — Linux capture](evidence/play-campaign.png)
 
 | Check | Result |
 |---|---|
-| Full engine compile/link against OpenOrbis v0.5.4 / LLVM 18 | Passed |
-| ELF/OELF/eboot conversion and menu PKG | Passed |
-| PKG extraction, eboot and runtime module byte comparisons | Passed |
-| Linux run using the PS4 startup/presentation path | Passed |
-| Game selection → Tiberian Sun menu → normal exit | Passed with synthetic mouse input |
-| Missing-data diagnostic and normal exit | Passed locally |
-| PS4 installation, TV output and DualShock 4 input | Untested |
+| Native engine, ELF/OELF/eboot and homebrew PKG | Built and extraction-verified |
+| Local campaign: GDI1A.MAP | Frame 360, exit 0, gameplay audio captured |
+| Local skirmish: G_CANYON.MAP | Frame 396, exit 0, gameplay audio captured |
+| Audio format | Stereo, 48 kHz float mixer output; PCM capture validated |
+| Device lifecycle and invalid-sample tests | Passed |
+| Physical PS4 installation, sound and gameplay | Untested |
 
-[Build and console test instructions](docs/ENGINE-INTEGRATION.md) · [verification details](docs/MENU-TEST-RESULTS.md) · [source provenance](docs/PROVENANCE.md)
+[Install/test guide](docs/PLAYTEST.md) · [detailed results](docs/PLAYTEST-RESULTS.md) · [skirmish capture](evidence/play-skirmish.png) · [source provenance](docs/PROVENANCE.md)
 
-Use `bash scripts/build-menu.sh` for the new engine target. Its package is `build/menu-package/IV0000-OTPS40002_00-OPENTSPS4MENU001.pkg`, development title ID `OTPS40002`, app version `00.20`. Logs and settings go to `/data/opents-ps4/user/`; collect `menu.log` after testing.
+Build with `bash scripts/build-playtest.sh`. The package is `build/playtest-package/IV0000-OTPS40003_00-OPENTSPS4PLAY001.pkg`, development title ID `OTPS40003`, app version `00.30`. The inherited engine base version remains separate from the PS4 port milestone number.
 
-Copy the **complete** legally obtained game-data folder to `/data/opents-ps4/data` or `opents-ps4/data` on a console-readable USB drive. No game data is included. The startup file probe is only a hint; the real engine loads and parses the archives and resources.
+Supply your complete, legally obtained game-data folder at `/data/opents-ps4/data` or `opents-ps4/data` on a console-readable USB drive. Logs/settings use `/data/opents-ps4/user/`; collect `menu.log` after console testing. The guide includes a conservative display configuration matching the local checks.
 
-Audio and networking are disabled for this milestone. Original artwork may still show network labels, but those choices are disabled. Campaigns, skirmish, save/load, touchpad and actual DS4 mapping have not been validated on PS4. This is a menu milestone, not a verified playable console port.
+The audio callback connects the existing mixer/feeder/decoders to SDL, sanitizes invalid samples and reports callback activity. The campaign quit assertion found during testing was fixed by detaching renderer references safely during object destruction; normal rendering assertions remain enabled.
 
-The original 0.1 diagnostic target and artifacts remain intact; see [boot-test build instructions](docs/BUILD.md) and [boot-test installation steps](docs/INSTALL-TEST.md). Existing Android, ARM64 and RISC-V repositories and builds were not modified. The initial PortMaster snapshot is preserved in the first commit; current `engine/` files contain targeted PS4 compatibility edits.
+Networking remains disabled. Long playthroughs, mission completion/progression, save/load, native DS4 behavior, headset routing and firmware compatibility are not validated by these short tests. Native builds contain no autoplay or forced test-frame limit.
 
-New code uses GPL-3.0-or-later; see [LICENSE.md](LICENSE.md) and [third-party notices](docs/THIRD-PARTY.md).
+The original 0.1 boot test and 0.2 menu test remain available in their private draft releases and source commits. All 39 pre-existing distribution files and the original external PortMaster source are preserved. No original game archives, console firmware or credentials are included. The work bundle includes short local validation recordings.
+
+Code is covered by [LICENSE.md](LICENSE.md) and the retained [third-party notices](docs/THIRD-PARTY.md). This repository and development releases remain private.

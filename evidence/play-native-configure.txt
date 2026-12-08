@@ -1,0 +1,4 @@
+-- OpenTS: build stamp 0.2.0-ps4-menu (a9ae4a1, modified, x86_64) on main
+-- Configuring done (15.9s)
+-- Generating done (4.8s)
+-- Build files have been written to: /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/menu-ps4

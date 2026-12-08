@@ -7,3 +7,5 @@ The icon and diagnostic glyphs are original simple geometry authored for this pr
 The retained engine snapshot includes miniaudio, LZO, JSON and VQALib sources and their existing notices. Those are not linked into this boot test. The GPL engine license and dependency notices must remain available with any future distribution.
 
 The 0.2 menu package also links the retained OpenTS engine, VQALib, LZO and miniaudio decoding/resampling code. Their original source notices and licenses are retained under `engine/` and the root license. Audio device I/O and networking are disabled in this milestone. The menu screenshots are local validation captures using the user's existing game data; original game archives are not included in the source or release artifacts.
+
+The 0.3 build enables an SDL2 audio device while retaining miniaudio for decode/resampling. The source and dependency notices remain intact. Short captured validation WAVs in the private work bundle contain mixed output from the user's existing game data; they are not original archive distributions or PS4 hardware recordings.

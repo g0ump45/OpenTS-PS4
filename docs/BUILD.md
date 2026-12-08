@@ -49,3 +49,7 @@ The engine snapshot is not connected to these builds. Its existing CMake rejects
 ## Engine menu build
 
 The separate full engine target and package are built with `bash scripts/build-menu.sh`. See [engine integration](ENGINE-INTEGRATION.md) for dependencies, outputs and console paths. The commands above remain the original 0.1 diagnostic build.
+
+## Current 0.3 play-test build
+
+Use `bash scripts/build-playtest.sh` for the current audio/gameplay target. `build-menu.sh` forwards to it on the current branch. Older release source archives retain their original scripts. See [the current guide](PLAYTEST.md).

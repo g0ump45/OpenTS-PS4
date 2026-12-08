@@ -1,0 +1,17 @@
+Building CXX object CMakeFiles/opents-ps4-menu.dir/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA_Portmaster/OpenTS-PS4/engine/code/mainloop.cpp.obj
+Building CXX object CMakeFiles/opents-ps4-menu.dir/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA_Portmaster/OpenTS-PS4/engine/code/android_options.cpp.obj
+Building CXX object CMakeFiles/opents-ps4-menu.dir/offline.cpp.obj
+Building CXX object CMakeFiles/opents-ps4-menu.dir/menu_probe.cpp.obj
+Building CXX object CMakeFiles/opents-ps4-menu.dir/main.cpp.obj
+Building CXX object CMakeFiles/opents-ps4-menu.dir/audio_sdl.cpp.obj
+Building CXX object CMakeFiles/opents-ps4-menu.dir/gameplay_probe.cpp.obj
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/platform/ps4/audio_sdl.cpp:56:29: warning: using integer absolute value function 'abs' when argument is of floating point type [-Wabsolute-value]
+   56 |             float magnitude=std::abs(sample);
+      |                             ^
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/platform/ps4/audio_sdl.cpp:56:29: note: use function 'std::abs' instead
+   56 |             float magnitude=std::abs(sample);
+      |                             ^~~~~~~~
+      |                             std::abs
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/platform/ps4/audio_sdl.cpp:56:29: note: include the header <cmath> or explicitly provide a declaration for 'std::abs'
+1 warning generated.
+Linking CXX executable opents-ps4-menu.elf

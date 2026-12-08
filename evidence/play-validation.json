@@ -1,0 +1,32 @@
+{
+  "campaign": {
+    "exitCode": 0,
+    "scenarioReported": "GDI1A.MAP",
+    "sessionType": 0,
+    "simulationFrame": 360,
+    "audioRate": 48000,
+    "audioChannels": 2,
+    "capturedSeconds": 12.0,
+    "pcmPeak": 0.760528564453125,
+    "pcmRMS": 0.06585917022932686,
+    "gameplayMixedFrames": 879616,
+    "gameplayNonzeroSamples": 1755480,
+    "invalidMixerSamples": 0,
+    "physicalPS4Tested": false
+  },
+  "skirmish": {
+    "exitCode": 0,
+    "scenarioReported": "G_CANYON.MAP",
+    "sessionType": 5,
+    "simulationFrame": 396,
+    "audioRate": 48000,
+    "audioChannels": 2,
+    "capturedSeconds": 2.4106666666666667,
+    "pcmPeak": 0.52044677734375,
+    "pcmRMS": 0.026304135586127292,
+    "gameplayMixedFrames": 115712,
+    "gameplayNonzeroSamples": 223222,
+    "invalidMixerSamples": 0,
+    "physicalPS4Tested": false
+  }
+}

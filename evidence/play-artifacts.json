@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40003",
+  "contentId": "IV0000-OTPS40003_00-OPENTSPS4PLAY001",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/menu-ps4/opents-ps4-menu.elf",
+      "bytes": 67731520,
+      "sha256": "f4161154c8bfc27e9ad07d84a4e2e0ff51c79d72aa2658ab45e7808914b505a8"
+    },
+    {
+      "path": "build/playtest-package/play.oelf",
+      "bytes": 68130656,
+      "sha256": "96bf3a7e5894941fd5e059e2c833a08eeb7e4c8bb5273e53eff15366ffea0694"
+    },
+    {
+      "path": "build/playtest-package/eboot.bin",
+      "bytes": 8585568,
+      "sha256": "82c00a43c0f4d68647091febec5917e23f997b2ccf6e008c64c4e3c8e488011b"
+    },
+    {
+      "path": "build/playtest-package/IV0000-OTPS40003_00-OPENTSPS4PLAY001.pkg",
+      "bytes": 11010048,
+      "sha256": "60a71312fffc93bfeede10d944af28942038ee0057ae960043b12b8b344e5a2f"
+    }
+  ]
+}

@@ -193,8 +193,15 @@ ObjectClass::~ObjectClass(void)
 #if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
 	Android_LAN_Forget_Selection(*this);
 #endif
-	// Some teardown paths destroy objects without going through Limbo().
-	if (Layer != LAYER_NONE) Map.Remove(this);
+	// Limbo is skipped when the game has stopped, and derived destructors may
+	// already have marked this object inactive. Remove the remaining pointer
+	// references directly; Map.Remove is an API for still-active game objects.
+	if (Layer != LAYER_NONE) {
+		for (int layer = LAYER_FIRST; layer < LAYER_COUNT; ++layer) {
+			while (DisplayClass::Layer[layer].Delete(this)) { }
+		}
+		Layer = LAYER_NONE;
+	}
 	AmbientSounds.Detach(this);
 	ObjectsToDelete.Delete(this);
 	Objects.Delete(this);

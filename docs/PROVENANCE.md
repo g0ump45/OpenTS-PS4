@@ -21,3 +21,7 @@ Ubuntu OpenSSL compatibility package SHA256: `7cf39d70a639017d1dd7c8d36daa225806
 ## Engine menu milestone
 
 The 0.2 milestone intentionally edits the engine inside this repository to add PS4 compatibility and menu presentation. The original imported tree remains available in commit `0b65be11262ee4029e5e1e96409887f62685519a` and the untouched external `fixes-20261208/arm64` source. The initial engine manifest describes that baseline, not the edited 0.2 files. `evidence/pre-menu-builds-manifest.json` records all 35 distribution files present before menu development, including the 0.1 boot-test artifacts; final delivery checks verify those files remain unchanged.
+
+## Audio/gameplay milestone
+
+Version 0.3 continues from commit `a9ae4a1e0a656b0ac31c5f67cf955f5df42d1823`. It adds SDL audio and gameplay diagnostics, adjusts menu test readiness, and fixes renderer-reference cleanup during object destruction. Edits stay inside this private PS4 repository. `evidence/pre-playtest-builds-manifest.json` records the 39 pre-existing distribution files, including the 0.1 and 0.2 artifacts; all are verified unchanged before delivery. Short PCM recordings in the work bundle are local validation output and are not console captures.

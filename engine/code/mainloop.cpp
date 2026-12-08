@@ -12,6 +12,9 @@
  ******************************************************************************/
 
 #include "always.h"
+#ifdef OPENTS_PS4
+#include "gameplay_probe.h"
+#endif
 #ifdef OPENTS_PORTMASTER
 #include "android_lan_game.h"
 #endif
@@ -422,6 +425,9 @@ bool Main_Loop(void)
 		**	counter.
 		*/
 		Frame++;
+#ifdef OPENTS_PS4
+		PS4_Game_Tick();
+#endif
 
 #ifdef _DEBUG
 		/*

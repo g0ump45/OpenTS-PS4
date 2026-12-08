@@ -1,0 +1,2 @@
+[  4%] Building CXX object CMakeFiles/opents-ps4-menu.dir/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA_Portmaster/OpenTS-PS4/engine/code/object.cpp.o
+[  4%] Linking CXX executable opents-ps4-menu

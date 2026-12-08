@@ -75,7 +75,7 @@ int main(int argc,char **argv) {
 #endif
     logfile=fopen(logpath,"w");
 #ifdef OPENTS_PORTMASTER
-    report("OpenTS-PS4 0.2 engine menu; waiting for game data; log_file=%s writable=%d",logpath,logfile!=NULL);
+    report("OpenTS-PS4 0.3 play test; waiting for game data; log_file=%s writable=%d",logpath,logfile!=NULL);
 #else
     report("OpenTS-PS4 0.1 boot test; engine not linked; log_file=%s writable=%d",logpath,logfile!=NULL);
 #endif
@@ -122,7 +122,7 @@ int main(int argc,char **argv) {
         SDL_SetRenderDrawColor(r,45,95,120,255);
         SDL_Rect edge={8,8,944,524};SDL_RenderDrawRect(r,&edge);
 #ifdef OPENTS_PORTMASTER
-        label(r,40,40,"OPENTS-PS4 0.2 GAME DATA REQUIRED");
+        label(r,40,40,"OPENTS-PS4 0.3 GAME DATA REQUIRED");
 #else
         label(r,40,40,"OPENTS-PS4 0.1 BOOT TEST");
 #endif

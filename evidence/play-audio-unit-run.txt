@@ -1,0 +1,10 @@
+PS4_AUDIO_OPEN driver=dummy rate=48000 channels=2 format=0x8120 period=1024
+PS4_AUDIO_SUMMARY callbacks=13 frames=13312 nonzero=26596 peak=1.000000 invalid=26
+PS4_HOST_AUDIO_CAPTURE samples=26624 saved=1
+PS4_AUDIO_OPEN driver=dummy rate=48000 channels=2 format=0x8120 period=1024
+PS4_AUDIO_SUMMARY callbacks=3 frames=3072 nonzero=6138 peak=1.000000 invalid=6
+PS4_HOST_AUDIO_CAPTURE samples=6144 saved=1
+PASS SDL audio validation, callbacks, pause/resume, close/reopen
+PS4_AUDIO_INIT_FAILED Audio target 'opents-missing-driver' not available
+PASS unavailable audio driver fails cleanly
+PASS captured PCM: NaN/Inf silenced, oversized samples clamped, stereo 48 kHz
