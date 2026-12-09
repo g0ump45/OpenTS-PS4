@@ -1,0 +1,5 @@
+PASS native API contract: complete CRLF CA list, verified options, keepalive, full download
+PASS native resume, ignored Range restart and HTTPS redirect
+PASS invalid Range/downgrade/HTTP/CA failures; exact trust error remains available for the screen
+PASS known/unknown codes retain explanation, fix and code; advice fits screen; read/header/status failures preserve partial data
+PASS OpenOrbis x86-64 native download.cpp compile

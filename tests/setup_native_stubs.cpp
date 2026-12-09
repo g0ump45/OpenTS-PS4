@@ -25,19 +25,21 @@ int sceHttpCreateRequestWithURL(int,int,const char*url,uint64_t){int id=next++;r
 int sceHttpAddRequestHeader(int id,const char*key,const char*value,int){if(std::string(key)=="Range")requests.at(id).offset=std::stoull(std::string(value).substr(6));return 0;}
 int sceHttpSetAutoRedirect(int,int){return 0;}int sceHttpSetConnectTimeOut(int,uint32_t){return 0;}int sceHttpSetResolveTimeOut(int,uint32_t){return 0;}int sceHttpSetRecvTimeOut(int,uint32_t){return 0;}int sceHttpSetSendTimeOut(int,uint32_t){return 0;}
 int sceHttpSendRequest(int id,const void*,size_t){
+ if(mode().rfind("error_",0)==0)return int(uint32_t(std::stoul(mode().substr(6),nullptr,16)));
  if(!trusted||!keepalive||(flags&0xbd)!=0xbd||mode()=="unknown_ca")return int(0x8095f00c);
  auto&r=requests.at(id);auto name=r.url.substr(r.url.rfind('/')+1);
  if(name=="redirect"){r.status=302;r.headers="Location: https://fixture/payload.bin\r\n";return 0;}
  if(name=="downgrade"){r.status=302;r.headers="Location: http://fixture/payload.bin\r\n";return 0;}
  if(name=="denied"){r.status=403;return 0;}
+ if(name=="busy"){r.status=503;return 0;}
  auto*base=getenv("OT_HTTP_FILES");check(base,"No HTTP fixture files");r.file=fopen((std::string(base)+"/"+name).c_str(),"rb");if(!r.file){r.status=404;return 0;}
  if(mode()=="range_ignore")r.offset=0;r.status=r.offset?206:200;
  if(r.offset){fseek(r.file,r.offset,SEEK_SET);r.headers="Content-Range: bytes "+std::to_string(mode()=="bad_range"?r.offset+1:r.offset)+"-999/1000\r\n";}
  return 0;
 }
-int sceHttpReadData(int id,void*buffer,uint32_t bytes){auto&r=requests.at(id);return r.file?fread(buffer,1,bytes,r.file):0;}
-int sceHttpGetStatusCode(int id,int*out){*out=requests.at(id).status;return 0;}
-int sceHttpGetAllResponseHeaders(int id,char**out,size_t*bytes){auto&r=requests.at(id);*out=r.headers.data();*bytes=r.headers.size();return 0;}
+int sceHttpReadData(int id,void*buffer,uint32_t bytes){if(mode()=="read_timeout")return int(0x80431068);auto&r=requests.at(id);return r.file?fread(buffer,1,bytes,r.file):0;}
+int sceHttpGetStatusCode(int id,int*out){if(mode()=="status_fail")return int(0x80431063);*out=requests.at(id).status;return 0;}
+int sceHttpGetAllResponseHeaders(int id,char**out,size_t*bytes){if(mode()=="headers_fail")return int(0x80431063);auto&r=requests.at(id);*out=r.headers.data();*bytes=r.headers.size();return 0;}
 static void*mem;static void*buffers[2];static int front=-1,pending=-1,polls=0,flips=0;static int64_t serial;static uint64_t front_hash;
 static uint64_t hash(void*p){uint64_t result=0;auto*words=(uint32_t*)p;for(size_t i=0;i<1920*1080;i++)result=result*33+words[i];return result;}
 size_t sceKernelGetDirectMemorySize(){return 64*1024*1024;}int sceKernelAllocateDirectMemory(off_t,off_t,size_t bytes,size_t,int,off_t*out){mem=malloc(bytes);*out=0;return mem?0:-1;}int sceKernelMapDirectMemory(void**out,size_t,int,int,off_t,size_t){*out=mem;return 0;}int sceKernelReleaseDirectMemory(off_t,size_t){free(mem);return 0;}int sceKernelMunmap(void*,size_t){return 0;}int sceKernelUsleep(unsigned n){return usleep(n);}
