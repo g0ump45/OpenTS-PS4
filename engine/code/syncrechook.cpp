@@ -241,6 +241,13 @@ void Sync_Record_Event_Impl(EventClass const & event, int source)
 
 void Sync_Recorder_Arm(void)
 {
+#ifdef OPENTS_PS4
+    // Bounded histories only; no extra random draws or network messages.
+    SyncRecorder.Reset();
+    SyncRecorder.Set_Recording(Session.Type == GAME_IPX || Session.Type == GAME_INTERNET || Session.Record || Session.Play);
+    ModuleBase = 0; ModuleSize = 0; MapImageBase = 0;
+    return;
+#endif
 #if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
 	SyncRecorder.Set_Recording(false);
 	SyncRecorder.Reset();

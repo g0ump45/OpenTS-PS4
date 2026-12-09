@@ -64,7 +64,7 @@ int main(int argc,char **argv) {
     mkdir(user,0777);
     ot_log_init();
     ot_log_stage("ENGINE_MAIN_ENTERED");
-    fprintf(stderr,"PS4_ENGINE_START 0.5.2 Android feature coverage: HID, touch gestures, USB tools, verified TLS relay\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.5.3 Android-reference sync test: float math, free-unit rule, USB desync reports\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST

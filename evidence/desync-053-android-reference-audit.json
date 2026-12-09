@@ -1,0 +1,22 @@
+{
+  "readOnly": true,
+  "apks": [
+    {
+      "apk": "..\\fixes-20261208\\android-v1.4.3\\normal-update-aligned.apk",
+      "arm64EngineSha256": "a29a774210083bd7c6e052b1fc2e71ebf6adf6bb873dfce354b4691b4943cc24"
+    },
+    {
+      "apk": "..\\fixes-20261208\\android-v1.4.4\\normal-update-aligned.apk",
+      "arm64EngineSha256": "a29a774210083bd7c6e052b1fc2e71ebf6adf6bb873dfce354b4691b4943cc24"
+    }
+  ],
+  "sharedDefinitionsEqual": {
+    "co_commanders_selection.h": true,
+    "co_commanders_production.h": true,
+    "co_commanders_return.h": true,
+    "event.h": true,
+    "netshare.h": true
+  },
+  "normalProtocol": 13,
+  "previewProtocol": 12
+}

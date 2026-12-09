@@ -249,7 +249,7 @@ void RadarEventClass::Draw(void)
 	}
 
 	if (Map.RadarMode == RadarClass::RMODE_TACTICAL
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(OPENTS_PS4)
 		&& Map.RadarState == RadarClass::RSTATE_ACTIVE
 #endif
 	) {
@@ -338,7 +338,7 @@ void RadarEventClass::Plot(void)
 	}
 
 	if (Map.RadarMode == RadarClass::RMODE_TACTICAL
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(OPENTS_PS4)
 		&& Map.RadarState == RadarClass::RSTATE_ACTIVE
 #endif
 	) {

@@ -1,0 +1,14 @@
+{
+  "samePlatformOnly": true,
+  "samples": 72,
+  "lastComparedFrame": 1792,
+  "mismatches": [],
+  "checks": [
+    [
+      "PS4_HOST_GAME_CHECK frame=1800 scenario=GDI1A.MAP type=3"
+    ],
+    [
+      "PS4_HOST_GAME_CHECK frame=1800 scenario=GDI1A.MAP type=3"
+    ]
+  ]
+}

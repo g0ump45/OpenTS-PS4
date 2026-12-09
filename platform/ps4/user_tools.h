@@ -9,3 +9,4 @@ std::string PS4_Backup_Saves();
 std::vector<std::string> PS4_USB_Updates();
 void PS4_Request_Setup();
 bool PS4_Setup_Requested();
+void PS4_Export_Sync_Report(std::string const &path) noexcept;

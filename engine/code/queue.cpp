@@ -3467,6 +3467,11 @@ static int Execute_DoList(int max_houses, HousesType base_house,
 
 			DebugString("Player %s (house %d) has gone out of sync on frame %d\n",
 				hptr->IniName.c_str(), DoList[j].ID, Frame);
+#ifdef OPENTS_PS4
+            DebugString("PS4_DESYNC frame=%d checked_frame=%d peer_house=%d local_crc=%08x peer_crc=%08x protocol=%u\n",
+                Frame, DoList[j].Frame - DoList[j].Data.FrameInfo.Delay, DoList[j].ID,
+                CRC[index], DoList[j].Data.FrameInfo.CRC, unsigned(AndroidLanProbe::PROTOCOL));
+#endif
 			Sync_Mark_Out_Of_Sync(DoList[j].ID);
 
 			if (mismatch_count < ARRAY_SIZE(mismatches)) {

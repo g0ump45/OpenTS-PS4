@@ -8,6 +8,9 @@
  ******************************************************************************/
 
 #include "always.h"
+#ifdef OPENTS_PS4
+#include "../../platform/ps4/android_sim_compat.h"
+#endif
 
 #include "levitate.h"
 
@@ -98,6 +101,23 @@ LevitateLocomotionClass::~LevitateLocomotionClass(void)
 /// field, clamps negative heights, and writes the result to the LinkedTo unit's height.
 /// Also lowers the target hover height when the next path cell's terrain is higher.
 /// </summary>
+namespace {
+double Simulation_Sin(double value){
+#ifdef OPENTS_PS4
+ return ps4_android::Sin(value);
+#else
+ return std::sin(value);
+#endif
+}
+double Simulation_Cos(double value){
+#ifdef OPENTS_PS4
+ return ps4_android::Cos(value);
+#else
+ return std::cos(value);
+#endif
+}
+}
+
 void LevitateLocomotionClass::Hover_AI(void)
 {
 	int height = LinkedTo->HeightAGL;
@@ -120,7 +140,7 @@ void LevitateLocomotionClass::Hover_AI(void)
 		bob_scale = 1.1;
 	}
 
-	double bob = std::sin((double)((Frame + 2 * id) % (int)(bob_scale * Rule->HoverBob * TICKS_PER_MINUTE)) * DEG_TO_RAD(360) / (bob_scale * Rule->HoverBob * TICKS_PER_MINUTE));
+	double bob = Simulation_Sin((double)((Frame + 2 * id) % (int)(bob_scale * Rule->HoverBob * TICKS_PER_MINUTE)) * DEG_TO_RAD(360) / (bob_scale * Rule->HoverBob * TICKS_PER_MINUTE));
 	int final_height = (int)(bob + bob + (double)height);
 	if (final_height < 0) {
 		Dampen = 0;
@@ -377,8 +397,8 @@ void LevitateLocomotionClass::Process_Recentering(void)
 		}
 
 		double angle = dir.As_Radian();
-		double sine = std::sin(angle);
-		double cosine = std::cos(angle);
+		double sine = Simulation_Sin(angle);
+		double cosine = Simulation_Cos(angle);
 
 		AccelerationsRemaining = 0;
 		MoveRate = 0;
@@ -457,8 +477,8 @@ void LevitateLocomotionClass::Accelerate(double & angle)
 
 	AccelerationsRemaining = GlobalControls.AccelerationDuration;
 
-	double sine = std::sin(angle);
-	double cosine = std::cos(angle);
+	double sine = Simulation_Sin(angle);
+	double cosine = Simulation_Cos(angle);
 
 	AccelerationX = +(GlobalControls.Acceleration * cosine);
 	AccelerationY = -(GlobalControls.Acceleration * sine);
@@ -519,8 +539,8 @@ void LevitateLocomotionClass::Drift_Towards(Coord const & coord)
 void LevitateLocomotionClass::Drift(DirType const & dir)
 {
 	double angle = dir.As_Radian();
-	double sine = std::sin(angle);
-	double cosine = std::cos(angle);
+	double sine = Simulation_Sin(angle);
+	double cosine = Simulation_Cos(angle);
 
 	AccelerationsRemaining = 0;
 	MoveRate = 0;

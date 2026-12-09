@@ -1,0 +1,92 @@
+[  1%] Built target p256m
+[  3%] Built target zlibstatic
+[  3%] Built target everest
+[ 12%] Built target liblzma
+[ 12%] Built target libgnu
+[ 14%] Built target zlib
+[ 25%] Built target mbedcrypto
+[ 40%] Built target archive_static
+[ 41%] Built target mbedx509
+[ 41%] Built target opents-setup
+[ 43%] Built target mbedtls
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/levitate.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/building.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/techno.cpp.obj
+/tmp/opents-controls-clean/source/engine/code/levitate.cpp:525:6: warning: using integer absolute value function 'abs' when argument is of floating point type [-Wabsolute-value]
+  525 |         if (abs(MoveX) > abs(dx)) {
+      |             ^
+/tmp/opents-controls-clean/source/engine/code/levitate.cpp:525:6: note: use function 'std::abs' instead
+  525 |         if (abs(MoveX) > abs(dx)) {
+      |             ^~~
+      |             std::abs
+/tmp/opents-controls-clean/source/engine/code/levitate.cpp:525:6: note: include the header <cmath> or explicitly provide a declaration for 'std::abs'
+/tmp/opents-controls-clean/source/engine/code/levitate.cpp:528:6: warning: using integer absolute value function 'abs' when argument is of floating point type [-Wabsolute-value]
+  528 |         if (abs(MoveY) > abs(dy)) {
+      |             ^
+/tmp/opents-controls-clean/source/engine/code/levitate.cpp:528:6: note: use function 'std::abs' instead
+  528 |         if (abs(MoveY) > abs(dy)) {
+      |             ^~~
+      |             std::abs
+/tmp/opents-controls-clean/source/engine/code/levitate.cpp:528:6: note: include the header <cmath> or explicitly provide a declaration for 'std::abs'
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:2226:21: warning: logical not is only applied to the left hand side of this comparison [-Wlogical-not-parentheses]
+ 2226 |         if ((!Is_Foot() || !((FootClass *)this)->Team != NULL) &&
+      |                            ^                          ~~
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:2226:21: note: add parentheses after the '!' to evaluate the comparison first
+ 2226 |         if ((!Is_Foot() || !((FootClass *)this)->Team != NULL) &&
+      |                            ^                                 
+/tmp/opents-controls-clean/source/engine/code/building.cpp:      | 6154:                            (                                )
+10:/tmp/opents-controls-clean/source/engine/code/techno.cpp: warning: 2226:6 enumeration values not handled in switch: 'PIPSCALE_NONE', 'PIPSCALE_AMMO', 'PIPSCALE_PASSENGERS'... [-Wswitch]
+21: 6154 note:  |         add parentheses around left hand side expression to silence this warning
+sw 2226it |         chif ( (Cl(!asIss-_F>Pooipt(Sc) al||e) ! {((
+      Fo|                 ^~~~~~~~~~~~~~~ot
+Class *)this)->Team != NULL) &&
+      |                            ^
+      |                            (                         )
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:3270:13: warning: 4 enumeration values not handled in switch: 'VISUAL_DARKEN', 'VISUAL_SHADOWY', 'VISUAL_RIPPLE'... [-Wswitch]
+ 3270 |                                 switch (Visual_Character(true)) {
+      |                                         ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:3296:13: warning: enumeration values 'VISUAL_NORMAL', 'VISUAL_INDISTINCT', and 'VISUAL_RIPPLE' not handled in switch [-Wswitch]
+ 3296 |                                 switch (Vis/tmp/opents-controls-clean/source/engine/code/building.cpp:ua9510:l_13:Ch warning: ar62 enumeration values not handled in switch: 'RTTI_NONE', 'RTTI_AIRCRAFTTYPE', 'RTTI_ANIM'... [-Wswitch]
+ac 9510te |         r(                tr        suewi)tc) h {
+2 warning((      | s generatedRT                                        ^~~~~~~~~~~~~~~~~~~~~~
+.
+TI/tmp/opents-controls-clean/source/engine/code/techno.cpp:Ty3261:pe11:)o warning: bjenumeration value 'UNCLOAKED' not handled in switch [-Wswitch]
+ec 3261t- |         >R        sTTwiI)tc {h 
+      (C|                                         ^~~~~~~~~~~~~~~~~~~~~~lo
+ak) {
+      |                         ^~~~~
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:5991:12: warning: enumeration value 'VISUAL_NORMAL' not handled in switch [-Wswitch]
+ 5991 |                         switch (visual) {
+      |                                 ^~~~~~
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:6042:11: warning: 62 enumeration values not handled in switch: 'RTTI_NONE', 'RTTI_AIRCRAFTTYPE', 'RTTI_ANIM'... [-Wswitch]
+ 6042 |                 switch ((RTTIType)RTTI) {
+      |                         ^~~~~~~~~~~~~~
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:6104:11: warning: enumeration value 'VISUAL_HIDDEN' not handled in switch [-Wswitch]
+ 6104 |                 switch (visual) {
+      |                         ^~~~~~
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:6160:11: warning: enumeration value 'VISUAL_NORMAL' not handled in switch [-Wswitch]
+ 6160 |                 switch (Visual_Character()) {
+      |                         ^~~~~~~~~~~~~~~~~~
+In file included from /tmp/opents-controls-clean/source/engine/code/building.cpp:152:
+/tmp/opents-controls-clean/source/engine/code/isotype.h:32:9: warning: unterminated '#pragma pack (push, ...)' at end of file [-Wpragma-pack]
+   32 | #pragma pack(push,1)
+      |         ^
+/tmp/opents-controls-clean/source/engine/code/session.h:389:9: note: did you intend to use '#pragma pack (pop)' instead of '#pragma pack()'?
+  389 | #pragma pack()
+      |         ^    
+      |              pop
+/tmp/opents-controls-clean/source/engine/code/techno.cpp:8222:49: warning: arithmetic between enumeration type 'const MPHType' and floating-point type 'double' is deprecated [-Wdeprecated-enum-float-conversion]
+ 8222 |                                         int travel = (distance / (weapon->MaxSpeed * 0.9) * speed);
+      |                                                                   ~~~~~~~~~~~~~~~~ ^ ~~~
+In file included from /tmp/opents-controls-clean/source/engine/code/techno.cpp:177:
+/tmp/opents-controls-clean/source/engine/code/isotype.h:32:9: warning: unterminated '#pragma pack (push, ...)' at end of file [-Wpragma-pack]
+   32 | #pragma pack(push,1)
+      |         ^
+/tmp/opents-controls-clean/source/engine/code/session.h:389:9: note: did you intend to use '#pragma pack (pop)' instead of '#pragma pack()'?
+  389 | #pragma pack()
+      |         ^    
+      |              pop
+10 warnings generated.
+3 warnings generated.
+[ 44%] Linking CXX executable opents-ps4-menu.elf
+[100%] Built target opents-ps4-menu

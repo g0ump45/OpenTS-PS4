@@ -103,6 +103,9 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
+#ifdef OPENTS_PS4
+#include "../../platform/ps4/android_sim_compat.h"
+#endif
 #include "android_lan_game.h"
 
 #include "building.h"
@@ -3631,7 +3634,13 @@ void BuildingClass::Grand_Opening(bool captured)
 				Class->FreeUnit ? Class->FreeUnit->IniName.c_str() : "none", PurchasePrice, Class->Raw_Cost(), captured);
 		}
 #endif
-		if (Class->FreeUnit != NULL && !ScenarioInit && !captured && !Debug_Map && (!House->Is_Human_Player() || PurchasePrice == 0 || PurchasePrice > int(Class->Raw_Cost() * House->CostBias))) {
+		if (Class->FreeUnit != NULL && !ScenarioInit && !captured && !Debug_Map && (!House->Is_Human_Player() || PurchasePrice == 0 || PurchasePrice >
+#ifdef OPENTS_PS4
+            ps4_android::Free_Unit_Threshold(Android_LAN_Active(), unsigned(AndroidLanProbe::PROTOCOL), Class->Raw_Cost(), House->CostBias)
+#else
+            int(Class->Raw_Cost() * House->CostBias)
+#endif
+            )) {
 			Cell cell = Adjacent_Cell(Center_Coord().As_Cell(), DIR_S);
 
 			bool placed = false;

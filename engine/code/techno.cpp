@@ -129,6 +129,9 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
+#ifdef OPENTS_PS4
+#include "../../platform/ps4/android_sim_compat.h"
+#endif
 #include "android_lan_game.h"
 
 #include "techno.h"
@@ -4075,7 +4078,11 @@ BulletClass * TechnoClass::Fire_At(AbstractClass * target, int which)
 				if (planar < 0.05) {
 					planar = 0.05;
 				}
+				#ifdef OPENTS_PS4
+				double angle = ps4_android::Atan2((double)abs_z - y, planar);
+#else
 				double angle = std::atan2((double)abs_z - y, planar);
+#endif
 				if (displacement.Z < 0) {
 					angle = -angle;
 				}

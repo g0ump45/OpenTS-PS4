@@ -1,0 +1,9 @@
+PS4_EXPORT path=usb/opents-ps4/exports/room-code.txt
+PS4_DESYNC_REPORT usb=usb/opents-ps4/exports/desync/SYNC_H0_123_F300.LOG bytes=18
+PS4_DESYNC_REPORT USB export unavailable: Invalid desync report path; internal report=user/multiplayer-profiles.json
+PS4_DESYNC_REPORT USB export unavailable: Backup source is not a plain file; internal report=user/SYNC_H0_link.LOG
+PS4_EXPORT_USB unavailable: No USB drive is visible. Insert it and reopen the app.
+PS4_EXPORT path=user/chat-report.txt
+PS4_DESYNC_REPORT USB export unavailable: No USB drive is visible. Insert it and reopen the app.; internal report=user/SYNC_H0_123_F300.LOG
+PASS HID key/modifier edges, repeat, rollover, focus/rearm, mouse disconnect; touch pan/pinch/reset
+PASS USB exports/fallback, original-save preservation, private-key exclusion, symlink rejection, PKG header filter and setup request

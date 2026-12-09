@@ -68,6 +68,20 @@ std::string PS4_Export_Public_Text(std::string const &name,std::string const &te
     std::fprintf(stderr,"PS4_EXPORT path=%s\n",last.c_str());return last;
 }
 std::string PS4_Last_Export(){std::lock_guard lock(mutex);return last;}
+void PS4_Export_Sync_Report(std::string const &path) noexcept {
+    try {
+        std::lock_guard lock(mutex);fs::path source(path);auto name=source.filename().string();
+        if(name.rfind("SYNC_H",0)!=0||source.extension()!=".LOG"||name.size()>120||
+           name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-")!=std::string::npos||
+           source.lexically_normal()!=fs::path(User_File_Write_Name(name.c_str())).lexically_normal())
+            throw std::runtime_error("Invalid desync report path");
+        auto folder=USB()/"desync";Directory(folder);auto target=folder/name;uint64_t total=0;
+        Copy(source,target,total);last=target.string();
+        std::fprintf(stderr,"PS4_DESYNC_REPORT usb=%s bytes=%llu\n",last.c_str(),static_cast<unsigned long long>(total));
+    }catch(std::exception const &e){
+        std::fprintf(stderr,"PS4_DESYNC_REPORT USB export unavailable: %s; internal report=%s\n",e.what(),path.c_str());
+    }catch(...){std::fprintf(stderr,"PS4_DESYNC_REPORT USB export failed; internal report retained\n");}
+}
 std::string PS4_Import_Room_Code(){
     std::lock_guard lock(mutex);std::vector<fs::path> paths;
     for(auto const &root:Roots()){paths.push_back(root/"opents-ps4/room-code.txt");paths.push_back(root/"opents-ps4/exports/room-code.txt");}

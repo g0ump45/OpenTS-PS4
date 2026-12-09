@@ -1,4 +1,8 @@
-# Current build: Android Coverage Test 0.5.2
+# Current build: Android-reference Sync Test 0.5.3
+
+PS4-only compatibility changes align simulation math and the protocol-13 free-unit rule with the unchanged normal Android reference. Adds bounded desync histories and automatic USB reports, radar notification alignment, explanatory download errors, and the requested **OpenTS-PS4 (C&C TS & FS)** name/cover icon. Install `OpenTS-PS4-0.5.3-sync-test.pkg`. The reported physical crossplay desync is not yet confirmed resolved. [Findings, installation and next test](docs/DESYNC-053-RELEASE-NOTES.md). No Android source, APK or release was changed.
+
+# Earlier build: Android Coverage Test 0.5.2
 
 Adds optional native keyboard/mouse, touchpad pan/pinch, USB save backups and room/report exports, setup reopening, public IPv4 details and private USB update guidance. Install `OpenTS-PS4-0.5.2-features-test.pkg`. Existing data/saves are reused. Default multiplayer now matches the actual normal Android 1.4.3 package (protocol 13); the older public preview remains selectable (12). [Feature coverage, instructions and physical-test limits](docs/PARITY-052-RELEASE-NOTES.md). Android APK updating is adapted to manual private PS4 PKG installation; full console acceptance remains incomplete.
 

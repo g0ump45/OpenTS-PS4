@@ -37,6 +37,15 @@ int main(){
     assert(PS4_Import_Room_Code()==std::string(32,'a'));
     bool rejected=false;try{PS4_Export_Public_Text("../secret.txt","x");}catch(...){rejected=true;}assert(rejected);
     std::ofstream("user/multiplayer-profiles.json")<<"PRIVATE-KEY-MUST-NOT-EXPORT";
+    std::ofstream("user/SYNC_H0_123_F300.LOG")<<"test desync report";
+    PS4_Export_Sync_Report("user/SYNC_H0_123_F300.LOG");
+    assert(Read("usb/opents-ps4/exports/desync/SYNC_H0_123_F300.LOG")=="test desync report");
+    PS4_Export_Sync_Report("user/multiplayer-profiles.json");
+    assert(!fs::exists("usb/opents-ps4/exports/desync/multiplayer-profiles.json"));
+    fs::create_symlink(fs::absolute("user/multiplayer-profiles.json"),"user/SYNC_H0_link.LOG");
+    PS4_Export_Sync_Report("user/SYNC_H0_link.LOG");
+    assert(!fs::exists("usb/opents-ps4/exports/desync/SYNC_H0_link.LOG"));
+    fs::remove("user/SYNC_H0_link.LOG");
     std::ofstream("user/Saved Games/mission.sav",std::ios::binary)<<"save content";
     auto backup=fs::path(PS4_Backup_Saves());assert(Read(backup/"mission.sav")=="save content"&&fs::exists(backup/"COMPLETE.txt"));
     assert(!fs::exists(backup/"multiplayer-profiles.json"));assert(Read("user/Saved Games/mission.sav")=="save content");
@@ -46,6 +55,7 @@ int main(){
     std::ofstream("usb/OpenTS-PS4-fake.pkg")<<"bad";assert(PS4_USB_Updates().size()==1);
     assert(!PS4_Setup_Requested());PS4_Request_Setup();assert(PS4_Setup_Requested());
     unsetenv("OPENTS_PS4_TOOLS_USB");exported=PS4_Export_Public_Text("chat-report.txt","test report");assert(exported=="user/chat-report.txt");
+    PS4_Export_Sync_Report("user/SYNC_H0_123_F300.LOG");assert(Read("user/SYNC_H0_123_F300.LOG")=="test desync report");
     puts("PASS USB exports/fallback, original-save preservation, private-key exclusion, symlink rejection, PKG header filter and setup request");
     SDL_Quit();
 }

@@ -14,6 +14,9 @@
 #include "always.h"
 
 #include "syncreport.h"
+#ifdef OPENTS_PS4
+#include "../../platform/ps4/user_tools.h"
+#endif
 #include "gamedirs.h"
 #include <ctime>
 
@@ -612,5 +615,8 @@ void Print_CRCs(EventClass const * events, int count, unsigned const * crc_ring,
 	Print_Heap_CRCs(fp);
 
 	fclose(fp);
+#ifdef OPENTS_PS4
+    PS4_Export_Sync_Report(filename);
+#endif
 
 }
