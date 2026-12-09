@@ -23,17 +23,17 @@ This native PS4 controls-test build has not been physically tested on a console.
 | Touchpad click | Control groups and Jump to Base |
 | Options | Pause/options, menu back, full-screen movie skip |
 
-The PS button remains with the console. Share and touchpad gestures are unassigned. Orders retain the game's ownership, visibility and placement rules. Controls respect scripted mission input locks. The camera stick is disabled while dragging or while a dialog owns input.
+The PS button remains with the console. Share remains a console system action. In 0.5.2, one-finger touchpad swipe pans the camera and two-finger pinch changes zoom; physical gesture acceptance is pending. Orders retain the game's ownership, visibility and placement rules. Controls respect scripted mission input locks. The camera stick is disabled while dragging or while a dialog owns input.
 
 Open **Options > Game Controls > Controls > DS4 Guide** for an on-screen reference. Action remapping and cursor speed use PlayStation labels. Mappings save to `/data/opents-ps4/user/DS4-CONTROLS.cfg`, separate from handheld mappings. To restore defaults after a bad mapping, close the app and rename `DS4-CONTROLS.cfg` before launching again. The table describes defaults. L2/R2 modifiers are fixed; remapping another action to R3 takes precedence over its deployment shortcut.
 
-The existing save-name widget uses D-pad to choose letters, Cross to insert, Circle to delete and Options to confirm. Save/load round-trip compatibility is not established by this milestone. The test versions share the user folder: back up existing `Saved Games` before testing saves across versions.
+The existing save-name widget uses D-pad to choose letters, Cross to insert, Circle to delete and Options to confirm. A full hosted-engine controller save/load round trip passed in 0.5.2; physical console acceptance remains open. The test versions share the user folder: back up existing `Saved Games` before testing saves across versions.
 
 ## First console test
 
 1. Keep your existing homebrew-enabled firmware/environment. Install `OpenTS-PS4-0.4-controls-test.pkg` with your current package installer. It uses separate title ID `OTPS40004`, version `00.40`; earlier builds are preserved.
 2. Supply complete game data under `/data/opents-ps4/data`, `/mnt/usb0/opents-ps4/data` or `/mnt/usb1/opents-ps4/data`. No original game archives are included.
-3. Put a single line `safe` in `/data/opents-ps4/user/display.cfg` for the locally validated 640x480 logical layout. Check HDMI audio first.
+3. Put a single line `safe` in `/data/opents-ps4/user/display.cfg` for the locally validated 640x480 logical layout. Audio is optional for this visual test; the current user has no speakers.
 4. Start with both sticks centred and every button released. Use the pad assigned to the console's initial logged-in user. This version supports one pad/user, without user switching or multiple-controller assignment.
 5. Select Tiberian Sun, New Campaign, campaign and difficulty using cursor/Cross. Wait for scripted opening scenes to release control. Select a friendly unit and order it to move on visible ground. Then test drag selection, right-stick camera, L2 precision, R2 additive selection and Circle cancel.
 6. Test Options/resume. On a base-building mission or skirmish, try R3 deployment, sidebar production and L3 placement. Use Touchpad click for groups/base.

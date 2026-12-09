@@ -90,6 +90,7 @@ using NetworkRandomDevice=std::random_device;
 #ifdef OPENTS_PS4
 #include "menu_probe.h"
 #include "campaign_probe.h"
+#include "user_tools.h"
 #endif
 
 namespace {
@@ -298,8 +299,16 @@ void Host_Address(Menu & menu, std::function<bool()> poll = {})
 #ifdef __ANDROID__
 	if (!Android_Open_Host_Address()) menu.Message("Host IP", "Could not open address details.");
 #elif defined(OPENTS_PS4)
-    menu.Show("Host IP", {{1,"Back",220,390,200}}, {PS4_Host_Address(),
-        "LAN uses Wi-Fi or Ethernet on the same network.","Choose the same compatibility mode on both peers."},false,poll);
+    std::string publicIP;
+    for(;;){
+        int action=menu.Show("Host IP", {{1,"Back",220,390,200},{2,"Find public IPv4",150,325,340}},
+            {"LAN IPv4: "+PS4_Host_Address(),publicIP.empty()?"Public IPv4: not requested":publicIP,
+             "Public rooms use the relay; no port forwarding needed.","Direct-IP games need the host's reachable ports."},false,poll);
+        if(action!=2)return;
+        auto lookup=std::async(std::launch::async,[]{return PS4_Public_Address();});
+        menu.Show("Host IP",{{1,"Please wait",220,390,200,false}},{"Finding public IPv4 over verified HTTPS..."},false,[&]{if(poll)poll();return lookup.wait_for(std::chrono::seconds(0))==std::future_status::ready;});
+        publicIP=lookup.get();if(!publicIP.empty()&&publicIP.front()=='!')publicIP.erase(0,1);else publicIP="Public IPv4: "+publicIP;
+    }
 #else
 	std::vector<std::string> addresses;
 	ifaddrs * interfaces = nullptr;
@@ -371,8 +380,12 @@ std::string Compose_Chat(Menu & menu, std::string const & title, std::function<b
 		else if (result == 3) text.clear();
 		else if (result == 4) lower = !lower;
         else if (result == 7 && roomCode) {
+#ifdef OPENTS_PS4
+            try{text=PS4_Import_Room_Code();}catch(std::exception const &e){menu.Message("Paste Room Code",e.what());}
+#else
             char * clipboard = SDL_GetClipboardText();
             if (clipboard) { text = std::string(clipboard).substr(0, 72); SDL_free(clipboard); }
+#endif
         }
 		else if (result == 5) {
 			auto const first = text.find_first_not_of(' ');
@@ -415,7 +428,13 @@ void Report_Chat(Menu & menu, std::vector<std::string> const & history, char con
 		if (action == 3) page -= pageSize;
 		else if (action == 4) page += pageSize;
 		else {
-			if (action == 1) { auto error = Android_Room_Request("CHAT_REPORT", "", "", report, "", 0, 0, 0); menu.Message("Chat Report", error.empty() ? "Saved to user/chat-report.txt for you to share." : error.c_str()+1); }
+			if (action == 1) { auto error = Android_Room_Request("CHAT_REPORT", "", "", report, "", 0, 0, 0); menu.Message("Chat Report", error.empty() ?
+#ifdef OPENTS_PS4
+                PS4_Last_Export().c_str()
+#else
+                "Saved to user/chat-report.txt for you to share."
+#endif
+                : error.c_str()+1); }
 			return;
 		}
 	}
@@ -787,7 +806,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 			networkChoices.push_back({4, "Connection Help", 150, 275, 340});
 		}
 		#ifdef OPENTS_PS4
-        networkChoices.push_back({7, AndroidLanProbe::PROTOCOL == 12 ? "Compatibility: Android 1.4.3" : "Compatibility: PS4 0.5.0 / protocol 13", 110, 365, 420});
+        networkChoices.push_back({7, AndroidLanProbe::PROTOCOL == 12 ? "Released Android preview (12)" : "Android 1.4.3 / PS4 (13)", 110, 365, 420});
         for (auto &choice : networkChoices) if(choice.ID == 3) choice.Y = 420;
 #endif
 		int mode = menu.Show(internet ? "Internet Multiplayer" : "Local Wi-Fi", networkChoices,
@@ -1103,9 +1122,20 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 			}
 			else if (result == 8) {
 				if (relayHost) {
-					bool const copied = SDL_SetClipboardText(roomId.c_str()) == 0;
+					#ifdef OPENTS_PS4
+                    auto error=Android_Room_Request("CHAT_COPY_ROOM","","",roomId,"",0,0,0);
+                    bool const copied=error.empty();
+#else
+                    bool const copied = SDL_SetClipboardText(roomId.c_str()) == 0;
+#endif
 					menu.Show("Room Code", {{1, "Back", 220, 395, 200}},
-						{copied ? "Room code copied." : "Room code (clipboard unavailable).", roomId}, false, [&] { tick(); return probe.Starting(); });
+						{
+#ifdef OPENTS_PS4
+                        copied ? "Room code saved: "+PS4_Last_Export() : "Could not export code; read it below.",
+#else
+                        copied ? "Room code copied." : "Room code (clipboard unavailable).",
+#endif
+                        roomId}, false, [&] { tick(); return probe.Starting(); });
 				} else Host_Address(menu, [&] { tick(); return probe.Starting(); });
 			}
 			else if (result == 2) {
@@ -1220,7 +1250,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 bool Local_Network(Menu & menu, bool internet = false)
 {
     try {
-        fprintf(stderr,"PS4_NET_COMPAT protocol=%u android143=%d\n",unsigned(AndroidLanProbe::PROTOCOL),AndroidLanProbe::PROTOCOL==12);
+        fprintf(stderr,"PS4_NET_COMPAT protocol=%u android143=%d\n",unsigned(AndroidLanProbe::PROTOCOL),AndroidLanProbe::PROTOCOL==13);
 #ifdef OPENTS_PS4_HOST_TEST
         if (SDL_getenv("OPENTS_PS4_RELAY_PAIR")) internet = true;
 #endif
@@ -1723,10 +1753,32 @@ void Support(Menu & menu)
 	}
 }
 
+#ifdef OPENTS_PS4
+void PS4_Tools(Menu &menu){
+    for(;;){
+        int action=menu.Show("PS4 Files and Updates",{{1,"Back up saves to USB",110,150,420,!ScenarioActive},
+            {2,"Manage game files",110,200,420,!ScenarioActive},
+            {3,"Updates from USB",110,250,420},{4,"Last exported file",110,300,420},
+            {5,"Back",220,395,200}}, {"Game data: /data/opents-ps4/data", "Settings and saves: /data/opents-ps4/user"});
+        try{
+            if(action==1){auto path=PS4_Backup_Saves();menu.Show("Save backup",{{1,"Back",220,395,200}},{"Original saves were kept. Backup:",path});}
+            else if(action==2){if(menu.Confirm("Open game-file setup?","The app will close. Reopen it to install/import files.")){PS4_Request_Setup();SDL_Event quit{};quit.type=SDL_QUIT;SDL_PushEvent(&quit);return;}}
+            else if(action==3){auto files=PS4_USB_Updates();std::vector<std::string> lines{"Installed: 0.5.2 (private test)","Close this app. Use GoldHEN Package Installer.","Copy a newer private OpenTS PKG to the USB root.","Only package headers are checked here."};
+                for(size_t i=0;i<std::min(files.size(),size_t(5));++i)lines.push_back(files[i]);
+                if(files.empty())lines.push_back("No OpenTS PKG found on USB.");menu.Show("PS4 Updates",{{1,"Back",220,395,200}},lines);}
+            else if(action==4){auto path=PS4_Last_Export();menu.Show("Export location",{{1,"Back",220,395,200}},{path.empty()?"No file exported during this session.":path,"Room codes and chat reports copy to USB when visible.","Public profile keys are excluded from save backups."});}
+            else return;
+        }catch(std::exception const &e){menu.Message("Files and Updates",e.what());}
+    }
+}
+#endif
 void About(Menu & menu)
 {
 	for (;;) {
 		int const result = menu.Show("About OpenTS-A", {
+			#ifdef OPENTS_PS4
+            {4,"PS4 Files and Updates",170,245,300},
+#endif
 			{1, "Support Development", 170, 290, 300},
 			{2, "OpenTS Project", 170, 335, 300},
 			{3, "Back", 170, 390, 300}}, {
@@ -1739,6 +1791,9 @@ void About(Menu & menu)
 			"Tiberian Sun was created by Westwood Studios",
 			"and published by Electronic Arts.",
 			"Unofficial; not affiliated with Electronic Arts."});
+		#ifdef OPENTS_PS4
+        if(result==4){PS4_Tools(menu);if(PS4_Setup_Requested())return;continue;}
+#endif
 		if (result == 1) Support(menu);
 		else if (result == 2) Show_About_Link(menu, "OpenTS Project", AndroidSupport::Upstream);
 		else return;
@@ -1863,7 +1918,11 @@ void Controls(Menu & menu)
 		else if (result == 5) Touch_Controls(menu);
 		else if (result == 6) Sound(menu);
 		else if (result == 7) Keyboard_Menu(menu);
-		else if (result == 9) About(menu);
+		else if (result == 9) {About(menu);
+#ifdef OPENTS_PS4
+            if(PS4_Setup_Requested())return;
+#endif
+        }
 #ifdef OPENTS_PORTMASTER
 		else if (result == 41) Display_Settings(menu);
 		else if (result == 40) Options.AutoScroll = !Options.AutoScroll;
@@ -2133,6 +2192,9 @@ int Android_Main_Menu(void)
 	NewMenuClass * shell = Get_New_Menu();
 	// The initial -1 selects the Tiberian Sun / Firestorm page.
 	for (;;) {
+		#ifdef OPENTS_PS4
+        if(PS4_Setup_Requested())return 0;
+#endif
 		int const selection = shell->Process_Game_Select();
 		Menu menu;
 #ifdef __ANDROID__

@@ -1,0 +1,32 @@
+
+ps4-work/reference-normal143/libGameD.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000002a37c0 <_ZN15AndroidLanProbe4SendEhjRK15IPXAddressClass>:
+  2a37c0: d10103ff     	sub	sp, sp, #0x40
+  2a37c4: a9027bfd     	stp	x29, x30, [sp, #0x20]
+  2a37c8: f9001bf3     	str	x19, [sp, #0x30]
+  2a37cc: 910083fd     	add	x29, sp, #0x20
+  2a37d0: d53bd053     	mrs	x19, TPIDR_EL0
+  2a37d4: d0fff889     	adrp	x9, 0x1b5000 <_ZZN22IsometricTileTypeClass14Get_Tile_ImageEiPPhiiE9_tilemask+0x3917>
+  2a37d8: f9401668     	ldr	x8, [x19, #0x28]
+  2a37dc: fd475520     	ldr	d0, [x9, #0xea8]
+  2a37e0: 53087c49     	lsr	w9, w2, #8
+  2a37e4: f81f83a8     	stur	x8, [x29, #-0x8]
+  2a37e8: 528001a8     	mov	w8, #0xd                // =13
+  2a37ec: 390043e8     	strb	w8, [sp, #0x10]
+  2a37f0: 53187c48     	lsr	w8, w2, #24
+  2a37f4: f940d400     	ldr	x0, [x0, #0x1a8]
+  2a37f8: bd000fe0     	str	s0, [sp, #0xc]
+  2a37fc: 390053e8     	strb	w8, [sp, #0x14]
+  2a3800: 53107c48     	lsr	w8, w2, #16
+  2a3804: 390047e1     	strb	w1, [sp, #0x11]
+  2a3808: 910033e1     	add	x1, sp, #0xc
+  2a380c: 790027ff     	strh	wzr, [sp, #0x12]
+  2a3810: 390057e8     	strb	w8, [sp, #0x15]
+  2a3814: 39005be9     	strb	w9, [sp, #0x16]
+  2a3818: 39005fe2     	strb	w2, [sp, #0x17]
+  2a381c: 52800182     	mov	w2, #0xc                // =12
+  2a3820: f9400008     	ldr	x8, [x0]
+  2a3824: f9402108     	ldr	x8, [x8, #0x40]

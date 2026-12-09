@@ -11,12 +11,18 @@ IPXAddressClass::IPXAddressClass():IP(0xffffffffU),Port(0){}
 IPXAddressClass::IPXAddressClass(uint32_t ip,uint16_t port):IP(ip),Port(port){}
 void IPXAddressClass::Set_Address(uint32_t ip,uint16_t port){IP=ip;Port=port;}
 char const *IPXAddressClass::As_String(){return "fixture-peer";}
+#ifndef PS4_TEST_PROTOCOL
+#define PS4_TEST_PROTOCOL 12
+#endif
 int main(int argc,char **argv){
     bool host=argc==2&&!std::strcmp(argv[1],"host");
-    assert(AndroidLanProbe::PROTOCOL==12);
+    #ifdef OPENTS_PS4
+    AndroidLanProbe::PROTOCOL=PS4_TEST_PROTOCOL;
+#endif
+    assert(AndroidLanProbe::PROTOCOL==PS4_TEST_PROTOCOL);
     AndroidLanProbe probe(Socket_Create_Platform_Socket());
     assert(probe.Open(host,host?100:200,false));
-    assert(probe.Set_Player(host?"PS4 protocol12":"Recovered protocol12","GDI"));
+    assert(probe.Set_Player(host?"PS4 host":"Reference guest","GDI"));
     std::array<unsigned char,20> content{};content[0]=8;probe.Set_Content(content);
     if(host)assert(probe.Set_Map(AndroidLanProbe::CO_COMMANDERS_MAP,143,2));
     else{uint32_t ip{};assert(sceNetInetPton(2,"127.0.0.1",&ip)==1);probe.Join_Peer(IPXAddressClass(ip,Socket_Network_Port(AndroidLanProbe::PORT)));}
@@ -26,7 +32,7 @@ int main(int argc,char **argv){
         auto now=std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now().time_since_epoch()).count();
         probe.Tick(now);probe.Set_Available(true);
         if(probe.Connected&&probe.Compatible()){
-            if(!sent)sent=probe.Send_Chat(host?"from PS4":"from protocol12");
+            if(!sent)sent=probe.Send_Chat(host?"from PS4":"from reference");
             probe.Set_Ready(true);
             probe.Send_Camera({100,200,640,480});probe.Send_Commander_Presence(true);
             if(host&&probe.Both_Ready()&&!probe.Starting())assert(probe.Request_Start());
@@ -38,5 +44,5 @@ int main(int argc,char **argv){
         std::this_thread::sleep_for(std::chrono::milliseconds(5));
     }
     assert(ready);
-    puts(host?"PASS PS4 protocol12 host: recovered-v12 peer, content, roster, chat, camera/presence and launch":"PASS recovered protocol12 guest: PS4 peer, content, roster, chat and launch");
+    std::printf("PASS protocol %u %s: independent peer, content/roster/chat, presence/camera packets and launch\n",unsigned(AndroidLanProbe::PROTOCOL),host?"PS4 host":"reference guest");
 }

@@ -1,0 +1,12 @@
+{
+  "protocol": 13,
+  "content": 10,
+  "scenario": "GDI1A.MAP",
+  "hostExit": 0,
+  "guestExit": 0,
+  "matchingStateSamples": 21,
+  "lastComparedFrame": 160,
+  "physicalPS4": false,
+  "physicalAndroid": false,
+  "hostBinarySha256": "f83596bdcb6b2ea8f0396336d0518f7476adeb2626e30a97fa55b59ea637ddba"
+}

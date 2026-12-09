@@ -1,4 +1,8 @@
-# Current build: Public Multiplayer Test 0.5.1
+# Current build: Android Coverage Test 0.5.2
+
+Adds optional native keyboard/mouse, touchpad pan/pinch, USB save backups and room/report exports, setup reopening, public IPv4 details and private USB update guidance. Install `OpenTS-PS4-0.5.2-features-test.pkg`. Existing data/saves are reused. Default multiplayer now matches the actual normal Android 1.4.3 package (protocol 13); the older public preview remains selectable (12). [Feature coverage, instructions and physical-test limits](docs/PARITY-052-RELEASE-NOTES.md). Android APK updating is adapted to manual private PS4 PKG installation; full console acceptance remains incomplete.
+
+# Earlier build: Public Multiplayer Test 0.5.1
 
 Adds Internet rooms, public profiles and an authenticated TLS relay, plus Android 1.4.3 compatibility mode. Install `OpenTS-PS4-0.5.1-public-test.pkg` and launch **OpenTS Online Test 0.5.1**. Existing data and saves are reused. [Connection steps and limitations](docs/NETWORK-051-RELEASE-NOTES.md). Physical PS4-to-Android crossplay remains to be tested; full Android parity is not claimed.
 

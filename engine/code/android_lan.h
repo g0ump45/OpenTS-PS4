@@ -13,7 +13,7 @@ class AndroidLanProbe {
 public:
 	#ifdef OPENTS_PS4
     // Selected before opening a lobby, fixed for that lobby and its match.
-    inline static unsigned char PROTOCOL = 12;
+    inline static unsigned char PROTOCOL = 13;
 #else
     static constexpr unsigned char PROTOCOL = 13;
 #endif

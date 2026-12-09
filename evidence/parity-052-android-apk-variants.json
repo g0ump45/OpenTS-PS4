@@ -1,0 +1,23 @@
+[
+  {
+    "path": "ps4-work/android-reference-1.4.3.apk",
+    "sha256": "7640288cd6b81d1c1f755d99ec1affabfd491d874b34f0759a2bfa77a15d658d",
+    "contentMarkers": [
+      "Co-Commander 8"
+    ]
+  },
+  {
+    "path": "fixes-20261208/android-v1.4.3/normal-update-aligned.apk",
+    "sha256": "c3848fa47a66371db55bbb6e95fd7d0013728a1d6492cd7d319f5151fb87d09c",
+    "contentMarkers": [
+      "Co-Commander 10"
+    ]
+  },
+  {
+    "path": "fixes-20261208/android-v1.4.4/normal-update-aligned.apk",
+    "sha256": "097991d4c4872d4e73ae9e298070661b5dfe8ed7e4e2f5e70c42772e57b073d6",
+    "contentMarkers": [
+      "Co-Commander 10"
+    ]
+  }
+]

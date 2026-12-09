@@ -1,6 +1,6 @@
-# Android feature coverage — 0.5.1 update
+# Android feature coverage — 0.5.2 update
 
-Full Android feature parity is a requirement, not a completed claim. The PS4 build does **not** currently include every working Android feature. LAN has a native UDP backend; Internet relay/directory/profile operations are implemented in 0.5.1 and need physical acceptance. Inherited source and visible menu entries do not establish a working feature. This audit is separate from the scaler update.
+The shared gameplay systems and audited Android app functions have engine implementations or PS4 equivalents. **Full physical acceptance is incomplete.** Android activities use PS4 controls, file tools and the system PKG installer; automatic Android APK updating becomes manual private PKG installation. Code presence alone does not establish working console behavior. See PARITY-052-RELEASE-NOTES.md for installation and the exact remaining limits.
 
 ## Reference
 
@@ -16,21 +16,21 @@ The PS4 engine was imported from the newer local PortMaster tree described in PR
 | Firestorm selector, missions and factions | Included core engine | Requires expansion data; PS4 Firestorm playthrough still needed |
 | Skirmish, AI, maps and rules | Included | Historical host skirmish run passed; current console skirmish/settings coverage needed |
 | Building placement and unit production | Included engine and DS4 actions | Host fixture completed refinery production/placement; later stage timed out awaiting barracks eligibility. No complete production-chain pass is claimed |
-| Save/load, quicksave, autosave | Included engine and save dialogs | Not independently established on PS4. Existing production/save fixture failed before reaching its save/load stages; a successful round trip is still required |
+| Save/load, quicksave, autosave | Included engine and save dialogs | Independent full hosted-engine campaign save/load round trip passed: exact frame/credits/buildings/infantry positions and health restored, simulation resumed. Physical saves and autosave acceptance remain open |
 | Game-file download, folder/ZIP import | PS4 equivalent implemented | Console installation succeeded; pinned lengths/hashes, cancellation/resume, extraction policy and data/saves separation retained |
 | English/Spanish/German/French language choices | Included setup and language loader | English console download observed. Every language pack, translated tutorial/menu/font path still needs PS4 acceptance |
 | Optional movies, faction intros, sidebar videos | VQALib and movie data handling included | Host intro playback observed. Full faction/Firestorm/sidebar movie and timing coverage remains open; movies need the full data option |
 | Music, speech, effects, briefing narration | SDL device adapter plus inherited mixer/decoder | Host PCM and native callback evidence; physical sound not confirmed because the user's setup has no speakers |
 | Unit orders, selection, deployment, attack move, groups/base, zoom | DS4 equivalents implemented | Controller fixtures and console selection/order logs exist. Every shortcut and mission context still needs acceptance |
 | Touch gestures and touch panels | Adapted to DS4 controls | Pinch/drag/two-finger gestures are not copied literally; see DUALSHOCK4.md for zoom, camera, selection, right-click and groups |
-| Touchpad swipes / Share button | Not implemented | Touchpad click opens groups; swipe gestures and Share are unassigned |
-| Physical mouse/keyboard | Not established | No separate PS4 USB/Bluetooth HID adapter has been implemented or validated. Android mouse/keyboard support cannot be assumed from SDL key definitions |
+| Touchpad gestures / system buttons | Added PS4 gesture equivalents | One-finger camera pan and two-finger pinch zoom; click retains groups. Share and PS remain console system actions. Decoder tests passed; physical gestures pending |
+| Physical mouse/keyboard | Optional native SDK adapter added | Runtime-resolved keyboard/mouse APIs, HID ABI checks, key/modifier/repeat/focus tests and mouse decoder tests. Supported physical USB/Bluetooth devices depend on PS4 OS/driver acceptance; SDL definitions are not used as proof |
 | Display presets, custom logical resolution, cursor speed/remapping | Platform equivalents included | Software framebuffer output, logical display config and DS4-CONTROLS.cfg; Android GLES/bgfx is not the PS4 renderer |
 | LAN host/discovery/join and multiplayer skirmish | Native UDP backend implemented in 0.5.0 | Actual Orbis ABI, real host UDP tests and full hosted-lobby check; physical PS4 peer/discovery acceptance still needed |
 | Internet rooms, room codes and relay | PS4 TLS/SceNet implementation included | Authenticated local REST/WebSocket tests; console connectivity and phone crossplay pending |
 | Lobby/in-game chat, public profiles and match history | Public request bridge and relay included | Local profile CRUD/selection/history and lobby chat tested; physical controller/peer acceptance pending |
-| Co-Commanders shared faction/camera/selections/production | UDP and authenticated TLS relay paths connected | Two final 0.5.1 full host engines reached simulation frame 180 through the TLS relay; 21 state samples matched through frame 160. The 0.5.0 UDP startup evidence is also retained. 0.5.1 defaults to Android 1.4.3 protocol 12/content 8 with first GDI/Nod missions; newer protocol 13/content 10 remains selectable. Physical multi-client deterministic-play acceptance is pending |
-| Android app updater, provider/file picker and share/export activities | No direct PS4 implementation | PKG updates are installed privately through the existing console installer; game imports use the PS4 browser. No APK installer or Android activities can run on PS4 |
+| Co-Commanders shared faction/camera/selections/production | UDP and authenticated TLS relay paths connected | Two final 0.5.1 full host engines reached simulation frame 180 through the TLS relay; 21 state samples matched through frame 160. The 0.5.0 UDP startup evidence is also retained. 0.5.2 defaults to the actual normal Android 1.4.3 package: protocol 13/content 10 with campaign continuation. The older released preview uses selectable protocol 12/content 8 and only the first GDI/Nod missions. The public preview APK manifest says 1.4.2 despite its release tag. Physical multi-client deterministic-play acceptance is pending |
+| App updates, file picker and share/export | PS4 replacements included | Main-menu setup reopening, folder/ZIP browser, USB room-code/chat-report exports and save backups. Private updates use USB PKGs and the system installer; automatic Android APK download is not reproduced |
 | Support/project links and credits | Adapted | Non-Android About displays URLs for a phone/PC; it does not open an Android browser activity |
 | Mods, custom missions and save compatibility | Generic data loader retained; not certified | Validate actual packages/mission rules/save formats individually; data presence alone does not prove compatibility |
 
@@ -39,7 +39,14 @@ The PS4 engine was imported from the newer local PortMaster tree described in PR
 1. Native nonblocking UDP, service initialization, error/cleanup handling and interface/broadcast enumeration are implemented. Complete physical peer/discovery acceptance and align the Android/PS4 multiplayer protocol and content baseline.
 2. Complete physical directory/profile/relay acceptance. 0.5.1 implements the shared request/relay adapter using pinned Mbed TLS and SceNet with certificate/hostname verification. Never embed private GitHub credentials in a console updater.
 3. Validate peer discovery, lobby settings/chat, content/protocol mismatch handling, join/leave, disconnect/reconnect, multiplayer start and deterministic simulation on PS4/Android before calling Co-Commanders and public matches production-ready.
-4. Add/validate platform equivalents for remaining native activities/HID/text input; retain controller-only access to all supported menu actions.
+4. Complete physical acceptance of the new optional HID, gestures, setup reopening, exports and controller text-entry paths. Controller-only menu access is retained.
 5. Complete independent save/load/autosave, production, Firestorm, campaign progression, languages and movie acceptance. Retained source must not be substituted for these results.
 
-The 0.5.1 private test PKG adds public relay/profiles and Android 1.4.3 compatibility. Platform activity/HID and physical acceptance gaps remain. Full feature parity is not yet complete. See NETWORK-051-RELEASE-NOTES.md.
+The 0.5.2 private test PKG includes the audited PS4 replacements and corrects Android package compatibility labels. Automatic Android APK updating uses the documented manual PS4 workflow. Physical hardware and complete gameplay acceptance remain incomplete; do not describe this as every Android feature certified on PS4.
+
+
+## App activity inventory
+
+The APK manifest activities are LauncherActivity, GameFilesActivity, GameActivity, ConnectionHelpActivity, HostAddressActivity and UpdatesActivity, plus UpdateApkProvider. They map to PS4 startup/data detection, first-run/manage-files setup, the shared engine with native video/audio/input, controller-readable connection help, local/public IPv4 details, and the manual private USB PKG update flow. GameActivity's clipboard and report intents map to explicit USB text exports; chat entry uses the existing controller keyboard. None of these equivalents sends email, exposes private profile keys or changes firmware.
+
+Reference evidence includes the actual APK manifests, normal-1.4.3 protocol disassembly and content-marker hashes in evidence/parity-052-*. The normal package is versionCode 42/protocol13/content10; the preview is versionCode 41/protocol12/content8. The support links/credits remain viewable URLs on PS4. Gestures preserve the same gameplay actions through the DS4 rather than requiring a touchscreen.

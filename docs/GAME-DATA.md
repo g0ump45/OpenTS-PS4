@@ -50,3 +50,8 @@ Insert the writable USB before launching and keep it connected. The new engine u
 Logging prefers USB0, then USB1. The drive must already contain either the `opents-ps4` folder or the `OpenTS-PS4-USB-TEST.log` created by 0.4.7, to distinguish the real drive from empty mount placeholders. Your successful test log provides that anchor. Logs append to **`opents-ps4/logs/opents-ps4.log`**; if the nested folder cannot be opened, the root fallback is **`OpenTS-PS4.log`**. If no writable USB is available, use `/data/opents-ps4/user/menu.log` internally. Existing internal reports are copied to USB when possible.
 
 Application stdout/stderr and startup stages are unbuffered, with synchronous writes where supported. This cannot capture PS4 system crash dumps or failures before the application logger. Close the app before removing USB. Share `opents-ps4/logs/opents-ps4.log` (or the root fallback) after a test.
+
+
+## Managing files after installation (0.5.2)
+
+Open main-menu Options → Game Controls → About → PS4 Files and Updates. Manage game files closes the app after confirmation; reopen it to run setup. Downloads/imports still install to `/data/opents-ps4/data`; a manual USB install goes in `USB:/opents-ps4/data`. Saves remain in `/data/opents-ps4/user/Saved Games`. Back up saves exports a separate copy to `USB:/opents-ps4/exports/saves-…` and keeps originals and profile credentials separate. Private PKG updates use the console's existing package installer. No new game download is needed when the existing data is complete.

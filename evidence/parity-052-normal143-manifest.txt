@@ -1,0 +1,1 @@
+package: name='com.opents.game' versionCode='42' versionName='1.4.3' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'

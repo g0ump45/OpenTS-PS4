@@ -1,0 +1,11 @@
+PASS final host/native builds from 1508 frozen build-input files. Native early logger, no IFUNCs/unwanted renderer imports, TLS and optional HID import audit passed. Host-only fixture paths are absent from native ELF.
+PASS HID/USB tests: keys/modifiers/repeat/rollover/focus/rearm, mouse disconnect, touch pan/pinch/reset, room export/paste, fallback, backup preservation/private-key exclusion/link rejection, PKG header filter and setup request.
+PASS full-engine DS4 regression through frame1502: selection/move/deployment/drag, zoom/camera, neutral/reconnect/focus, groups and options.
+PASS independent full-engine save/load: final run restored frame1359, credits5000, owned buildings12, infantry11 and positions/health, then continued to1480. Earlier frame1360 candidate remains in append-only USB raw log. No full production-chain or completed-mission claim.
+PASS independently compiled recovered-source protocol12 and protocol13 lobby peers. These are not actual Android APK executions or complete authenticated APK source attestations.
+PASS TLS profiles/history/directory and separate gameplay channel, certificate/hostname rejection and read-only real public directory/IPv4 requests. No public fixture rooms/profiles/chat were created.
+PASS final default protocol13/content10 full-engine TLS relay game: GDI1A.MAP, both frame180/exit0; 21 matching state samples through frame160. Same-platform agreement is not cross-architecture certification.
+REFERENCE actual normal Android1.4.3/code42 uses protocol13/content10; release-tag1.4.3 preview manifest is1.4.2/code41, protocol12/content8. Both choices are explicitly labelled.
+REPLACEMENT automatic Android APK updating is manual private USB PKG discovery and the system installer on PS4. No public update feed/GitHub credentials.
+PENDING physical device/UI acceptance, all-language/movie/Firestorm coverage, long campaigns/production/autosave and cross-device multiplayer/recovery. The user has no speakers, so physical audio quality remains unconfirmed.
+EXPECTED SDK warnings/mock negative tests/fixture EOF and autoplay warnings after scripted quit. The first GDI tutorial temporarily locks orders while its script runs.

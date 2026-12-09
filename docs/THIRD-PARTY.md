@@ -26,3 +26,8 @@ The 0.4.9 embedded Mozilla CA bundle is MPL-2.0. Its original bytes, SHA256/coun
 ## Public multiplayer TLS (0.5.1)
 
 Mbed TLS 3.6.8, official archive `mbedtls-3.6.8.tar.bz2`, SHA256 `bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b`. [Upstream release](https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8). The unmodified archive is retained at `platform/ps4/vendor/`; PS4 build configuration and socket/RNG callbacks are outside it. The official archive includes its third-party notices and license; see NETWORK-TLS-LICENSE.txt. Runtime trust uses the existing setup Mozilla bundle and its retained notices. No downloaded game assets or profile credentials are distributed.
+
+
+## Optional PS4 HID API facts (0.5.2)
+
+Keyboard layouts and prototypes use the retained OpenOrbis SDK `orbis/Keyboard.h` and its keyboard sample. Mouse ABI facts (40-byte record, merged open parameter and typed functions) were checked against [shadPS4 mouse.h](https://github.com/shadps4-emu/shadPS4/blob/main/src/core/libraries/mouse/mouse.h). This port uses its own adapter/decoder and does not distribute the emulator. Native HID services are resolved at runtime; hardware execution remains unverified. Touch contacts use the SDK's OrbisPadData fields.

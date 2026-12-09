@@ -4,6 +4,7 @@
 #undef NDEBUG
 #include <cassert>
 #include "../platform/ps4/tls.h"
+#include "../platform/ps4/net_status.h"
 #include <sys/stat.h>
 #include <chrono>
 #include <cstdio>
@@ -16,16 +17,20 @@ IPXAddressClass::IPXAddressClass(uint32_t ip, uint16_t port) : IP(ip), Port(port
 void IPXAddressClass::Set_Address(uint32_t ip,uint16_t port){IP=ip;Port=port;}
 char const * IPXAddressClass::As_String(){return "test-peer";}
 std::string User_File_Write_Name(char const * filename){return std::string("test-user/")+filename;}
+std::string Saved_Game_Name(char const *filename){return std::string("test-user/")+filename;}
 using Clock=std::chrono::steady_clock;
 static uint64_t Now(){return std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now().time_since_epoch()).count();}
 template<class Predicate> void Until(Predicate predicate){auto end=Clock::now()+std::chrono::seconds(15);while(!predicate()){assert(Clock::now()<end);std::this_thread::sleep_for(std::chrono::milliseconds(5));}}
 int main(int argc, char **argv)
 {
+    AndroidLanProbe::PROTOCOL=12;
     setvbuf(stdout,nullptr,_IOLBF,0);
     std::signal(SIGPIPE,SIG_IGN);
     if(argc==2 && std::string(argv[1])=="--public-directory") {
         auto rooms=Android_Room_Request("GET","","","","",12,0,0);
         if(!rooms.empty()&&rooms.front()=='!'){std::fprintf(stderr,"%s\n",rooms.c_str());return 1;}
+        auto ip=PS4_Public_Address();assert(!ip.empty()&&ip.front()!='!');
+        puts("PASS read-only public IPv4 lookup over verified TLS");
         puts("PASS read-only public directory over PS4 TLS adapter; no profiles or listings created");return 0;
     }
     std::filesystem::create_directories("test-user");

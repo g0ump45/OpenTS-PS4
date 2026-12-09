@@ -1,0 +1,29 @@
+{
+  "note": "Recovered local source fixtures for independent lobby-wire tests; not execution of an Android APK or a complete authenticated APK source attestation",
+  "files": [
+    {
+      "protocol": 12,
+      "source": "fixes-20261208\\before\\arm64\\code\\android_lan.h",
+      "fixture": "OpenTS-PS4\\tests\\fixtures\\android-protocol12\\android_lan.h",
+      "normalizedSha256": "9d9f3bd1f5979ad2a48f9fcd8026a7d3c3b36fa894de3897d203af37d0049b1d"
+    },
+    {
+      "protocol": 12,
+      "source": "fixes-20261208\\before\\arm64\\code\\android_lan.cpp",
+      "fixture": "OpenTS-PS4\\tests\\fixtures\\android-protocol12\\android_lan.cpp",
+      "normalizedSha256": "51f72398632ba18834c8f5b782ca4c72e49fbc5781cc91561547e07d444e34c1"
+    },
+    {
+      "protocol": 13,
+      "source": "fixes-20261208\\android\\code\\android_lan.h",
+      "fixture": "OpenTS-PS4\\tests\\fixtures\\android-protocol13\\android_lan.h",
+      "normalizedSha256": "0b9da8a7f42796c4975275227dc30ab367c97514ca06c0c54bc80f2110f3e258"
+    },
+    {
+      "protocol": 13,
+      "source": "fixes-20261208\\android\\code\\android_lan.cpp",
+      "fixture": "OpenTS-PS4\\tests\\fixtures\\android-protocol13\\android_lan.cpp",
+      "normalizedSha256": "ccf479f56176b65d5a0274745a3b12438a4fc6138c2b58c77299782d54602bc8"
+    }
+  ]
+}

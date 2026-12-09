@@ -12,7 +12,7 @@ list(APPEND SOURCES "${ROOT}/engine/code/android_language.cpp" "${ROOT}/engine/c
 file(GLOB VQA "${ROOT}/engine/code/vqalib/*.cpp")
 file(GLOB LZO "${ROOT}/engine/thirdparty/lzo/src/*.c")
 add_executable(opents-ps4-menu "${ROOT}/src/logging.c" ${SOURCES} ${VQA} ${LZO} "${ROOT}/engine/platform/portmaster/video.c" "${ROOT}/engine/thirdparty/miniaudio-impl.c" "${ROOT}/src/platform.c" "${ROOT}/src/main.c" main.cpp "${ROOT}/engine/code/portmaster_network.cpp" menu_probe.cpp)
-target_sources(opents-ps4-menu PRIVATE audio_sdl.cpp fast_scale.c net_socket.cpp random.cpp tls.cpp)
+target_sources(opents-ps4-menu PRIVATE audio_sdl.cpp fast_scale.c net_socket.cpp random.cpp tls.cpp hid_input.cpp user_tools.cpp)
 target_sources(opents-ps4-menu PRIVATE gameplay_probe.cpp pad_input.cpp controller_probe.cpp campaign_probe.cpp)
 set_source_files_properties("${ROOT}/src/main.c" PROPERTIES COMPILE_DEFINITIONS "main=ot_boot_main")
 target_compile_definitions(opents-ps4-menu PRIVATE OPENTS_PS4 OPENTS_PORTMASTER _GNU_SOURCE __cdecl= MA_NO_DEVICE_IO MA_NO_ENGINE MA_NO_NODE_GRAPH MA_NO_RESOURCE_MANAGER MA_NO_GENERATION MA_NO_ENCODING)

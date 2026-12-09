@@ -1,0 +1,27 @@
+                 U SDL_GetKeyFromScancode
+                 U SDL_GetTicks
+                 U _Unwind_Resume
+                 U _ZNKSt3__120__vector_base_commonILb1EE20__throw_length_errorEv
+                 U _ZNSt11logic_errorC2EPKc
+                 U _ZNSt12length_errorD1Ev
+                 U _ZTISt12length_error
+                 U _ZTVSt12length_error
+                 U _ZdlPv
+                 U _Znwm
+                 U __cxa_allocate_exception
+                 U __cxa_free_exception
+                 U __cxa_throw
+                 U __gxx_personality_v0
+                 U fprintf
+                 U memcpy
+                 U memmove
+                 U memset
+                 U sceKernelDlsym
+                 U sceKernelGetModuleInfo
+                 U sceKernelGetModuleList
+                 U sceSysmoduleLoadModule
+                 U sceSysmoduleLoadModuleInternal
+                 U sceUserServiceGetInitialUser
+                 U stderr
+                 U strstr
+PASS optional HID uses runtime symbols, with no mandatory keyboard/mouse imports

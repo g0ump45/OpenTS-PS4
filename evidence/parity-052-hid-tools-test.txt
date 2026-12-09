@@ -1,0 +1,5 @@
+PS4_EXPORT path=usb/opents-ps4/exports/room-code.txt
+PS4_EXPORT_USB unavailable: No USB drive is visible. Insert it and reopen the app.
+PS4_EXPORT path=user/chat-report.txt
+PASS HID key/modifier edges, repeat, rollover, focus/rearm, mouse disconnect; touch pan/pinch/reset
+PASS USB exports/fallback, original-save preservation, private-key exclusion, symlink rejection, PKG header filter and setup request

@@ -27,6 +27,7 @@
 #include <SDL.h>
 #ifdef OPENTS_PS4
 #include "pad_input.h"
+#include "hid_input.h"
 #include "controller_probe.h"
 #ifdef OPENTS_PS4_HOST_TEST
 #include "event.h"
@@ -39,12 +40,15 @@ SDL_JoystickID ControllerId = -1;
 Uint32 LastMove = 0;
 #ifdef OPENTS_PS4
 PS4PadState PadState;
+PS4TouchGesture TouchGesture;
+unsigned PhysicalModifiers=0;
 bool PadBlocked=false;
 bool PadFocused=true;
 float CursorRemainderX=0,CursorRemainderY=0;
 #endif
 bool LeftHeld = false;
 bool RightHeld = false;
+unsigned ClickSources[2]{};
 bool QuitRequested = false;
 bool KeysHeld[256]{};
 int ControlButtons[PM_CONTROL_COUNT] = {SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_BUTTON_B,
@@ -121,6 +125,10 @@ unsigned short Virtual_Key(SDL_Keycode key)
 		case SDLK_PAGEDOWN: return VK_NEXT;
 		case SDLK_INSERT: return VK_INSERT;
 		case SDLK_DELETE: return VK_DELETE;
+        case SDLK_MINUS:return 0xbd;case SDLK_EQUALS:case SDLK_PLUS:return 0xbb;
+        case SDLK_SEMICOLON:return 0xba;case SDLK_COMMA:return 0xbc;case SDLK_PERIOD:return 0xbe;
+        case SDLK_SLASH:return 0xbf;case SDLK_BACKQUOTE:return 0xc0;case SDLK_LEFTBRACKET:return 0xdb;
+        case SDLK_BACKSLASH:return 0xdc;case SDLK_RIGHTBRACKET:return 0xdd;case SDLK_QUOTE:return 0xde;
 		case SDLK_LSHIFT: return VK_SHIFT;
 		case SDLK_RSHIFT: return VK_SHIFT;
 		case SDLK_LCTRL: return VK_CONTROL;
@@ -138,6 +146,11 @@ void Update_Keyboard(SDL_KeyboardEvent const & event)
 	bool const pressed = event.type == SDL_KEYDOWN;
 	KeysHeld[key] = pressed;
 	auto const mods = event.keysym.mod;
+#ifdef OPENTS_PS4
+    PhysicalModifiers=mods;
+    KeysHeld[VK_SHIFT]=(mods&KMOD_SHIFT)||(!PadBlocked&&PadState.axes[SDL_CONTROLLER_AXIS_TRIGGERRIGHT]>8192);
+    KeysHeld[VK_CONTROL]=(mods&KMOD_CTRL)!=0;KeysHeld[VK_MENU]=(mods&KMOD_ALT)!=0;
+#endif
 	if (mods & KMOD_SHIFT) key |= WWKEY_SHIFT_BIT;
 	if (mods & KMOD_CTRL) key |= WWKEY_CTRL_BIT;
 	if (mods & KMOD_ALT) key |= WWKEY_ALT_BIT;
@@ -204,8 +217,20 @@ void SendClick(unsigned short key, bool pressed, bool &held)
     }
 }
 
+void OwnedClick(int source,unsigned short key,bool pressed){
+    unsigned &mask=ClickSources[key==KN_RMOUSE?1:0];
+    if(pressed)mask|=1u<<source;else mask&=~(1u<<source);
+    SendClick(key,mask!=0,key==KN_RMOUSE?RightHeld:LeftHeld);
+}
+void ReleasePadClicks(){
+#ifdef OPENTS_PS4
+    if(((ClickSources[0]==1&&LeftHeld)||(ClickSources[1]==1&&RightHeld))&&ScenarioActive&&TacticalActive)Map.Abort_Drag_Select();
+#endif
+    OwnedClick(0,KN_LMOUSE,false);OwnedClick(0,KN_RMOUSE,false);
+}
 void ReleaseClicks()
 {
+    ClickSources[0]=ClickSources[1]=0;
 #ifdef OPENTS_PS4
     // Focus/disconnect must cancel a drag, not commit an order at its endpoint.
     if((LeftHeld||RightHeld)&&ScenarioActive&&TacticalActive) Map.Abort_Drag_Select();
@@ -360,9 +385,9 @@ void Handle_Button_Event(int button, bool pressed, bool &group_menu_open, bool &
 		return;
 	}
 	if (button == ControlButtons[PM_CONTROL_LEFT_CLICK]) {
-		SendClick(KN_LMOUSE, pressed, LeftHeld);
+		OwnedClick(0,KN_LMOUSE,pressed);
 	} else if (button == ControlButtons[PM_CONTROL_RIGHT_CLICK] && !group_menu_open) {
-		SendClick(KN_RMOUSE, pressed, RightHeld);
+		OwnedClick(0,KN_RMOUSE,pressed);
 	} else if (button == ControlButtons[PM_CONTROL_GROUPS] ||
 		(button == ControlButtons[PM_CONTROL_RIGHT_CLICK] && group_menu_open)) {
 		if (pressed) {
@@ -457,7 +482,7 @@ void PortMaster_Open_Input()
 	Load_Controls();
 	#ifdef OPENTS_PS4
     QuitRequested=false;PadState={};PadBlocked=true;PadFocused=true;LastMove=SDL_GetTicks();
-    PS4_Pad_Open();
+    PS4_Pad_Open();PS4_HID_Open();PhysicalModifiers=0;TouchGesture={};
 #else
     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
 	if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) == 0) {
@@ -483,7 +508,7 @@ void PortMaster_Close_Input()
 {
 	CloseController();
 	#ifdef OPENTS_PS4
-    PS4_Pad_Close();PadState={};
+    PS4_HID_Close();PS4_Pad_Close();PadState={};
 #else
     SDL_QuitSubSystem(SDL_INIT_GAMECONTROLLER);
 #endif
@@ -504,7 +529,7 @@ void PortMaster_Poll_Input()
     // Do not carry buttons, clicks or stick motion across focus loss or a
     // disconnect. Re-arm only after all buttons/triggers/sticks are neutral.
     if(!next.connected) {
-        ReleaseClicks();
+        if(PadState.connected)ReleasePadClicks();
         if(KeysHeld[VK_ESCAPE]&&Keyboard) Keyboard->Put(KN_ESC|KN_RLSE_BIT);
         KeysHeld[VK_ESCAPE]=false;PadBlocked=true;
         CursorRemainderX=CursorRemainderY=0;
@@ -512,9 +537,9 @@ void PortMaster_Poll_Input()
     bool neutral=true;
     for(bool down:next.buttons) neutral=neutral&&!down;
     for(int i=0;i<SDL_CONTROLLER_AXIS_MAX;++i) neutral=neutral&&std::abs(int(next.axes[i]))<8192;
-    if(PadBlocked) ReleaseClicks();
+    if(PadBlocked&&next.connected) ReleasePadClicks();
     if(PadBlocked&&PadFocused&&next.connected&&neutral&&!LeftHeld&&!RightHeld) PadBlocked=false;
-    KeysHeld[VK_SHIFT]=!PadBlocked&&next.axes[SDL_CONTROLLER_AXIS_TRIGGERRIGHT]>8192;
+    KeysHeld[VK_SHIFT]=(PhysicalModifiers&KMOD_SHIFT)||(!PadBlocked&&next.axes[SDL_CONTROLLER_AXIS_TRIGGERRIGHT]>8192);
     PS4PadState const previous=PadState;
     PadState=next; // chords read axes from the same sample as the button edge
     if(!PadBlocked) {
@@ -523,6 +548,24 @@ void PortMaster_Poll_Input()
                 Handle_Button_Event(i,next.buttons[i],group_menu_open,open_groups);
     }
 
+#endif
+#ifdef OPENTS_PS4
+    auto hid=PS4_HID_Poll(PadFocused);
+    for(auto const &key:hid.keys)Update_Keyboard(key);
+    for(auto const &mouse:hid.mouse){
+        if(!mouse.connected&&((ClickSources[0]==2&&LeftHeld)||(ClickSources[1]==2&&RightHeld))&&ScenarioActive&&TacticalActive)Map.Abort_Drag_Select();
+        if(Keyboard&&(mouse.x||mouse.y)){
+            auto p=PortMaster_Pointer_To_Frame(Keyboard->Get_Mouse_Position());
+            Set_Pointer_From_Frame(p.X+mouse.x,p.Y+mouse.y);
+        }
+        OwnedClick(1,KN_LMOUSE,(mouse.buttons&1)!=0);
+        OwnedClick(1,KN_RMOUSE,(mouse.buttons&2)!=0);
+        if(mouse.wheel&&PortMaster_Battlefield_Input_Active())PortMaster_Adjust_Zoom(mouse.wheel>0?1:-1);
+    }
+    auto gesture=TouchGesture.Update(next.fingers,next.touch,PadFocused&&!PadBlocked&&PortMaster_Battlefield_Input_Active()&&!LeftHeld&&!RightHeld);
+    if(gesture.zoom)PortMaster_Adjust_Zoom(gesture.zoom);
+    if(gesture.panX){int distance=std::abs(gesture.panX);Map.Scroll_Map(gesture.panX>0?FACING_E:FACING_W,distance,true);}
+    if(gesture.panY){int distance=std::abs(gesture.panY);Map.Scroll_Map(gesture.panY>0?FACING_S:FACING_N,distance,true);}
 #endif
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
@@ -568,11 +611,14 @@ void PortMaster_Poll_Input()
 				bool const pressed = event.type == SDL_MOUSEBUTTONDOWN;
 				bool const inside = Set_Pointer_From_Window(event.button.x, event.button.y);
 				if (inside || !pressed) {
-					if (event.button.button == SDL_BUTTON_LEFT) SendClick(KN_LMOUSE, pressed, LeftHeld);
-					else if (event.button.button == SDL_BUTTON_RIGHT) SendClick(KN_RMOUSE, pressed, RightHeld);
+					if (event.button.button == SDL_BUTTON_LEFT) OwnedClick(2,KN_LMOUSE,pressed);
+					else if (event.button.button == SDL_BUTTON_RIGHT) OwnedClick(2,KN_RMOUSE,pressed);
 				}
 			}
 			break;
+        case SDL_MOUSEWHEEL:
+            if(PortMaster_Battlefield_Input_Active()&&event.wheel.y)PortMaster_Adjust_Zoom(event.wheel.y>0?1:-1);
+            break;
 		case SDL_FINGERDOWN:
 			if (ActiveFinger < 0) {
 				SDL_Window *window = SDL_GetKeyboardFocus();
@@ -582,7 +628,7 @@ void PortMaster_Poll_Input()
 				if (window && window_width > 0 && window_height > 0 &&
 					Set_Pointer_From_Window(event.tfinger.x * window_width, event.tfinger.y * window_height)) {
 					ActiveFinger = event.tfinger.fingerId;
-					SendClick(KN_LMOUSE, true, LeftHeld);
+					OwnedClick(3,KN_LMOUSE,true);
 				}
 			}
 			break;
@@ -604,7 +650,7 @@ void PortMaster_Poll_Input()
 				if (window) SDL_GetWindowSize(window, &window_width, &window_height);
 				if (window && window_width > 0 && window_height > 0)
 					Set_Pointer_From_Window(event.tfinger.x * window_width, event.tfinger.y * window_height);
-				SendClick(KN_LMOUSE, false, LeftHeld);
+				OwnedClick(3,KN_LMOUSE,false);
 				ActiveFinger = -1;
 			}
 			break;
@@ -623,7 +669,7 @@ void PortMaster_Poll_Input()
 #endif
                 ReleaseClicks();
 #ifdef OPENTS_PS4
-                PadFocused=false;PadBlocked=true;CursorRemainderX=CursorRemainderY=0;
+                PadFocused=false;PadBlocked=true;CursorRemainderX=CursorRemainderY=0;PhysicalModifiers=0;TouchGesture={};
 #endif
                 ActiveFinger = -1;
 				std::fill_n(KeysHeld, 256, false);

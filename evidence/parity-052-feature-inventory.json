@@ -1,0 +1,141 @@
+{
+  "scope": "Audited Android 1.4.3 gameplay/app feature groups and PS4 equivalents, not a physical acceptance certification",
+  "normalAndroid143": {
+    "versionName": "1.4.3",
+    "versionCode": 42,
+    "sha256": "c3848fa47a66371db55bbb6e95fd7d0013728a1d6492cd7d319f5151fb87d09c",
+    "protocol": 13,
+    "content": 10
+  },
+  "publicPreview": {
+    "versionName": "1.4.2",
+    "versionCode": 41,
+    "releaseTag": "1.4.3",
+    "protocol": 12,
+    "content": 8
+  },
+  "physicalAcceptanceComplete": false,
+  "automaticOnlinePS4Updater": false,
+  "features": [
+    {
+      "feature": "Campaigns, mission branches, victory/defeat",
+      "implementation": "Shared engine: scenario.cpp/init.cpp/conquer.cpp",
+      "verification": "Implemented; full playthrough pending"
+    },
+    {
+      "feature": "Firestorm factions/campaigns",
+      "implementation": "Shared expansion loader and campaign definitions",
+      "verification": "Implemented; expansion data and physical acceptance required"
+    },
+    {
+      "feature": "Skirmish, AI, map/rule selection",
+      "implementation": "Shared engine + android_options.cpp",
+      "verification": "Implemented; native-host smoke evidence retained"
+    },
+    {
+      "feature": "Building placement and unit production",
+      "implementation": "Shared engine + direct DS4/mouse orders",
+      "verification": "Implemented; complete production-chain acceptance pending"
+    },
+    {
+      "feature": "Save/load, delete, quicksave/autosave",
+      "implementation": "Shared save manager + controller save dialogs",
+      "verification": "Independent full-engine save/load passed; physical/autosave acceptance pending"
+    },
+    {
+      "feature": "First-run and later game-file management",
+      "implementation": "platform/setup + PS4 setup-request lifecycle",
+      "verification": "Implemented; reopen app before setup graphics"
+    },
+    {
+      "feature": "Folder/ZIP imports, freeware download/resume",
+      "implementation": "platform/setup verified downloader and importer",
+      "verification": "Implemented; earlier console English installation confirmed"
+    },
+    {
+      "feature": "English/Spanish/German/French",
+      "implementation": "Setup language selection + android_language.cpp",
+      "verification": "Implemented; all language asset combinations not physically accepted"
+    },
+    {
+      "feature": "Movies, sidebar videos, briefing/music/speech/effects",
+      "implementation": "VQALib + inherited mixer + SDL audio device",
+      "verification": "Implemented; optional data required, no speakers for physical audio acceptance"
+    },
+    {
+      "feature": "Controller actions, remapping, groups, name/chat keyboard",
+      "implementation": "portmaster_input.cpp/android_options.cpp",
+      "verification": "Implemented; input fixtures and final regression"
+    },
+    {
+      "feature": "Pinch/pan gestures",
+      "implementation": "DS4 touchpad gesture decoder and existing stick/button equivalents",
+      "verification": "Implemented; decoder tested, physical touch pending"
+    },
+    {
+      "feature": "Keyboard/mouse",
+      "implementation": "Optional runtime-resolved PS4 APIs and shared engine input",
+      "verification": "Implemented; decoding tests, native ABI/import checks; hardware acceptance pending"
+    },
+    {
+      "feature": "Display presets, custom size, zoom, cursor speed",
+      "implementation": "PS4 surfaces/scaler + settings",
+      "verification": "Implemented; earlier console surface/scaling evidence retained"
+    },
+    {
+      "feature": "LAN, direct IP, room directory/codes, relay",
+      "implementation": "SceNet UDP/TCP + verified Mbed TLS",
+      "verification": "Implemented; local protocol12/13 and relay tests"
+    },
+    {
+      "feature": "Public profiles, selection, stats/history",
+      "implementation": "Shared adapter + private internal credential storage",
+      "verification": "Implemented; TLS profile/history fixture passed"
+    },
+    {
+      "feature": "Lobby and in-match chat/mute/report",
+      "implementation": "Shared chat UI/protocol + USB text export",
+      "verification": "Implemented; no automatic email sending"
+    },
+    {
+      "feature": "Room-code copy/share",
+      "implementation": "PS4 explicit USB text export with internal fallback",
+      "verification": "Implemented; file tests passed"
+    },
+    {
+      "feature": "Co-Commanders full newer campaign selection/continuation",
+      "implementation": "Protocol13/content10 inherited engine; default matches normal Android1.4.3",
+      "verification": "Implemented; long cross-device campaign acceptance pending"
+    },
+    {
+      "feature": "Older released Co-Commanders preview",
+      "implementation": "Selectable protocol12/content8 compatibility",
+      "verification": "Implemented; first GDI/Nod missions as preview supports"
+    },
+    {
+      "feature": "Connection help and LAN/public IP",
+      "implementation": "Controller help + NetCtl + verified HTTPS public IPv4",
+      "verification": "Implemented; real read-only public IPv4 test passed"
+    },
+    {
+      "feature": "Android APK updater/provider",
+      "implementation": "Manual private USB PKG discovery/guidance + system Package Installer",
+      "verification": "Platform replacement: automatic online APK updating is not included on PS4"
+    },
+    {
+      "feature": "Support, credits and project URLs",
+      "implementation": "Controller-readable URLs and credits",
+      "verification": "Implemented; external browser/donation transactions remain user actions"
+    },
+    {
+      "feature": "App focus/lifecycle and device disconnects",
+      "implementation": "SDL focus + input release/rearm + relay presence",
+      "verification": "Implemented; host fixtures, physical suspend/recovery pending"
+    },
+    {
+      "feature": "Mods/custom maps and game-data compatibility",
+      "implementation": "Shared loader and content fingerprint checks",
+      "verification": "Implemented; individual mods/saves require compatible data/builds"
+    }
+  ]
+}

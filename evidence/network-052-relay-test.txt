@@ -1,0 +1,11 @@
+PS4_NET_INIT module=0x0 ctlmodule=0x0 net=0x0 ctl=0x0
+PASS: bounded HTTPS public directory request and JSON parsing
+PASS: untrusted certificate and wrong hostname rejected
+PASS: profile create/edit/read/list/select/history and private saved credentials
+PASS: authenticated room listing, protocol filtering and rejected wrong owner
+PASS: TLS verification and authenticated WebSocket host/guest seat assignment
+PASS: protocol 12 lobby handshake, map/content, roster, colours, teams and chat
+PASS: separate gameplay channel, binary datagrams, virtual source address and invalid destinations
+PASS: launch request/commit/ack and shared seed across relay
+PASS: authenticated match start/result events reach profile history
+PASS: relay test complete (local fixture; no public service mutations)

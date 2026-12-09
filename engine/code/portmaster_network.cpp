@@ -5,6 +5,7 @@
 #include "json.hpp"
 #ifdef OPENTS_PS4
 #include "../../platform/ps4/tls.h"
+#include "../../platform/ps4/user_tools.h"
 #include "../../platform/ps4/net_api.h"
 #define RAND_bytes PS4_Relay_Random
 #define SHA1 PS4_Relay_SHA1
@@ -214,9 +215,9 @@ Response Headers(Tls & tls, std::atomic<bool> const * stop = nullptr)
     }
     return response;
 }
-std::pair<int,std::string> Request(std::string const & method, std::string const & path, std::string const & token, Json const & data = nullptr)
+std::pair<int,std::string> Request(std::string const & method, std::string const & path, std::string const & token, Json const & data = nullptr, std::string const & origin = "")
 {
-    Tls tls; tls.Connect(Origin());
+    Tls tls; tls.Connect(origin.empty()?Origin():origin);
     std::string body = data.is_null() ? "" : data.dump();
     std::string request = method + " " + path + " HTTP/1.1\r\nHost: " + tls.Host + "\r\nConnection: close\r\nAccept: application/json\r\n";
     if (!token.empty()) request += "Authorization: Bearer " + token + "\r\n";
@@ -402,9 +403,16 @@ std::string Android_Room_Request(std::string const & method,std::string const & 
     std::string const & name,std::string const & map,int protocol,int players,int capacity)
 {
     try {
+        #ifdef OPENTS_PS4
+        if(method=="CHAT_COPY_ROOM") {PS4_Export_Public_Text("room-code.txt",name+"\n");return "";}
+#endif
         if(method=="CHAT_REPORT") {
+#ifdef OPENTS_PS4
+            PS4_Export_Public_Text("chat-report.txt",name);return "";
+#else
             auto path=std::filesystem::path(User_File_Write_Name("chat-report.txt"));
             std::ofstream file(path);file<<name;return file?"":"!Could not save chat report.";
+#endif
         }
         if(method.rfind("PROFILE_",0)==0) {
             std::lock_guard lock(ProfileMutex);auto profiles=Profiles();auto selected=profiles.value("selected",std::string());
@@ -455,3 +463,14 @@ std::string Android_Room_Request(std::string const & method,std::string const & 
         return result;
     }catch(std::exception const & error){return std::string("!")+error.what();}
 }
+
+#ifdef OPENTS_PS4
+std::string PS4_Public_Address(){
+    try{
+        auto [status,body]=Request("GET","/?format=json","",nullptr,"https://api.ipify.org");
+        if(status!=200)throw std::runtime_error("Public address service returned HTTP "+std::to_string(status));
+        auto ip=Json::parse(body).at("ip").get<std::string>();uint32_t address{};
+        if(sceNetInetPton(2,ip.c_str(),&address)!=1)throw std::runtime_error("Invalid public IPv4 response");return ip;
+    }catch(std::exception const &e){return std::string("!")+e.what();}
+}
+#endif

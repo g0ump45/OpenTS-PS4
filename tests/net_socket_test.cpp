@@ -19,7 +19,7 @@ void IPXAddressClass::Set_Address(uint32_t ip,uint16_t port){IP=ip;Port=port;}
 const char*IPXAddressClass::As_String(){return "host-peer";}
 int main(){
 #ifdef OPENTS_PS4
- if(std::getenv("OPENTS_PS4_TEST_PROTOCOL13"))AndroidLanProbe::PROTOCOL=13;
+ AndroidLanProbe::PROTOCOL=std::getenv("OPENTS_PS4_TEST_PROTOCOL13")?13:12;
  std::printf("PS4_TEST_LOBBY_PROTOCOL %u\n",unsigned(AndroidLanProbe::PROTOCOL));
 #endif
  assert(PS4_Host_Address()=="10.20.30.40");

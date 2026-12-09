@@ -25,6 +25,7 @@
 #include "zbuffer.h"
 #include "../setup/setup.h"
 #include "../setup/menu.h"
+#include "user_tools.h"
 #include <SDL.h>
 #include <string>
 #include <sys/stat.h>
@@ -63,7 +64,7 @@ int main(int argc,char **argv) {
     mkdir(user,0777);
     ot_log_init();
     ot_log_stage("ENGINE_MAIN_ENTERED");
-    fprintf(stderr,"PS4_ENGINE_START 0.5.1 public rooms, profiles, Android 1.4.3 compatibility: verified TLS relay\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.5.2 Android feature coverage: HID, touch gestures, USB tools, verified TLS relay\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
@@ -74,7 +75,9 @@ int main(int argc,char **argv) {
         unsigned mask=ot_data_probe(path);fprintf(stderr,"PS4_DATA %s mask=%u\n",path,mask);
         if(otsetup::ready(path)) {data=path;break;}
     }
-    if(!data) {
+    std::string setup_request=std::string(user)+"/setup-request.txt";
+    bool force_setup=false;if(FILE *f=fopen(setup_request.c_str(),"rb")){force_setup=true;fclose(f);unlink(setup_request.c_str());}
+    if(force_setup||!data) {
         fprintf(stderr,"PS4_DATA_MISSING: data belongs at USB/opents-ps4/data or /data/opents-ps4/data\n");
 #ifndef OPENTS_PS4_HOST_TEST
         if(!otsetup::run_menu("/data/opents-ps4/data",ot_log_path())) return EXIT_SUCCESS;

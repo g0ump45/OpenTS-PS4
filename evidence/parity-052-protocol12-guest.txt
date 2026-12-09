@@ -1,0 +1,3 @@
+PS4_NET_INIT module=0x0 ctlmodule=0x0 net=0x0 ctl=0x0
+PS4_NET_OPEN port=0 handle=3 nonblocking=1
+PASS protocol 12 reference guest: independent peer, content/roster/chat, presence/camera packets and launch

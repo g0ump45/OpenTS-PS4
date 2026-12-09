@@ -133,7 +133,9 @@ void PS4_Campaign_Test_Tick() {
     if(SDL_getenv("OPENTS_PS4_CAMPAIGN_FAST")) Options.GameSpeed=1;
     if(stage&&Sint32(SDL_GetTicks()-deadline)>0) Fail("stage timeout");
     if(!PlayerPtr||!PortMaster_Battlefield_Input_Active()||PS4_Lab_Target_Busy()||pulse) return;
-    if(stage==0&&Frame>=20) {
+    if(stage==0&&Frame>=20&&SDL_getenv("OPENTS_PS4_SAVE_ONLY")) {
+        Mark("independent save/load test begins before production prerequisites");Pulse(0x0008);SetStage(20);
+    } else if(stage==0&&Frame>=20) {
         base_refineries=OwnedBuildings(1);base_barracks=OwnedBuildings(2);base_infantry=OwnedInfantry();
         std::fprintf(stderr,"PS4_CAMPAIGN_INITIAL refineries=%d barracks=%d infantry=%d credits=%d\n",base_refineries,base_barracks,base_infantry,PlayerPtr->Available_Money());
         for(int col=0;col<2;++col) for(int i=0;i<Map.Column[col].BuildableCount;++i) {auto const &v=Map.Column[col].Buildables[i];if(v.BuildableType==RTTI_BUILDINGTYPE) std::fprintf(stderr,"PS4_CAMPAIGN_BUILDABLE %s\n",BuildingTypes[v.BuildableID]->IniName.c_str());}
@@ -154,11 +156,11 @@ void PS4_Campaign_Test_Tick() {
     else if(stage==16&&OwnedInfantry()>base_infantry) {
         Mark("new infantry produced from sidebar");Snapshot("production");Pulse(0x0008);SetStage(20);
     } else if(stage==23) {Pulse(0x0008);SetStage(24);}
-    else if(stage==24) {if(!save_seen) Fail("save not observed");if(Cameo(3)) SetStage(25);}
-    else if(stage==25&&OwnedInfantry()>saved_infantry) {
+    else if(stage==24) {if(!save_seen) Fail("save not observed");if(SDL_getenv("OPENTS_PS4_SAVE_ONLY")||Cameo(3)) SetStage(25);}
+    else if(stage==25&&((SDL_getenv("OPENTS_PS4_SAVE_ONLY")&&Frame>saved_frame+120)||OwnedInfantry()>saved_infantry)) {
         Mark("world changed after save");Pulse(0x0008);SetStage(26);
     } else if(stage==30&&load_seen&&Frame>saved_frame+120) {
-        Mark("simulation continues after load");Snapshot("loaded");complete=true;SetStage(31);Mark("base production save/load sequence complete");
+        Mark("simulation continues after load");Snapshot("loaded");complete=true;SetStage(31);Mark(SDL_getenv("OPENTS_PS4_SAVE_ONLY")?"independent save/load sequence complete":"base production save/load sequence complete");
     }
 }
 #else

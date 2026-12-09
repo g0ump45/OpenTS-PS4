@@ -1,0 +1,28 @@
+[  0%] Built target everest
+[  1%] Built target p256m
+[  3%] Built target zlibstatic
+[ 12%] Built target liblzma
+[ 12%] Built target libgnu
+[ 14%] Built target zlib
+[ 25%] Built target mbedcrypto
+[ 40%] Built target archive_static
+[ 41%] Built target mbedx509
+[ 41%] Built target opents-setup
+[ 43%] Built target mbedtls
+[ 43%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/android_lan.cpp.obj
+[ 43%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/newmenu.cpp.obj
+[ 43%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/portmaster_input.cpp.obj
+[ 43%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/android_options.cpp.obj
+[ 43%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/android_lan_game.cpp.obj
+[ 43%] Building CXX object CMakeFiles/opents-ps4-menu.dir/main.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/portmaster_network.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/menu_probe.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/net_socket.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/random.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tls.cpp.obj
+[ 44%] Building CXX object CMakeFiles/opents-ps4-menu.dir/hid_input.cpp.obj
+[ 45%] Building CXX object CMakeFiles/opents-ps4-menu.dir/user_tools.cpp.obj
+[ 45%] Building CXX object CMakeFiles/opents-ps4-menu.dir/gameplay_probe.cpp.obj
+[ 45%] Building CXX object CMakeFiles/opents-ps4-menu.dir/campaign_probe.cpp.obj
+[ 45%] Linking CXX executable opents-ps4-menu.elf
+[100%] Built target opents-ps4-menu

@@ -1,0 +1,24 @@
+PS4_NET_INIT module=0x0 ctlmodule=0x0 net=0x0 ctl=0x0
+PS4_NET_RANDOM failed=0xffffffff
+PS4_NET_OPEN port=22441 handle=3 nonblocking=1
+PS4_NET_OPEN port=0 handle=4 nonblocking=1
+PS4_NET_INTERFACE ip=10.20.30.40 mask=255.255.255.0
+PS4_NET_OPTION option=0x1200 result=0x80410116 errno=22
+PS4_NET_BIND failed=0x0 errno=22 port=22441
+PS4_NET_OPEN port=22441 handle=3 nonblocking=1
+PS4_NET_OPEN port=49152 handle=3 nonblocking=1
+PS4_NET_OPEN port=0 handle=4 nonblocking=1
+PS4_TEST_LOBBY_PROTOCOL 12
+PASS Orbis UDP ABI via real loopback: nonblocking, bind/reopen, address/broadcast, datagram/reply, truncation, failure cleanup; Co-Commanders lobby, content match, ready, chat and start handshake
+PS4_NET_INIT module=0x0 ctlmodule=0x0 net=0x0 ctl=0x0
+PS4_NET_RANDOM failed=0xffffffff
+PS4_NET_OPEN port=22441 handle=3 nonblocking=1
+PS4_NET_OPEN port=0 handle=4 nonblocking=1
+PS4_NET_INTERFACE ip=10.20.30.40 mask=255.255.255.0
+PS4_NET_OPTION option=0x1200 result=0x80410116 errno=22
+PS4_NET_BIND failed=0x0 errno=22 port=22441
+PS4_NET_OPEN port=22441 handle=3 nonblocking=1
+PS4_NET_OPEN port=49152 handle=3 nonblocking=1
+PS4_NET_OPEN port=0 handle=4 nonblocking=1
+PS4_TEST_LOBBY_PROTOCOL 13
+PASS Orbis UDP ABI via real loopback: nonblocking, bind/reopen, address/broadcast, datagram/reply, truncation, failure cleanup; Co-Commanders lobby, content match, ready, chat and start handshake

@@ -1,0 +1,40 @@
+{
+  "featureGroups": 24,
+  "physicalAcceptanceComplete": false,
+  "normalAndroid143Protocol": 13,
+  "previewProtocol": 12,
+  "nativeBuild": true,
+  "nativeLayoutAndImports": true,
+  "optionalHIDNoMandatoryImports": true,
+  "hidAndToolsUnitTests": true,
+  "controllerFinalFrame": 1502,
+  "saveLoad": {
+    "frameSavedAndRestored": 1359,
+    "credits": 5000,
+    "buildings": 12,
+    "infantry": 11,
+    "positionsAndHealthMatch": true,
+    "continuedToFrame": 1480
+  },
+  "relayGame": {
+    "protocol": 13,
+    "content": 10,
+    "scenario": "GDI1A.MAP",
+    "hostExit": 0,
+    "guestExit": 0,
+    "matchingStateSamples": 21,
+    "lastComparedFrame": 160,
+    "physicalPS4": false,
+    "physicalAndroid": false,
+    "hostBinarySha256": "f83596bdcb6b2ea8f0396336d0518f7476adeb2626e30a97fa55b59ea637ddba"
+  },
+  "automaticAndroidApkUpdater": "Replaced with manual private USB PKG/system installer workflow",
+  "notCertified": [
+    "physical PS4 keyboard/mouse/touch/setup/exports",
+    "complete production chains and campaigns",
+    "every language/movie/Firestorm mission",
+    "autosave on console",
+    "long Android-to-PS4 matches",
+    "suspend/disconnect recovery"
+  ]
+}

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #include "pad_input.h"
 #include <cstdio>
+#include <algorithm>
 #ifndef OPENTS_PS4_HOST_TEST
 #include <orbis/Pad.h>
 #include <orbis/UserService.h>
@@ -25,6 +26,7 @@ void FindPad() {
 PS4PadState PS4_Pad_Decode(PS4PadRaw const &raw) {
     PS4PadState state;state.connected=raw.connected;
     if(!state.connected) return state;
+    state.fingers=raw.fingers;std::copy_n(raw.touch,2,state.touch);
     // SDK OrbisPadButton constants. Kept numeric here so the same decoder is
     // covered by host tests without needing console headers/libraries.
     static const struct {uint32_t mask; SDL_GameControllerButton button;} mapping[]={
@@ -76,6 +78,8 @@ PS4PadState PS4_Pad_Poll() {
         current.buttons=data.buttons;current.lx=data.leftStick.x;current.ly=data.leftStick.y;
         current.rx=data.rightStick.x;current.ry=data.rightStick.y;
         current.l2=data.analogButtons.l2;current.r2=data.analogButtons.r2;current.connected=true;
+        current.fingers=std::min(int(data.touch.fingers),2);
+        for(int i=0;i<current.fingers;i++)current.touch[i]={data.touch.touch[i].x,data.touch.touch[i].y,data.touch.touch[i].finger};
     }
     // Retain a disconnected valid handle: reading the same user's handle
     // resumes on reconnect. Read failures release input immediately.
