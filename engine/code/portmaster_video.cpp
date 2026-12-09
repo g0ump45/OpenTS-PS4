@@ -143,14 +143,23 @@ void Video_Shutdown()
 	LastPresent = 0;
 }
 
+static bool Presenter_Ready()
+{
+#ifdef OPENTS_PS4
+	return Presenter.frame_surface != nullptr;
+#else
+	return Presenter.texture != nullptr;
+#endif
+}
+
 bool Video_Set_Mode(int width, int height)
 {
-	return Presenter.texture && width == FrameWidth && height == FrameHeight;
+	return Presenter_Ready() && width == FrameWidth && height == FrameHeight;
 }
 
 void Video_On_Resize(int width, int height)
 {
-	if (!Presenter.renderer || PortMaster_RefreshVideo(&Presenter) != 0) return;
+	if (!Presenter_Ready() || PortMaster_RefreshVideo(&Presenter) != 0) return;
 	width = Presenter.output_width;
 	height = Presenter.output_height;
 	auto const & dest = Presenter.destination;
@@ -205,7 +214,7 @@ Point2D PortMaster_Pointer_From_Frame(Point2D point)
 
 void Video_Present()
 {
-	if (!Presenter.texture || !VisibleSurface) {
+	if (!Presenter_Ready() || !VisibleSurface) {
 		return;
 	}
 

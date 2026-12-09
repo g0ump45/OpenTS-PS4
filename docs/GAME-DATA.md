@@ -1,10 +1,14 @@
 # Game data, first-run setup, saves and logs
 
-## First-run setup in Game Files Test 0.4.9
+## Current startup fix: Surface Menu Test 0.4.10
+
+If game files are already installed, launch **OpenTS Surface Menu Test 0.4.10**. It detects `/data/opents-ps4/data` and opens the engine directly. You do not need to download or import again, and movie archives remain optional. This build replaces the PS4 engine presentation path that triggered the reported SDL software-renderer viewport assertion. It writes RGB565 frames and the cursor to the SDL window framebuffer using surface blits, without creating an SDL renderer or using its command queue. Setup, saves/settings, installed data, HTTPS trust and USB logging are retained.
+
+## First-run setup
 
 If no usable game data is found, the app opens **Install game files**, following the Android first-run flow. You can select English, Spanish, German or French, download the freeware packages, choose an installed game folder, or choose a ZIP containing one installation. The screen is drawn without game assets, so setup works before TIBSUN.MIX is installed.
 
-Use the DualShock 4 D-pad to select a row, Cross to confirm, and Circle to go back or cancel a running installation. Select the language row to cycle languages; Left/Right also change it. Download opens a size/storage confirmation. For English, choose **Game + campaigns + music — 147 MB** to install all playable mission data and music, or **Also include campaign movies — 1.24 GB** for the larger download. Movies are optional; allow 1 GB free for the smaller install or 3 GB with movies. Keep the screen open and the network connected. Cancelled downloads retain their partial files; choosing Download again resumes them. Every completed archive is checked against its pinned length and SHA256 before extraction. A failed check appears on screen and in the log.
+Use the DualShock 4 D-pad to select a row, Cross to confirm, and Circle to go back or cancel a running installation. Select the language row to cycle languages; Left/Right also change it. Download opens a size/storage confirmation. For English, choose **Game + campaigns + music â€” 147 MB** to install all playable mission data and music, or **Also include campaign movies â€” 1.24 GB** for the larger download. Movies are optional; allow 1 GB free for the smaller install or 3 GB with movies. Keep the screen open and the network connected. Cancelled downloads retain their partial files; choosing Download again resumes them. Every completed archive is checked against its pinned length and SHA256 before extraction. A failed check appears on screen and in the log.
 
 Choose folder and Choose ZIP open a browser for USB0, USB1 or `/data/opents-ps4`. For a folder, navigate to the installed game's root and select **Use this installation folder**. ZIP selection imports directly. Nested INI, MIX and MOVIES layouts are supported. Choose one installation, not a disc image or an executable installer. Copies preserve settings and saves and exclude executable files. Only data files are imported; LANGUAGE.DLL is parsed as text-resource data and is never executed.
 

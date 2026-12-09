@@ -1,0 +1,66 @@
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.8 engine USB test: direct DS4, SDL audio enabled, networking disabled
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=0
+PS4_DATA /mnt/usb0/opents-ps4/data mask=0
+PS4_DATA /mnt/usb1/opents-ps4/data mask=0
+PS4_DATA /app0/data mask=0
+PS4_DATA_MISSING: data belongs at USB/opents-ps4/data or /data/opents-ps4/data
+PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=481013703 handle=50923264 owned=1
+PS4_PAD_CONNECTION connected=1
+PS4_SETUP_BEGIN operation=download language=en source= destination=/data/opents-ps4/data
+PS4_SETUP_HTTP result=0x8095f00c url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_ERROR HTTPS request failed. Check network and USB log
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.9 setup fix: direct DS4, SDL audio, verified HTTPS setup
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=0
+PS4_DATA /mnt/usb0/opents-ps4/data mask=0
+PS4_DATA /mnt/usb1/opents-ps4/data mask=0
+PS4_DATA /app0/data mask=0
+PS4_DATA_MISSING: data belongs at USB/opents-ps4/data or /data/opents-ps4/data
+PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=481013703 handle=50791680 owned=1
+PS4_PAD_CONNECTION connected=1
+PS4_SETUP_BEGIN operation=download language=en movies=0 source= destination=/data/opents-ps4/data
+PS4_SETUP_TRUST certificates=113 load=0x00000000
+PS4_SETUP_HTTP result=0x8095f00e url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_NATIVE_ERROR HTTPS request failed code=0x8095F00E
+PS4_SETUP_ERROR HTTPS request failed: 0x8095F00E
+PS4_SETUP_BEGIN operation=download language=en movies=0 source= destination=/data/opents-ps4/data
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/campaign.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/scores.exe
+PS4_SETUP_COMPLETE
+PS4_STAGE GAME_DIRECTORIES
+[GameDirs] User directory is /data/opents-ps4/user/.
+[GameDirs] Data directory is /data/opents-ps4/data/.
+[GameDirs] Searching /data/opents-ps4/data/INI/.
+[GameDirs] Searching /data/opents-ps4/data/MIX/.
+[GameDirs] Searching /data/opents-ps4/data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT
+PS4_STAGE SDL_AUDIO_INIT
+PS4_AUDIO_SYSTEM status=0 driver=ps4 error=none
+PS4_STAGE VIDEO_AND_SURFACES
+OpenTS display-test 20261205-mp2 SDL=2.0.9 driver=PS4 requested=640x480OpenTS renderer=software flags=0x9 display=0 bounds=0,0 1920x1080 initial drawable=1920x1080OpenTS requested layout=auto frame=640x480
+
+Assertion failure at SW_RunCommandQueue (../../../src/render/software/SDL_render_sw.c:596), triggered 1 time:
+  'viewport != ((void*)0)'
+ FFS - That operation is not supported 
+ FFS - No message system available 
+Abort/Break/Retry/Ignore/AlwaysIgnore? [abriA] : 

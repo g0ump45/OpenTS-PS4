@@ -1,3 +1,7 @@
+# Current build: Surface Menu Test 0.4.10
+
+Fixes the SDL viewport assertion after Start game with surface blits and corrected engine readiness checks. Install `OpenTS-PS4-0.4.10-surface-menu-test.pkg` and launch **OpenTS Surface Menu Test 0.4.10**. Existing data is reused; movies and another download are unnecessary. [Release notes](docs/VIDEO-0410-RELEASE-NOTES.md). PS4 acceptance remains pending.
+
 # OpenTS-PS4 — Game Files Fix 0.4.9
 
 Fixes the reported setup-text flicker by drawing into a back buffer and flipping at vertical sync, with no redraw of unchanged screens. The user's 0.4.8 log identifies the download failure as `0x8095F00C` (unknown certificate authority). This build embeds and loads current Mozilla trusted roots, retains them for the native HTTP context, enables certificate/hostname/date verification, and uses keepalive connections. Exact errors remain visible and are logged to USB.

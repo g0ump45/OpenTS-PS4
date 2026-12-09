@@ -63,7 +63,7 @@ int main(int argc,char **argv) {
     mkdir(user,0777);
     ot_log_init();
     ot_log_stage("ENGINE_MAIN_ENTERED");
-    fprintf(stderr,"PS4_ENGINE_START 0.4.9 setup fix: direct DS4, SDL audio, verified HTTPS setup\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.4.10 surface video fix: direct DS4, SDL audio, verified HTTPS setup\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST

@@ -12,8 +12,14 @@ static SDL_Rect Frame_Source(const PortMasterVideo *video)
 int PortMaster_RefreshVideo(PortMasterVideo *video)
 {
     int width = 0, height = 0, window_width = 0, window_height = 0;
+#ifdef OPENTS_PS4
+    SDL_Surface *window_surface = video->window ? SDL_GetWindowSurface(video->window) : NULL;
+    if (!window_surface || window_surface->w <= 0 || window_surface->h <= 0) return -1;
+    width = window_surface->w; height = window_surface->h;
+#else
     if (!video->renderer || SDL_GetRendererOutputSize(video->renderer, &width, &height) != 0 ||
         width <= 0 || height <= 0) return -1;
+#endif
     SDL_GetWindowSize(video->window, &window_width, &window_height);
     SDL_Rect source = Frame_Source(video);
     if (source.x < 0 || source.y < 0 || source.w <= 0 || source.h <= 0 ||
@@ -27,13 +33,19 @@ int PortMaster_RefreshVideo(PortMasterVideo *video)
     destination.x = (width - destination.w) / 2;
     destination.y = (height - destination.h) / 2;
     /* Keep renderer coordinates in drawable pixels; input is converted explicitly. */
+#ifdef OPENTS_PS4
+    SDL_SetClipRect(window_surface, NULL);
+#else
     if (SDL_RenderSetViewport(video->renderer, NULL) != 0 ||
         SDL_RenderSetClipRect(video->renderer, NULL) != 0 ||
         SDL_RenderSetScale(video->renderer, 1.0f, 1.0f) != 0) return -1;
+#endif
     if (width != video->output_width || height != video->output_height ||
         window_width != video->window_width || window_height != video->window_height) {
-        SDL_Rect viewport;
+        SDL_Rect viewport = {0, 0, width, height};
+#ifndef OPENTS_PS4
         SDL_RenderGetViewport(video->renderer, &viewport);
+#endif
         SDL_Log("OpenTS display update: window=%dx%d drawable=%dx%d viewport=%d,%d %dx%d frame=%dx%d dest=%d,%d %dx%d flags=0x%x",
             window_width, window_height, width, height, viewport.x, viewport.y, viewport.w, viewport.h,
             video->width, video->height, destination.x, destination.y, destination.w, destination.h,
@@ -77,7 +89,9 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
     if (!video->window) return -1;
     SDL_Surface *window_surface=SDL_GetWindowSurface(video->window);
     if (!window_surface) goto failure;
-    video->renderer=SDL_CreateSoftwareRenderer(window_surface);
+    /* The SDK SDL fork's software-renderer queue asserts while establishing
+       the viewport. Use surface blits and the window framebuffer directly. */
+    SDL_Log("PS4_VIDEO_BACKEND surface-blit: no SDL renderer command queue");
 #else
     video->window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         width, height, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_RESIZABLE);
@@ -100,15 +114,23 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
         video->renderer = SDL_CreateRenderer(video->window, -1, SDL_RENDERER_SOFTWARE);
     }
 #endif
-    if (!video->renderer) goto failure;
     int output_width = 0, output_height = 0;
+#ifdef OPENTS_PS4
+    output_width = window_surface->w; output_height = window_surface->h;
+#else
+    if (!video->renderer) goto failure;
     if (SDL_GetRendererOutputSize(video->renderer, &output_width, &output_height) != 0 ||
         output_width <= 0 || output_height <= 0) goto failure;
+#endif
     SDL_Rect bounds = {0};
     int display = SDL_GetWindowDisplayIndex(video->window);
     if (display >= 0) SDL_GetDisplayBounds(display, &bounds);
     SDL_RendererInfo info;
+#ifdef OPENTS_PS4
+    SDL_zero(info); info.name = "surface-blit"; info.flags = SDL_RENDERER_SOFTWARE;
+#else
     if (SDL_GetRendererInfo(video->renderer, &info) != 0) goto failure;
+#endif
     SDL_Log("OpenTS renderer=%s flags=0x%x display=%d bounds=%d,%d %dx%d initial drawable=%dx%d",
         info.name, info.flags, display, bounds.x, bounds.y, bounds.w, bounds.h, output_width, output_height);
     const char *layout = SDL_getenv("OPENTS_LAYOUT");
@@ -129,6 +151,10 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
     } else if (!layout || (SDL_strcmp(layout, "safe") != 0 && SDL_strcmp(layout, "custom") != 0)) {
         width = SDL_max(width, SDL_min(1920, (int)(((Sint64)height * aspect_width + aspect_height / 2) / aspect_height)));
     }
+#ifdef OPENTS_PS4
+    video->frame_surface = SDL_CreateRGBSurfaceWithFormat(0, width, height, 16, SDL_PIXELFORMAT_RGB565);
+    if (!video->frame_surface) goto failure;
+#else
     video->texture = SDL_CreateTexture(video->renderer, SDL_PIXELFORMAT_RGB565,
         SDL_TEXTUREACCESS_STREAMING, width, height);
     if (!video->texture && (width != 640 || height != 480)) {
@@ -139,6 +165,7 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
             SDL_TEXTUREACCESS_STREAMING, width, height);
     }
     if (!video->texture) goto failure;
+#endif
     video->width = width;
     video->height = height;
     if (PortMaster_RefreshVideo(video) != 0) goto failure;
@@ -157,11 +184,52 @@ int PortMaster_PresentFrame(PortMasterVideo *video, const void *pixels, int pitc
 int PortMaster_PresentFrameWithCursor(PortMasterVideo *video, const void *pixels, int pitch,
     const void *cursor_rgba, int cursor_pitch, const SDL_Rect *cursor_rect)
 {
+#ifdef OPENTS_PS4
+    if (!video->frame_surface || !pixels || pitch < video->width * 2 ||
+#else
     if (!video->texture || !pixels || pitch < video->width * 2 ||
+#endif
         (cursor_rgba && (!cursor_rect || cursor_rect->w <= 0 || cursor_rect->h <= 0 ||
             cursor_pitch < cursor_rect->w * 4))) {
         return SDL_SetError("Invalid RGB565 frame or RGBA cursor");
     }
+#ifdef OPENTS_PS4
+    if (PortMaster_RefreshVideo(video) != 0) return -1;
+    SDL_Surface *output = SDL_GetWindowSurface(video->window);
+    SDL_Surface *frame = video->frame_surface;
+    if (!output) return -1;
+    if (SDL_MUSTLOCK(frame) && SDL_LockSurface(frame) != 0) return -1;
+    for (int y = 0; y < video->height; ++y)
+        SDL_memcpy((Uint8 *)frame->pixels + (size_t)y * frame->pitch,
+            (const Uint8 *)pixels + (size_t)y * pitch, (size_t)video->width * 2);
+    if (SDL_MUSTLOCK(frame)) SDL_UnlockSurface(frame);
+    if (SDL_FillRect(output, NULL, SDL_MapRGBA(output->format, 0, 0, 0, 255)) != 0) return -1;
+    SDL_Rect source = Frame_Source(video), destination = video->destination;
+    if (SDL_BlitScaled(frame, &source, output, &destination) != 0) return -1;
+    SDL_bool cropped = source.x != 0 || source.y != 0 || source.w != video->width || source.h != video->height;
+    if (!cropped && video->zoom_source.w > 0) {
+        SDL_Rect zoom_destination = video->zoom_destination;
+        if (SDL_BlitScaled(frame, &video->zoom_source, output, &zoom_destination) != 0) return -1;
+    }
+    if (cursor_rgba) {
+        SDL_Surface *cursor = SDL_CreateRGBSurfaceWithFormatFrom((void *)cursor_rgba,
+            cursor_rect->w, cursor_rect->h, 32, cursor_pitch, SDL_PIXELFORMAT_RGBA32);
+        if (!cursor) return -1;
+        SDL_Rect cursor_destination = {
+            video->destination.x + (cursor_rect->x - source.x) * video->destination.w / source.w,
+            video->destination.y + (cursor_rect->y - source.y) * video->destination.h / source.h,
+            SDL_max(1, cursor_rect->w * video->destination.w / source.w),
+            SDL_max(1, cursor_rect->h * video->destination.h / source.h)};
+        SDL_SetClipRect(output, &video->destination);
+        int result = SDL_SetSurfaceBlendMode(cursor, SDL_BLENDMODE_BLEND);
+        if (result == 0) result = SDL_BlitScaled(cursor, NULL, output, &cursor_destination);
+        SDL_SetClipRect(output, NULL); SDL_FreeSurface(cursor);
+        if (result != 0) return -1;
+    }
+    if (SDL_UpdateWindowSurface(video->window) != 0) return -1;
+    OTPS4_Frame_Presented(video->window);
+    return 0;
+#else
     if (cursor_rgba && (!video->cursor_texture || video->cursor_texture_width != cursor_rect->w ||
         video->cursor_texture_height != cursor_rect->h)) {
         if (video->cursor_texture) SDL_DestroyTexture(video->cursor_texture);
@@ -216,10 +284,14 @@ int PortMaster_PresentFrameWithCursor(PortMasterVideo *video, const void *pixels
     OTPS4_Frame_Presented(video->window);
 #endif
     return 0;
+#endif
 }
 
 void PortMaster_CloseVideo(PortMasterVideo *video)
 {
+#ifdef OPENTS_PS4
+    if (video->frame_surface) SDL_FreeSurface(video->frame_surface);
+#endif
     if (video->cursor_texture) SDL_DestroyTexture(video->cursor_texture);
     if (video->presentation_texture) SDL_DestroyTexture(video->presentation_texture);
     if (video->texture) SDL_DestroyTexture(video->texture);

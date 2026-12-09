@@ -10,6 +10,9 @@ extern "C" {
 typedef struct PortMasterVideo {
     SDL_Window *window;
     SDL_Renderer *renderer;
+#ifdef OPENTS_PS4
+    SDL_Surface *frame_surface;
+#endif
     SDL_Texture *texture;
     SDL_Texture *cursor_texture;
     int cursor_texture_width;
