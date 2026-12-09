@@ -91,7 +91,7 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
     if (!window_surface) goto failure;
     /* The SDK SDL fork's software-renderer queue asserts while establishing
        the viewport. Use surface blits and the window framebuffer directly. */
-    SDL_Log("PS4_VIDEO_BACKEND surface-blit: no SDL renderer command queue");
+    SDL_Log("PS4_VIDEO_BACKEND convert-then-stretch: no SDL renderer command queue");
 #else
     video->window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         width, height, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_RESIZABLE);
@@ -152,7 +152,7 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
         width = SDL_max(width, SDL_min(1920, (int)(((Sint64)height * aspect_width + aspect_height / 2) / aspect_height)));
     }
 #ifdef OPENTS_PS4
-    video->frame_surface = SDL_CreateRGBSurfaceWithFormat(0, width, height, 16, SDL_PIXELFORMAT_RGB565);
+    video->frame_surface = SDL_CreateRGBSurfaceWithFormat(0, width, height, window_surface->format->BitsPerPixel, window_surface->format->format);
     if (!video->frame_surface) goto failure;
 #else
     video->texture = SDL_CreateTexture(video->renderer, SDL_PIXELFORMAT_RGB565,
@@ -198,11 +198,20 @@ int PortMaster_PresentFrameWithCursor(PortMasterVideo *video, const void *pixels
     SDL_Surface *output = SDL_GetWindowSurface(video->window);
     SDL_Surface *frame = video->frame_surface;
     if (!output) return -1;
+    Uint64 const begin = SDL_GetPerformanceCounter();
+    if (frame->format->format != output->format->format) {
+        SDL_Surface *replacement = SDL_CreateRGBSurfaceWithFormat(0, video->width, video->height,
+            output->format->BitsPerPixel, output->format->format);
+        if (!replacement) return -1;
+        SDL_FreeSurface(frame); video->frame_surface = frame = replacement;
+    }
     if (SDL_MUSTLOCK(frame) && SDL_LockSurface(frame) != 0) return -1;
-    for (int y = 0; y < video->height; ++y)
-        SDL_memcpy((Uint8 *)frame->pixels + (size_t)y * frame->pitch,
-            (const Uint8 *)pixels + (size_t)y * pitch, (size_t)video->width * 2);
+    /* Convert at logical resolution, then use SDL's matching-format stretch.
+       Scaling RGB565 directly to BGR888 otherwise takes the generic conversion path. */
+    int converted = SDL_ConvertPixels(video->width, video->height, SDL_PIXELFORMAT_RGB565,
+        pixels, pitch, frame->format->format, frame->pixels, frame->pitch);
     if (SDL_MUSTLOCK(frame)) SDL_UnlockSurface(frame);
+    if (converted != 0) return -1;
     if (SDL_FillRect(output, NULL, SDL_MapRGBA(output->format, 0, 0, 0, 255)) != 0) return -1;
     SDL_Rect source = Frame_Source(video), destination = video->destination;
     if (SDL_BlitScaled(frame, &source, output, &destination) != 0) return -1;
@@ -226,7 +235,22 @@ int PortMaster_PresentFrameWithCursor(PortMasterVideo *video, const void *pixels
         SDL_SetClipRect(output, NULL); SDL_FreeSurface(cursor);
         if (result != 0) return -1;
     }
+    Uint64 const composed = SDL_GetPerformanceCounter();
     if (SDL_UpdateWindowSurface(video->window) != 0) return -1;
+    Uint64 const finished = SDL_GetPerformanceCounter();
+    if (!video->timing_start) video->timing_start = begin;
+    video->compose_ticks += composed - begin;
+    video->update_ticks += finished - composed;
+    ++video->timing_frames;
+    double const frequency = (double)SDL_GetPerformanceFrequency();
+    if ((finished - video->timing_start) / frequency >= 5.0) {
+        SDL_Log("PS4_VIDEO_TIMING fps=%.1f compose_ms=%.2f update_ms=%.2f frames=%u output=%dx%d",
+            video->timing_frames * frequency / (finished - video->timing_start),
+            1000.0 * video->compose_ticks / frequency / video->timing_frames,
+            1000.0 * video->update_ticks / frequency / video->timing_frames,
+            video->timing_frames, output->w, output->h);
+        video->timing_start = finished; video->compose_ticks = video->update_ticks = 0; video->timing_frames = 0;
+    }
     OTPS4_Frame_Presented(video->window);
     return 0;
 #else

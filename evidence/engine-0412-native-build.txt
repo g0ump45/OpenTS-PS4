@@ -1,0 +1,11 @@
+[  2%] Built target zlib
+[  2%] Built target libgnu
+[  5%] Built target zlibstatic
+[ 16%] Built target liblzma
+[ 33%] Built target archive_static
+[ 34%] Built target opents-setup
+[ 34%] Building C object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/platform/portmaster/video.c.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/portmaster_video.cpp.obj
+[ 35%] Building CXX object CMakeFiles/opents-ps4-menu.dir/main.cpp.obj
+[ 35%] Linking CXX executable opents-ps4-menu.elf
+[100%] Built target opents-ps4-menu

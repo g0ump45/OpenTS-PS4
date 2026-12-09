@@ -1,0 +1,13 @@
+INFO: OpenTS display-test 20261205-mp2 SDL=2.0.20 driver=dummy requested=640x480
+INFO: PS4_VIDEO_BACKEND convert-then-stretch: no SDL renderer command queue
+INFO: OpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1024x768 initial drawable=1024x768
+INFO: OpenTS requested layout=safe frame=640x480
+INFO: OpenTS display update: window=1024x768 drawable=1024x768 viewport=0,0 1024x768 frame=640x480 dest=0,0 1024x768 flags=0x4
+INFO: OpenTS display update: window=1280x720 drawable=1280x720 viewport=0,0 1280x720 frame=640x480 dest=160,0 960x720 flags=0x4
+INFO: OpenTS display-test 20261205-mp2 SDL=2.0.20 driver=dummy requested=640x480
+INFO: PS4_VIDEO_BACKEND convert-then-stretch: no SDL renderer command queue
+INFO: OpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1024x768 initial drawable=1280x720
+INFO: OpenTS requested layout=safe frame=640x480
+INFO: OpenTS display update: window=1024x768 drawable=1280x720 viewport=0,0 1280x720 frame=640x480 dest=160,0 960x720 flags=0x4
+INFO: OpenTS display update: window=1280x720 drawable=1280x720 viewport=0,0 1280x720 frame=640x480 dest=160,0 960x720 flags=0x4
+PASS PS4 surface backend: renderer queue forbidden, RGB565 to RGB/BGR framebuffers, padded pitch, resizing, letterbox/input, RGBA cursor, movie crop, zoom and cleanup

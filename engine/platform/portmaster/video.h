@@ -12,6 +12,8 @@ typedef struct PortMasterVideo {
     SDL_Renderer *renderer;
 #ifdef OPENTS_PS4
     SDL_Surface *frame_surface;
+    Uint64 timing_start, compose_ticks, update_ticks;
+    unsigned timing_frames;
 #endif
     SDL_Texture *texture;
     SDL_Texture *cursor_texture;

@@ -227,6 +227,7 @@ void Video_Present()
 		return;
 	}
 
+	Uint32 const present_started = SDL_GetTicks();
 	Video_On_Resize(0, 0);
 	Rect const crop = Battlefield_Crop();
 	Presenter.zoom_source = {crop.X, crop.Y, crop.Width, crop.Height};
@@ -278,9 +279,9 @@ void Video_Present()
 
 	if (PortMaster_PresentFrameWithCursor(&Presenter, surface->Get_Buffer(), surface->Stride(),
 		cursor_rgba, cursor_pitch, cursor_rect) == 0) {
-		Uint32 const now = SDL_GetTicks();
-		Record_Frame_Timing(now);
-		LastPresent = now;
+		Record_Frame_Timing(present_started);
+		// SDL PS4 already waits for VSYNC; pace from the start, not after that wait.
+		LastPresent = present_started;
 		FrameDirty = false;
 		PresentErrorLogged = false;
 	} else {

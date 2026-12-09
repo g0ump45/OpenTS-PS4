@@ -1,3 +1,7 @@
+# Current build: Frame Rate Test 0.4.12
+
+Converts pixels before scaling and removes the extra post-VSYNC pacing delay. Install `OpenTS-PS4-0.4.12-frame-rate-test.pkg` and launch **OpenTS Frame Rate Test 0.4.12**. Existing data/saves are reused. USB logs now include five-second presentation timings for menu and mission comparisons. [Release notes](docs/VIDEO-0412-RELEASE-NOTES.md). PS4 performance acceptance remains pending.
+
 # Current build: Surface Size Test 0.4.11
 
 Removes the remaining engine renderer-size queries that asserted on PS4 after the surface backend opened. Install `OpenTS-PS4-0.4.11-surface-size-test.pkg` and launch **OpenTS Surface Size Test 0.4.11**. Existing installed data is reused; no download or movies are needed. [Release notes](docs/VIDEO-0411-RELEASE-NOTES.md). Console acceptance remains pending.

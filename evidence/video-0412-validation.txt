@@ -1,0 +1,7 @@
+User reports 0.4.11 runs on PS4 but menu and mission frame rate are poor. No fresh hardware log available: USB J: not attached during this work.
+PASS surface regression: RGB/BGR output, pitch, resize, letterbox/input mapping, cursor transparency, crop, zoom, cleanup; renderer queue forbidden.
+PASS host full core-data menu: PS4_MENU_FRAME_PRESENTED and snapshot=0, renderer-size guard active.
+PASS host first campaign: PS4_GAMEPLAY_START GDI1A.MAP, PS4_HOST_GAME_CHECK frame=180 and gameplay snapshot=0. Test quit then returns to menu; autoplay's final unexpected-menu marker is after the successful gameplay checkpoint.
+Host native SDL dummy driver is not a PS4 frame-rate measurement. Raw same-machine benchmark: baseline 24.762 ms/present, optimized 2.347 ms/present at 1920x1080 BGR888 from 853x480 RGB565; no PS4 VSYNC or GPU measurement.
+PASS native logger, no IFUNC, presenter and engine bridge import audits, ELF/package layout and packaged input comparisons.
+Console performance acceptance of 0.4.12 pending.

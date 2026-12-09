@@ -1,0 +1,1 @@
+MillisecondTimerClass low = 1000, high = 0
