@@ -92,6 +92,10 @@ IPXAddressClass Game_Address(AndroidLanProbe const & lobby, AndroidLanProbe::Sea
 }
 }
 
+#ifdef OPENTS_PS4
+static_assert(sizeof(EventClass) == 46, "Android 1.4.3 event ABI mismatch");
+static_assert(sizeof(GlobalPacketType) == 1059, "Android 1.4.3 packet ABI mismatch");
+#endif
 std::array<unsigned char, 20> Android_LAN_Content(std::string const & map)
 {
 	std::array<unsigned char, 20> digest{};
@@ -101,8 +105,8 @@ std::array<unsigned char, 20> Android_LAN_Content(std::string const & map)
 	if (!file.Open(FileClass::READ)) return digest;
 	SHAEngine sha;
 	if (campaign) {
-		constexpr char format[] = "Co-Commander 10";
-		sha.Hash(format, sizeof(format));
+		const char *format = AndroidLanProbe::PROTOCOL == 12 ? "Co-Commander 8" : "Co-Commander 10";
+		sha.Hash(format, strlen(format) + 1);
 		sha.Hash(map.data(), map.size());
 	}
 	char buffer[16384];
@@ -360,7 +364,7 @@ static std::vector<CampaignRoute> Campaign_Routes(AndroidLanProbe::CampaignMissi
 
 void Android_LAN_Advance_Campaign()
 {
-	if (!Android_LAN_Co_Commanders() || Session.Players.Count() != 2
+	if (AndroidLanProbe::PROTOCOL == 12 || !Android_LAN_Co_Commanders() || Session.Players.Count() != 2
 		|| Scen->IsEndOfGame || Scen->IsOneTimeOnly) return;
 	auto & lobby = *ActiveLobby;
 	auto const * current = AndroidLanProbe::Campaign_Mission(lobby.Map);

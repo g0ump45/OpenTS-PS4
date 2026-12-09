@@ -3,6 +3,13 @@
 #include "android_relay_socket.h"
 #include "gamedirs.h"
 #include "json.hpp"
+#ifdef OPENTS_PS4
+#include "../../platform/ps4/tls.h"
+#include "../../platform/ps4/net_api.h"
+#define RAND_bytes PS4_Relay_Random
+#define SHA1 PS4_Relay_SHA1
+#define EVP_EncodeBlock PS4_Relay_Base64
+#else
 #include <openssl/ssl.h>
 #include <openssl/rand.h>
 #include <openssl/sha.h>
@@ -10,6 +17,7 @@
 #include <netdb.h>
 #include <poll.h>
 #include <sys/socket.h>
+#endif
 #include <sys/stat.h>
 #include <unistd.h>
 #include <fcntl.h>
@@ -21,6 +29,8 @@
 #include <mutex>
 #include <regex>
 #include <thread>
+#include <sstream>
+#include <cctype>
 
 namespace {
 using Json = nlohmann::json;
@@ -81,6 +91,9 @@ bool Save_Profiles(Json const & profiles)
 
 // Nonblocking sockets keep cancellation and every network operation bounded.
 // OpenSSL verifies both the certificate chain and the requested DNS hostname.
+#ifdef OPENTS_PS4
+using Tls = ps4net::Tls;
+#else
 class Tls {
     int Fd = -1;
     SSL_CTX * Context = nullptr;
@@ -169,6 +182,8 @@ public:
     }
     bool Available() const { pollfd p{Fd,POLLIN,0}; return SSL_pending(Stream) > 0 || poll(&p,1,0) > 0; }
 };
+#endif
+
 struct Response { int Status = 0; std::map<std::string,std::string> Headers; std::string Pending; };
 Response Headers(Tls & tls, std::atomic<bool> const * stop = nullptr)
 {
@@ -425,10 +440,16 @@ std::string Android_Room_Request(std::string const & method,std::string const & 
         std::string result;
         for(auto const & room:rooms) {
             int count=room.at("players"),maximum=room.at("capacity");std::string host=room.at("host"),roomId=room.at("id");
-            in_addr ipv4{};
+
             if(room.at("protocol")!=protocol||count<1||maximum<2||maximum>8||count>=maximum)continue;
             if(host=="relay") {if(!Hex(roomId,32))continue;host="relay:"+roomId;}
-            else if(inet_pton(AF_INET,host.c_str(),&ipv4)!=1)continue;
+            else {
+#ifdef OPENTS_PS4
+                uint32_t ipv4{};if(sceNetInetPton(2,host.c_str(),&ipv4)!=1)continue;
+#else
+                in_addr ipv4{};if(inet_pton(AF_INET,host.c_str(),&ipv4)!=1)continue;
+#endif
+            }
             result+=host+"\t"+Display(room.at("name"))+" / "+Display(room.at("map"))+" ("+std::to_string(count)+"/"+std::to_string(maximum)+")\n";
         }
         return result;

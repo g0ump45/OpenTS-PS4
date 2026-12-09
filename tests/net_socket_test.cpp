@@ -6,6 +6,7 @@
 #include "net_status.h"
 #include "../platform/ps4/random.h"
 #include <stdexcept>
+#include <cstdlib>
 #include <cassert>
 #include <cstdio>
 #include <thread>
@@ -17,6 +18,10 @@ IPXAddressClass::IPXAddressClass(uint32_t ip,uint16_t port):IP(ip),Port(port){}
 void IPXAddressClass::Set_Address(uint32_t ip,uint16_t port){IP=ip;Port=port;}
 const char*IPXAddressClass::As_String(){return "host-peer";}
 int main(){
+#ifdef OPENTS_PS4
+ if(std::getenv("OPENTS_PS4_TEST_PROTOCOL13"))AndroidLanProbe::PROTOCOL=13;
+ std::printf("PS4_TEST_LOBBY_PROTOCOL %u\n",unsigned(AndroidLanProbe::PROTOCOL));
+#endif
  assert(PS4_Host_Address()=="10.20.30.40");
  assert(ps4net::ErrorNumber(int(0x80410123U))==35);*sceNetErrnoLoc()=54;assert(ps4net::ErrorNumber(-1)==54);
  (void)PS4_Random_Word();PS4_Test_Random_Fail(true);bool failed=false;try{(void)PS4_Random_Word();}catch(std::runtime_error const&){failed=true;}assert(failed);PS4_Test_Random_Fail(false);

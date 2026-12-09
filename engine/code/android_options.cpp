@@ -299,7 +299,7 @@ void Host_Address(Menu & menu, std::function<bool()> poll = {})
 	if (!Android_Open_Host_Address()) menu.Message("Host IP", "Could not open address details.");
 #elif defined(OPENTS_PS4)
     menu.Show("Host IP", {{1,"Back",220,390,200}}, {PS4_Host_Address(),
-        "LAN uses Wi-Fi or Ethernet on the same network.","Use matching protocol 13 builds and game data."},false,poll);
+        "LAN uses Wi-Fi or Ethernet on the same network.","Choose the same compatibility mode on both peers."},false,poll);
 #else
 	std::vector<std::string> addresses;
 	ifaddrs * interfaces = nullptr;
@@ -786,15 +786,22 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 		} else {
 			networkChoices.push_back({4, "Connection Help", 150, 275, 340});
 		}
+		#ifdef OPENTS_PS4
+        networkChoices.push_back({7, AndroidLanProbe::PROTOCOL == 12 ? "Compatibility: Android 1.4.3" : "Compatibility: PS4 0.5.0 / protocol 13", 110, 365, 420});
+        for (auto &choice : networkChoices) if(choice.ID == 3) choice.Y = 420;
+#endif
 		int mode = menu.Show(internet ? "Internet Multiplayer" : "Local Wi-Fi", networkChoices,
 			internet ? std::vector<std::string>{"Public rooms use the relay. No port forwarding needed.", "Join by IP requires direct network access.", "Use matching builds and game data."} :
 			std::vector<std::string>{"LAN Match",
 #ifdef OPENTS_PS4
-                "Use matching protocol 13 builds and game data.",
+                "Choose the same compatibility mode on both peers.",
 #else
                 "Android v1.4.2 compatible; use matching game data.",
 #endif
                 "Up to eight players, depending on the map."});
+#ifdef OPENTS_PS4
+        if (mode == 7) {AndroidLanProbe::PROTOCOL = AndroidLanProbe::PROTOCOL == 12 ? 13 : 12;continue;}
+#endif
 		if (mode == 6 && internet) { Public_Profile_Menu(menu); continue; }
 		if ((mode == 5 || mode == 6) && !internet) continue;
 		if (mode == 4) {
@@ -803,6 +810,9 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 		}
 		if (mode != 1 && mode != 2 && mode != 5) return false;
 		std::string publicAddress;
+#ifdef OPENTS_PS4_HOST_TEST
+        if(SDL_getenv("OPENTS_PS4_RELAY_PAIR") && mode == 2) publicAddress = "relay:14314314314314314314314314314314";
+#endif
 		if (mode == 5) {
 			publicAddress = Browse_Public_Rooms(menu);
 			if (publicAddress.empty()) continue;
@@ -821,12 +831,16 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 		bool const relayHost = publicRoom && Android_Has_Relay();
 		bool const relayGuest = publicAddress.rfind("relay:", 0) == 0;
 		std::shared_ptr<RelayConnection> relay;
-		if (publicRoom) { roomId = Room_Token(32); ownerToken = Room_Token(64); }
+		if (publicRoom) { roomId = Room_Token(32); ownerToken = Room_Token(64);
+#ifdef OPENTS_PS4_HOST_TEST
+            if(SDL_getenv("OPENTS_PS4_RELAY_PAIR")) roomId = "14314314314314314314314314314314";
+#endif
+        }
 		if (relayHost || relayGuest) {
 			std::string const relayRoom = relayHost ? roomId : publicAddress.substr(6);
 			std::string const joinKey = relayRoom + relayRoom;
 			relay = Android_Open_Relay("", relayRoom, relayHost ? ownerToken : joinKey, joinKey, relayHost);
-			auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(8);
+			auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(30);
 			if (relay) menu.Show("Public Rooms", {{1, "Back", 220, 390, 200}}, {"Connecting to game relay..."}, false,
 				[&] { return relay->Seat() != -1 || std::chrono::steady_clock::now() >= deadline; });
 			if (!relay || !relay->Connected()) {
@@ -880,7 +894,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
         const char *pairTest=SDL_getenv("OPENTS_PS4_LAN_PAIR");
         if(pairTest){
             if(mode==1)probe.Set_Map(AndroidLanProbe::CO_COMMANDERS_MAP,123456,2);
-            else {uint32_t loop=0;inet_pton(AF_INET,"127.0.0.1",&loop);probe.Join_Peer(IPXAddressClass(loop,Socket_Network_Port(AndroidLanProbe::PORT)));}
+            else if(!relay) {uint32_t loop=0;inet_pton(AF_INET,"127.0.0.1",&loop);probe.Join_Peer(IPXAddressClass(loop,Socket_Network_Port(AndroidLanProbe::PORT)));}
         }
 #endif
 		bool editing = false, wired = false, wireFailed = false, wireReady = false;
@@ -1148,7 +1162,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 			else if (result == 4 && mode == 1 && coCommanders) {
 				auto const starting = [&]() { tick(); return probe.Starting(); };
 				while (!probe.Starting()) {
-					bool const firestormInstalled = Addon_Installed(ADDON_FIRESTORM);
+					bool const firestormInstalled = AndroidLanProbe::PROTOCOL != 12 && Addon_Installed(ADDON_FIRESTORM);
 					int const faction = menu.Show("Select Campaign", {{1, "Tiberian Sun - GDI", 150, 125, 340},
 						{2, "Tiberian Sun - Nod", 150, 179, 340},
 						{3, "Firestorm - GDI", 150, 233, 340, firestormInstalled},
@@ -1159,7 +1173,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 					bool const nod = faction % 2 == 0;
 					std::vector<std::string> missions;
 					for (auto const & mission : AndroidLanProbe::CampaignMissions) {
-						if (mission.Nod == nod && mission.Firestorm == firestorm) missions.emplace_back(mission.Id);
+						if (mission.Nod == nod && mission.Firestorm == firestorm && AndroidLanProbe::Campaign_Mission(mission.Id)) missions.emplace_back(mission.Id);
 					}
 					std::string const title = std::string(firestorm ? "Firestorm - " : "Tiberian Sun - ") + (nod ? "Nod" : "GDI");
 					auto const mission = Select_Campaign_Mission(menu, title.c_str(), missions, probe.Map, starting);
@@ -1205,7 +1219,13 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 
 bool Local_Network(Menu & menu, bool internet = false)
 {
-    try { return Local_Network_Impl(menu, internet); }
+    try {
+        fprintf(stderr,"PS4_NET_COMPAT protocol=%u android143=%d\n",unsigned(AndroidLanProbe::PROTOCOL),AndroidLanProbe::PROTOCOL==12);
+#ifdef OPENTS_PS4_HOST_TEST
+        if (SDL_getenv("OPENTS_PS4_RELAY_PAIR")) internet = true;
+#endif
+        return Local_Network_Impl(menu, internet);
+    }
     catch (std::exception const & error) {
         Android_LAN_Reset();
         menu.Message("Network unavailable", error.what());
@@ -2089,9 +2109,6 @@ int Android_Shell_Menu(char const * section, DynamicVectorClass<int> const & dis
 			{GMENU_BACK, "Back", 150, 390, 340}};
 	}
 	for (auto & choice : choices) {
-#ifdef OPENTS_PS4
-		if(choice.ID==NSEL_INTERNET) choice.Enabled=false;
-#endif
 		for (int id : disabled) if (choice.ID == id) choice.Enabled = false;
 	}
 	int const result = menu.Show(game_select ? "Main Menu" : section[0] == 'F' ? "Firestorm" : "Tiberian Sun", choices);

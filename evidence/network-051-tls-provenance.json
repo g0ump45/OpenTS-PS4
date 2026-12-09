@@ -1,0 +1,13 @@
+{
+  "project": "Mbed TLS",
+  "tag": "mbedtls-3.6.8",
+  "release": "https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8",
+  "published": "2026-11-16T17:31:58Z",
+  "archive": "platform/ps4/vendor/mbedtls-3.6.8.tar.bz2",
+  "sha256": "bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b",
+  "officialChecksum": "bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b",
+  "tlsMinimum": "1.2",
+  "peerVerificationRequired": true,
+  "hostnameVerificationRequired": true,
+  "nativeFixtureRootOverride": false
+}

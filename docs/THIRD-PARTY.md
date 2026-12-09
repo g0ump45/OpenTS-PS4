@@ -21,3 +21,8 @@ Version 0.4.7 retains the same GoldHEN MIT declarations/license. Its adapted ind
 See [SETUP-DEPENDENCIES.md](SETUP-DEPENDENCIES.md) for pinned libarchive, XZ/liblzma and zlib source archives, licenses, manifests and native API notes.
 
 The 0.4.9 embedded Mozilla CA bundle is MPL-2.0. Its original bytes, SHA256/count provenance, generator and full license are retained under platform/setup/trust; the license is also included in package notices.
+
+
+## Public multiplayer TLS (0.5.1)
+
+Mbed TLS 3.6.8, official archive `mbedtls-3.6.8.tar.bz2`, SHA256 `bc54b818e87f49c0b3281dd85d24adaede0e63b4e822e3fbd49c005a38b9595b`. [Upstream release](https://github.com/Mbed-TLS/mbedtls/releases/tag/mbedtls-3.6.8). The unmodified archive is retained at `platform/ps4/vendor/`; PS4 build configuration and socket/RNG callbacks are outside it. The official archive includes its third-party notices and license; see NETWORK-TLS-LICENSE.txt. Runtime trust uses the existing setup Mozilla bundle and its retained notices. No downloaded game assets or profile credentials are distributed.

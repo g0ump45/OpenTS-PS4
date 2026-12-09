@@ -1,0 +1,12 @@
+PASS native PS4 SDK ELF/eboot/PKG layout and extracted content; no physical console execution claimed.
+PASS final hosted binary SHA256 813206c4acfcf1ba959fa33fefada3ec790366ed4b161854432a33ae94e2caad copied after stale processes stopped.
+PASS authenticated local TLS REST/WebSocket directory, profiles, private credential file, room ownership/protocol filtering, lobby chat/start, independent gameplay channel and match-result history.
+PASS negative TLS trust-chain and hostname checks.
+PASS read-only real public directory GET through the PS4 TLS/SceNet adapter; no public fixture profiles/rooms/messages created.
+PASS current PS4 lobby against independently compiled sparse recovered protocol-12 implementation. This is not execution of the actual Android APK.
+PASS full hosted engines using final PS4 platform source: GDI1A.MAP, protocol12, verified TLS relay, both simulation frame180, both exits0; 21 state checks match through frame160.
+PASS screenshots inspected: both clients display the same mission/base and shared construction sidebar, with separate camera rectangles. The mission's early battlefield-control message remains visible in this short run.
+PASS all 1503 frozen engine/platform/src inputs match manifest.
+NOT ESTABLISHED physical PS4 SceNet/TLS behavior, Android-to-PS4 simulation determinism, long matches, mission completion, disconnect recovery and full Android feature parity.
+DISCARDED a premature stale-binary UDP run and a multi-threaded Python TLS fixture run; their logs are labelled discarded. Corrected fixture uses exactly one TLS I/O owner per connection; final accepted run has no relay connection error. Earlier host fixture autoplay warnings after scripted quit are expected and are not physical UI results.
+EXPECTED injected RNG/nonblocking failures in standalone socket tests; these are deliberate negative cases.

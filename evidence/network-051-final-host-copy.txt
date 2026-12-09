@@ -1,0 +1,1 @@
+PASS final host executable compiled and linked; initial delivery copy failed because a premature test held the old file open. Both stale test processes stopped. Final copy completed and source/destination SHA256 matched: 813206c4acfcf1ba959fa33fefada3ec790366ed4b161854432a33ae94e2caad. Discarded stale test logs are not acceptance evidence.

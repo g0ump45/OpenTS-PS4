@@ -213,10 +213,6 @@ int NewMenuClass::Display_Game_Select_Menu(char const * section)
 /// could not be built.</returns>
 int NewMenuClass::Display_Menu(char const * section, DynamicVectorClass<int> & options)
 {
-#ifdef OPENTS_PS4
-	// LAN now has a native socket backend; the public relay remains unavailable.
-	options.Add(NSEL_INTERNET);
-#endif
 	GraphicMenu * menu = Do_Graphic_Menu("NewMenu.INI", section);
 
 	if (menu == NULL) {

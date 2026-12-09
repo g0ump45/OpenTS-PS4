@@ -430,6 +430,7 @@ bool AndroidLanProbe::Set_Player(std::string const & name, std::string const & s
 AndroidLanProbe::CampaignMission const * AndroidLanProbe::Campaign_Mission(std::string const & map)
 {
 	for (auto const & mission : CampaignMissions) {
+        if (PROTOCOL == 12 && std::string(mission.Id) != CO_COMMANDERS_MAP && std::string(mission.Id) != CO_COMMANDERS_NOD_MAP) continue;
 		if (map == mission.Id) return &mission;
 	}
 	return nullptr;
@@ -457,7 +458,7 @@ bool AndroidLanProbe::Begin_Campaign_Continuation(std::string const & map, uint3
 	std::vector<std::string> allowed)
 {
 	auto const * current = Campaign_Mission(Map);
-	if (!Launch_Ready() || !current) return false;
+	if (PROTOCOL == 12 || !Launch_Ready() || !current) return false;
 	if (allowed.empty()) allowed.push_back(map);
 	for (auto const & candidate : allowed) {
 		auto const * mission = Campaign_Mission(candidate);

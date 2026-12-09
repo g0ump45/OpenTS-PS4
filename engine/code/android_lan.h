@@ -11,7 +11,12 @@
 // Lobby packets never enter the gameplay event queues.
 class AndroidLanProbe {
 public:
-	static constexpr unsigned char PROTOCOL = 13;
+	#ifdef OPENTS_PS4
+    // Selected before opening a lobby, fixed for that lobby and its match.
+    inline static unsigned char PROTOCOL = 12;
+#else
+    static constexpr unsigned char PROTOCOL = 13;
+#endif
 	static constexpr size_t MAX_SEATS = 8;
 	// Reserved lobby identifiers for campaign missions.
 	static constexpr char CO_COMMANDERS_MAP[] = "coop:scg01ea";

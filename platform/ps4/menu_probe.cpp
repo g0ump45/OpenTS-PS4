@@ -33,7 +33,9 @@ void OTPS4_Frame_Presented(SDL_Window *window) {
             int x=320,y=200;
             if(menus==1) {x=160;y=240;}
             else if(menus==2) {y=std::strncmp(play,"lan-",4)==0?260:std::strcmp(play,"skirmish")==0?347:200;}
-            else if(std::strncmp(play,"lan-",4)==0&&std::strcmp(title,"Local Wi-Fi")==0) {y=std::strcmp(play,"lan-pair-guest")==0?245:200;}
+            else if(std::strncmp(play,"lan-",4)==0&&(std::strcmp(title,"Local Wi-Fi")==0||std::strcmp(title,"Internet Multiplayer")==0)) {y=std::strcmp(play,"lan-pair-guest")==0?245:200;}
+            else if(SDL_getenv("OPENTS_PS4_RELAY_PAIR")&&std::strcmp(title,"Lobby Visibility")==0) {y=195;}
+            else if(SDL_getenv("OPENTS_PS4_RELAY_PAIR")&&std::strcmp(title,"Public Rooms")==0) {return;}
             else if(std::strcmp(title,"New Campaign")==0) {y=100;}
             else if(std::strcmp(title,"Difficulty")==0) {y=195;}
             else if(std::strcmp(title,"Skirmish")==0) {x=217;y=405;}

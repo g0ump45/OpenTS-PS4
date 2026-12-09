@@ -11,6 +11,9 @@
 #include "always.h"
 
 #include "movieskip.h"
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+#include "android_lan.h"
+#endif
 
 #include "_keyboar.h"
 #include "conquer.h"
@@ -222,6 +225,9 @@ namespace MovieSkip
 		if (State.IsActive) {
 			// Finishing naturally counts as readiness, too. Stay in the movie channel
 			// until every peer has finished or voted, rather than starting gameplay early.
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+            if (AndroidLanProbe::PROTOCOL >= 13) {
+#endif
 			Cast_Local_Vote();
 			CDTimerClass<SystemTimerClass> deadline(5 * 60 * TIMER_SECOND);
 			while (!Idle() && deadline > 0 && Is_Network_Game()) Sleep(20);
@@ -229,6 +235,9 @@ namespace MovieSkip
 			CompletedMovie = State.Movie;
 			CompletedInstance = State.Instance;
 			Send_Status(true);
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+            }
+#endif
 			DebugString("Movie skip: movie %08x/%u is over.\n", State.Movie, State.Instance);
 		}
 		State = VoteState();

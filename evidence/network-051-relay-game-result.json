@@ -1,0 +1,14 @@
+{
+  "hostBinarySha256": "813206c4acfcf1ba959fa33fefada3ec790366ed4b161854432a33ae94e2caad",
+  "scenario": "GDI1A.MAP",
+  "protocol": 12,
+  "hostExit": 0,
+  "guestExit": 0,
+  "simulationFrameReached": 180,
+  "matchingStateSamples": 21,
+  "stateSamplesMatch": true,
+  "lastComparedFrame": 160,
+  "physicalPS4": false,
+  "physicalAndroid": false,
+  "peerType": "two full Linux-hosted PS4-platform engines, Orbis API shim, local verified TLS relay"
+}

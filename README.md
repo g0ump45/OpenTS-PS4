@@ -1,22 +1,26 @@
-# Current build: LAN Test 0.5.0
+# Current build: Public Multiplayer Test 0.5.1
+
+Adds Internet rooms, public profiles and an authenticated TLS relay, plus Android 1.4.3 compatibility mode. Install `OpenTS-PS4-0.5.1-public-test.pkg` and launch **OpenTS Online Test 0.5.1**. Existing data and saves are reused. [Connection steps and limitations](docs/NETWORK-051-RELEASE-NOTES.md). Physical PS4-to-Android crossplay remains to be tested; full Android parity is not claimed.
+
+# Earlier build: LAN Test 0.5.0
 
 Adds native nonblocking UDP, enables LAN menus and connects the inherited multiplayer/Co-Commanders paths. Install `OpenTS-PS4-0.5.0-lan-test.pkg` and launch **OpenTS LAN Test 0.5.0**. Existing game files, saves and the fast scaler are retained. [LAN instructions and compatibility limits](docs/NETWORK-050-RELEASE-NOTES.md). This protocol-13 build is not claimed compatible with the public protocol-12 Android APK; Internet relay/profile features remain disabled. Console networking acceptance is pending.
 
-# Current build: Fast Scale Test 0.4.13
+# Earlier build: Fast Scale Test 0.4.13
 
 [Android feature coverage and remaining gaps](docs/ANDROID-PARITY.md): full parity is not yet complete; LAN/public multiplayer are disabled by platform stubs.
 
 Targets the roughly 26 ms/frame composition bottleneck measured on PS4 in 0.4.12. A cached nearest-neighbour scaler replaces SDK scaled blits for the main image and zoom, and only borders are cleared. Install `OpenTS-PS4-0.4.13-fast-scale-test.pkg` and launch **OpenTS Fast Scale Test 0.4.13**. Existing data/saves are reused. [Release notes](docs/VIDEO-0413-RELEASE-NOTES.md). Console performance acceptance remains pending.
 
-# Current build: Frame Rate Test 0.4.12
+# Earlier build: Frame Rate Test 0.4.12
 
 Converts pixels before scaling and removes the extra post-VSYNC pacing delay. Install `OpenTS-PS4-0.4.12-frame-rate-test.pkg` and launch **OpenTS Frame Rate Test 0.4.12**. Existing data/saves are reused. USB logs now include five-second presentation timings for menu and mission comparisons. [Release notes](docs/VIDEO-0412-RELEASE-NOTES.md). PS4 performance acceptance remains pending.
 
-# Current build: Surface Size Test 0.4.11
+# Earlier build: Surface Size Test 0.4.11
 
 Removes the remaining engine renderer-size queries that asserted on PS4 after the surface backend opened. Install `OpenTS-PS4-0.4.11-surface-size-test.pkg` and launch **OpenTS Surface Size Test 0.4.11**. Existing installed data is reused; no download or movies are needed. [Release notes](docs/VIDEO-0411-RELEASE-NOTES.md). Console acceptance remains pending.
 
-# Current build: Surface Menu Test 0.4.10
+# Earlier build: Surface Menu Test 0.4.10
 
 Fixes the SDL viewport assertion after Start game with surface blits and corrected engine readiness checks. Install `OpenTS-PS4-0.4.10-surface-menu-test.pkg` and launch **OpenTS Surface Menu Test 0.4.10**. Existing data is reused; movies and another download are unnecessary. [Release notes](docs/VIDEO-0410-RELEASE-NOTES.md). PS4 acceptance remains pending.
 

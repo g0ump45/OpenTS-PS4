@@ -1,0 +1,64 @@
+{
+  "referenceApkSha256": "7640288cd6b81d1c1f755d99ec1affabfd491d874b34f0759a2bfa77a15d658d",
+  "recoveredSource": "fixes-20261208/before/arm64/code: sparse pre-fix backup, not a complete authenticated APK source tree",
+  "androidProtocol": 12,
+  "androidCoCommanderContent": 8,
+  "ps4DefaultProtocol": 12,
+  "ps4AlternateProtocol": 13,
+  "eventBytes": 46,
+  "globalPacketBytes": 1059,
+  "physicalCrossplayTested": false,
+  "comparison": [
+    {
+      "file": "event.h",
+      "recoveredFilePresent": true,
+      "sameNormalized": true,
+      "recoveredSha256": "a7a330d90a6cb69a9abc0a43e010b25ece9aa800c894bec1d32839cd51acfb4c",
+      "ps4Sha256": "a7a330d90a6cb69a9abc0a43e010b25ece9aa800c894bec1d32839cd51acfb4c"
+    },
+    {
+      "file": "event.cpp",
+      "recoveredFilePresent": true,
+      "sameNormalized": true,
+      "recoveredSha256": "51475a9362ed27dddac4f6044f746529d8ca3db9c67b27f230027c2f81b14682",
+      "ps4Sha256": "51475a9362ed27dddac4f6044f746529d8ca3db9c67b27f230027c2f81b14682"
+    },
+    {
+      "file": "session.h",
+      "recoveredFilePresent": true,
+      "sameNormalized": true,
+      "recoveredSha256": "dec5c16b7f3736155ac7b522cbb01e98f33b69fedc5d89d55dc3ed5f7dfc3481",
+      "ps4Sha256": "dec5c16b7f3736155ac7b522cbb01e98f33b69fedc5d89d55dc3ed5f7dfc3481"
+    },
+    {
+      "file": "co_commanders_routing.h",
+      "recoveredFilePresent": false,
+      "verifiedSame": false
+    },
+    {
+      "file": "co_commanders_selection.h",
+      "recoveredFilePresent": false,
+      "verifiedSame": false
+    },
+    {
+      "file": "co_commanders_production.h",
+      "recoveredFilePresent": false,
+      "verifiedSame": false
+    },
+    {
+      "file": "co_commanders_return.h",
+      "recoveredFilePresent": false,
+      "verifiedSame": false
+    },
+    {
+      "file": "netsocket.h",
+      "recoveredFilePresent": false,
+      "verifiedSame": false
+    },
+    {
+      "file": "android_relay_socket.h",
+      "recoveredFilePresent": false,
+      "verifiedSame": false
+    }
+  ]
+}

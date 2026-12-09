@@ -4,6 +4,7 @@
 #include "net_status.h"
 #include <cstdio>
 #include <cstring>
+#include <mutex>
 namespace ps4net {
 int ErrorNumber(int result) {
     uint32_t raw=static_cast<uint32_t>(result);
@@ -12,15 +13,14 @@ int ErrorNumber(int result) {
     return error?*error:0;
 }
 bool Initialize() {
-    static bool loaded=false;
-    if(!loaded) {
+    static std::once_flag loaded;
+    std::call_once(loaded,[] {
         auto module=sceSysmoduleLoadModuleInternal(ORBIS_SYSMODULE_INTERNAL_NET);
         auto ctlmodule=sceSysmoduleLoadModuleInternal(ORBIS_SYSMODULE_INTERNAL_NETCTL);
         int net=sceNetInit(),ctl=sceNetCtlInit();
         // Setup may already own these services. Do not terminate shared state.
         std::fprintf(stderr,"PS4_NET_INIT module=0x%x ctlmodule=0x%x net=0x%x ctl=0x%x\n",module,ctlmodule,unsigned(net),unsigned(ctl));
-        loaded=true;
-    }
+    });
     return true; // Socket creation is the authoritative availability check.
 }
 static SocketError Translate(int result) {
