@@ -1,8 +1,8 @@
 # Game data, first-run setup, saves and logs
 
-## Current build: Crossplay Test 0.5.5
+## Current build: Cutscene & Menu Timing Test 0.5.6
 
-Launch **OpenTS-PS4 (C&C TS & FS)** after installing the 0.5.5 test package. It detects existing game data and opens the engine directly. Downloads and imports install to **`/data/opents-ps4/data`** on the PS4 internal drive; a USB installation uses **`USB:/opents-ps4/data`**. Keep existing data and saves when updating. Movies are optional. This PS4 build includes the Android 1.4.4 network walking compatibility correction; physical console crossplay acceptance remains required.
+Launch **OpenTS-PS4 (C&C TS & FS)** after installing the 0.5.6 test package. It detects existing game data and opens the engine directly. Downloads and imports install to **`/data/opents-ps4/data`** on the PS4 internal drive; a USB installation uses **`USB:/opents-ps4/data`**. Keep existing data and saves when updating. Movies are optional. This PS4 build includes the Android 1.4.4 network walking compatibility correction; physical console crossplay acceptance remains required.
 
 ## First-run setup
 

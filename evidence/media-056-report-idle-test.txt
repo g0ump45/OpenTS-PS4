@@ -1,0 +1,17 @@
+
+PS4_DESYNC_REPORT_CONTENT_BEGIN source=user/SYNC_H2_1796826320_F905.LOG limit=2097152
+EXISTING_INTERNAL_REPORT frame=905 checked=901
+
+PS4_DESYNC_REPORT_CONTENT_END bytes=47
+PS4_DESYNC_REPORT usb=usb/opents-ps4/exports/desync/SYNC_H2_1796826320_F905.LOG bytes=47 transport=posix
+PS4_DESYNC_RECOVERY found=1 exporting_latest_limit=3
+PS4_DESYNC_REPORT embedding already retained: SYNC_H2_1796826320_F905.LOG
+PS4_DESYNC_REPORT verified copy retained; sync_errno=38 close_errno=0; internal original retained
+PS4_DESYNC_REPORT usb=usb/opents-ps4/exports/desync/SYNC_H2_1796826320_F905.LOG bytes=47 transport=posix
+PS4_DESYNC_RECOVERY found=1 exporting_latest_limit=3
+PS4_DESYNC_REPORT verified USB copy already exists: usb/opents-ps4/exports/desync/SYNC_H2_1796826320_F905.LOG
+PS4_DESYNC_REPORT failed: Invalid desync report path; internal report=user/private.json
+PS4_DESYNC_REPORT failed: Desync report is not a bounded plain file; internal report=user/SYNC_H2_link.LOG
+PS4_DESYNC_REPORT embedding already retained: SYNC_H2_1796826320_F905.LOG
+PS4_DESYNC_REPORT USB export unavailable: No USB drive is visible; internal report=user/SYNC_H2_1796826320_F905.LOG
+PASS reproduced libc++ ENOSYS; POSIX USB export, startup recovery, main-log fallback, original preservation and private/symlink rejection

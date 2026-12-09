@@ -45,6 +45,9 @@
 #include "always.h"
 
 #include "score.h"
+#ifdef OPENTS_PS4_HOST_TEST
+#include "gameplay_probe.h"
+#endif
 #ifdef __ANDROID__
 #include "android_video.h"
 #endif
@@ -1170,6 +1173,12 @@ void ScoreClass::Draw(void)
 	Rect rect2(XPos, YPos, 640, 400);
 
 	VisibleSurface->Blit_From(rect1, *HiddenSurface, rect2);
+#ifdef OPENTS_PS4
+	Video_Present_If_Dirty();
+#ifdef OPENTS_PS4_HOST_TEST
+	PS4_Score_Test_Frame();
+#endif
+#endif
 #ifdef __ANDROID__
 	auto * visible = static_cast<DSurface *>(VisibleSurface);
 	Android_Video_Present(visible->Get_Buffer(), visible->Get_Width(), visible->Get_Height(), visible->Stride());

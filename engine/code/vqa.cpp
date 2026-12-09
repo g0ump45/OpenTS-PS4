@@ -26,6 +26,10 @@
 #include "goptions.h"
 #include "mixfile.h"
 #include "movies.h"
+#ifdef OPENTS_PS4_HOST_TEST
+#include "surface.h"
+#include <cstdlib>
+#endif
 #include "session.h"
 #include "unvqtblc.h"
 #include "vector.h"
@@ -384,6 +388,17 @@ bool VQAClass::Open_And_Load_Buffers(void)
 	Height = vqap->ImageHeight;
 
 	IsOpen = true;
+#ifdef OPENTS_PS4_HOST_TEST
+	if (auto folder=std::getenv("OPENTS_PS4_MOVIE_CHECK")) {
+		if (!std::strpbrk(Filename,"/\\")) {
+			CCFileClass input(Filename);std::string path=std::string(folder)+"/"+Filename;
+			FILE *out=std::fopen(path.c_str(),"wb");
+			if(out&&input.Open()){char bytes[65536];int n;while((n=input.Read(bytes,sizeof(bytes)))>0)std::fwrite(bytes,1,n,out);input.Close();}
+			if(out)std::fclose(out);
+		}
+	}
+#endif
+
 #ifdef OPENTS_PORTMASTER
 	DebugString("VQA %s: opened %dx%d, %d frames at %ld fps%s.\n",
 		Filename, Width, Height, TotalFrames, vqap->Config.DrawRate,
@@ -597,6 +612,18 @@ int VQAClass::Play_VQA(int last_frame_to_play, bool nobreakout)
 
 			// If we actually played a frame update the current frame number.
 			if (errval >= VQAERR_OK) {
+#ifdef OPENTS_PS4_HOST_TEST
+				if(errval==20&&CurrentVQ) if(auto folder=std::getenv("OPENTS_PS4_MOVIE_CHECK")){
+					auto surface=CurrentVQ->DrawSurface;auto rect=CurrentVQ->InitialRect;
+					auto pixels=static_cast<unsigned char *>(surface->Lock());
+					std::string path=std::string(folder)+"/"+Filename+".frame20.rgb565";
+					FILE *out=std::fopen(path.c_str(),"wb");
+					if(out&&pixels)for(int y=0;y<Height;++y)std::fwrite(pixels+(y+rect.Y)*surface->Stride()+rect.X*2,2,Width,out);
+					if(out)std::fclose(out);surface->Unlock();
+					brokeout=true; // Bound host-only movie checks after the captured frame.
+					DebugString("PS4_HOST_MOVIE_CAPTURE %s frame=20 size=%dx%d\n",Filename,Width,Height);
+				}
+#endif
 				CurrentFrame = errval;
 				CurrentFrame++;
 			}

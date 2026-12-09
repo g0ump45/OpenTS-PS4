@@ -32,6 +32,7 @@
 extern "C" {
 #include "../../src/platform.h"
 #include "../../src/logging.h"
+void ot_ps4_clock_diagnostics(void);
 }
 extern bool GameInFocus;
 extern "C" int ot_boot_main(int,char **);
@@ -64,7 +65,10 @@ int main(int argc,char **argv) {
     mkdir(user,0777);
     ot_log_init();
     ot_log_stage("ENGINE_MAIN_ENTERED");
-    fprintf(stderr,"PS4_ENGINE_START 0.5.5 Android 1.4.4 walking compatibility; missing-intro alignment; Android unchanged\n");
+#ifndef OPENTS_PS4_HOST_TEST
+    ot_ps4_clock_diagnostics();
+#endif
+    fprintf(stderr,"PS4_ENGINE_START 0.5.6 wall-clock timing, movie-colour bounds, cached report recovery; Android unchanged\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST

@@ -1,0 +1,1 @@
+PASS build/engine-056/engine.elf: first init_array relocation 0x904ff0 -> ot_log_early 0x20

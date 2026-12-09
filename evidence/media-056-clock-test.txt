@@ -1,0 +1,1 @@
+PASS SDK clock-ID translation; steady clock advanced 105 ms during 100 ms idle, no cursor input

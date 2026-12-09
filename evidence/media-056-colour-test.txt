@@ -1,0 +1,1 @@
+PASS all 65536 movie-colour inputs initialized and in bounds; transparency markers deterministic; ASan/UBSan clean

@@ -1,4 +1,8 @@
-# Current build: Android 1.4.4 Crossplay Test 0.5.5
+# Current build: Cutscene & Menu Timing Test 0.5.6
+
+PS4-native wall-clock timing for responsive idle menus/results, a bounded and initialized movie colour table, and cached desync-report recovery to avoid replaying old logs during the black-screen startup phase. Sampled logo/title/GDI intro frames match an independent decode, and idle-clock, report-cache and framebuffer checks pass. Install `OpenTS-PS4-0.5.6-media-test.pkg`; keep Android 1.4.4 and existing game files unchanged. Physical PS4 acceptance is still required. [Changes, evidence and installation](docs/MEDIA-056-RELEASE-NOTES.md).
+
+# Earlier build: Android 1.4.4 Crossplay Test 0.5.5
 
 Fixes the reproduced first-mission infantry walking discrepancy on PS4 while keeping Android 1.4.4 unchanged. The corrected hosted PS4 engine and unchanged Android APK completed frame 3600 with all 128 shared samples matching through frame 3584. The native PS4 package builds and extracts correctly; physical PS4 acceptance is still required. Install `OpenTS-PS4-0.5.5-crossplay-test.pkg` and retry Co-Commanders GDI Mission 1. Existing game data stays at `/data/opents-ps4/data` or `USB:/opents-ps4/data`; movies remain optional. [Evidence, installation and limits](docs/DESYNC-055-RELEASE-NOTES.md).
 

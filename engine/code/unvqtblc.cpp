@@ -24,7 +24,14 @@ bool Hicolor_Init_Table(int cmode)
 {
 	Hicolor_Clear_Table();
 
+#ifdef OPENTS_PS4
+	// Every 16-bit codebook value must have a deterministic lookup.
+	// High-bit entries are transparency markers, not uninitialized colours.
+	HicolorTable = new unsigned short[65536];
+	for (unsigned i=0; i<65536; ++i) HicolorTable[i]=0x8000;
+#else
 	HicolorTable = new unsigned short[65535 - 1];
+#endif
 	if (HicolorTable != NULL) {
 		return(Hicolor_Set_Color_Mode(cmode));
 	}

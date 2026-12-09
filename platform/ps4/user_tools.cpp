@@ -96,12 +96,25 @@ std::string Report_USB(){
  throw std::runtime_error("No USB drive is visible");
 }
 struct Report_File {int fd=-1;~Report_File(){if(fd>=0)::close(fd);}};
-void Report_To_Main_Log(int input,std::string const &path){
- if(::lseek(input,0,SEEK_SET)<0)return;
+void Report_Record(std::string const &path,struct stat const &info){
+ Report_File mark;mark.fd=::open((path+".embedded").c_str(),O_WRONLY|O_CREAT|O_TRUNC|O_NOFOLLOW,0600);
+ if(mark.fd>=0){char text[96];int n=std::snprintf(text,sizeof(text),"%lld %lld\n",static_cast<long long>(info.st_size),static_cast<long long>(info.st_mtime));::write(mark.fd,text,size_t(n));}
+}
+bool Report_Matches(int source,std::string const &target){
+ Report_File other;other.fd=::open(target.c_str(),O_RDONLY|O_NOFOLLOW);struct stat info{};
+ if(other.fd<0||::fstat(other.fd,&info)||!S_ISREG(info.st_mode)||::lseek(source,0,SEEK_SET)<0)return false;
+ char a[8192],b[8192];size_t total=0;
+ for(;;){auto n=::read(source,a,sizeof(a));if(n<0)return false;if(!n){char tail;return ::read(other.fd,&tail,1)==0;}
+  size_t pos=0;while(pos<size_t(n)){auto m=::read(other.fd,b+pos,size_t(n)-pos);if(m<=0)return false;pos+=size_t(m);}
+  if(std::memcmp(a,b,size_t(n)))return false;total+=size_t(n);if(total>64*1024*1024)return false;
+ }
+}
+bool Report_To_Main_Log(int input,std::string const &path,size_t expected){
+ if(::lseek(input,0,SEEK_SET)<0)return false;
  std::fprintf(stderr,"\nPS4_DESYNC_REPORT_CONTENT_BEGIN source=%s limit=2097152\n",path.c_str());
  char bytes[8192];size_t total=0;
- while(total<2*1024*1024){auto n=::read(input,bytes,std::min(sizeof(bytes),size_t(2*1024*1024-total)));if(n<=0)break;std::fwrite(bytes,1,size_t(n),stderr);total+=size_t(n);}
- std::fprintf(stderr,"\nPS4_DESYNC_REPORT_CONTENT_END bytes=%zu\n",total);std::fflush(stderr);
+ while(total<2*1024*1024){auto n=::read(input,bytes,std::min(sizeof(bytes),size_t(2*1024*1024-total)));if(n<=0)break;if(std::fwrite(bytes,1,size_t(n),stderr)!=size_t(n))return false;total+=size_t(n);}
+ std::fprintf(stderr,"\nPS4_DESYNC_REPORT_CONTENT_END bytes=%zu\n",total);return std::fflush(stderr)==0&&total==std::min(expected,size_t(2*1024*1024));
 }
 }
 void PS4_Export_Sync_Report(std::string const &path) noexcept {
@@ -113,7 +126,17 @@ void PS4_Export_Sync_Report(std::string const &path) noexcept {
   struct stat info{};if(input.fd<0||::fstat(input.fd,&info)||!S_ISREG(info.st_mode)||info.st_size<0||info.st_size>64*1024*1024)
    throw std::runtime_error("Desync report is not a bounded plain file");
   // The user's main log must remain useful even if USB export fails again.
-  Report_To_Main_Log(input.fd,path);
+  try {auto existing=Report_USB()+"/"+name;
+   if(Report_Matches(input.fd,existing)){Report_Record(path,info);last=existing;std::fprintf(stderr,"PS4_DESYNC_REPORT verified USB copy already exists: %s\n",existing.c_str());return;}
+  }catch(std::exception const &){}
+  // Completed archival to USB or the main log is recorded once per source version.
+  auto receipt=path+".embedded";long long saved_size=-1,saved_time=-1;
+  Report_File stamp;stamp.fd=::open(receipt.c_str(),O_RDONLY|O_NOFOLLOW);
+  if(stamp.fd>=0){char text[96]{};auto n=::read(stamp.fd,text,sizeof(text)-1);if(n>0)std::sscanf(text,"%lld %lld",&saved_size,&saved_time);}
+  bool embedded=saved_size==static_cast<long long>(info.st_size)&&saved_time==static_cast<long long>(info.st_mtime);
+  if(!embedded&&Report_To_Main_Log(input.fd,path,size_t(info.st_size))){
+   Report_Record(path,info);
+  } else if(embedded) std::fprintf(stderr,"PS4_DESYNC_REPORT embedding already retained: %s\n",name.c_str());
   try {
    auto target=Report_USB()+"/"+name;Report_File output;output.fd=::open(target.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
    if(output.fd<0){if(errno==EEXIST){std::fprintf(stderr,"PS4_DESYNC_REPORT USB file already exists; internal retained: %s\n",target.c_str());return;}throw std::runtime_error("Cannot create USB report");}
@@ -121,9 +144,12 @@ void PS4_Export_Sync_Report(std::string const &path) noexcept {
    while(ok){auto n=::read(input.fd,bytes,sizeof(bytes));if(n<0){ok=false;break;}if(!n)break;size_t offset=0;
     while(offset<size_t(n)){auto written=::write(output.fd,bytes+offset,size_t(n)-offset);if(written<=0){ok=false;break;}offset+=size_t(written);}total+=size_t(n);
    }
-   ok=ok&&total==uint64_t(info.st_size)&&::fsync(output.fd)==0;
-   if(::close(output.fd))ok=false;output.fd=-1;
-   if(!ok){::unlink(target.c_str());throw std::runtime_error("USB report copy interrupted");}
+   int sync_error=0,close_error=0;
+   if(ok&&::fsync(output.fd))sync_error=errno;
+   if(::close(output.fd))close_error=errno;output.fd=-1;
+   ok=ok&&Report_Matches(input.fd,target);
+   if(!ok){::unlink(target.c_str());throw std::runtime_error("USB report copy failed read-back verification");}
+   if(sync_error||close_error)std::fprintf(stderr,"PS4_DESYNC_REPORT verified copy retained; sync_errno=%d close_errno=%d; internal original retained\n",sync_error,close_error);
    last=target;std::fprintf(stderr,"PS4_DESYNC_REPORT usb=%s bytes=%llu transport=posix\n",target.c_str(),static_cast<unsigned long long>(total));
   }catch(std::exception const &e){std::fprintf(stderr,"PS4_DESYNC_REPORT USB export unavailable: %s; internal report=%s\n",e.what(),path.c_str());}
  }catch(std::exception const &e){std::fprintf(stderr,"PS4_DESYNC_REPORT failed: %s; internal report=%s\n",e.what(),path.c_str());}
