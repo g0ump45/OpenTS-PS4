@@ -1,0 +1,169 @@
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/startup-058-final/usb/opents-ps4/logs/opents-ps4.log
+PS4_STAGE MAIN_LOGGING_READY elapsed_ms=270 step_ms=270
+PS4_STAGE ENGINE_MAIN_ENTERED elapsed_ms=357 step_ms=87
+PS4_ENGINE_START 0.5.8 first-frame startup without historical exports, PS4 branding; Android unchanged
+PS4_STAGE DATA_DETECTION elapsed_ms=516 step_ms=158
+PS4_STAGE GAME_DIRECTORIES elapsed_ms=519 step_ms=3
+[GameDirs] User directory is /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/startup-058-final/user/.
+[GameDirs] Data directory is /tmp/opents-setup-check/real-game-data/.
+[GameDirs] Searching /tmp/opents-setup-check/real-game-data/INI/.
+[GameDirs] Searching /tmp/opents-setup-check/real-game-data/MIX/.
+[GameDirs] Searching /tmp/opents-setup-check/real-game-data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT elapsed_ms=709 step_ms=189
+PS4_STAGE VIDEO_AND_SURFACES elapsed_ms=726 step_ms=16
+INFO: OpenTS display-test 20261205-mp2 SDL=2.0.20 driver=dummy requested=853x480
+INFO: PS4_VIDEO_BACKEND cached-nearest-scaler: no SDL renderer command queue
+INFO: OpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1024x768 initial drawable=1024x768
+INFO: OpenTS requested layout=custom frame=853x480
+INFO: OpenTS display update: window=1024x768 drawable=1024x768 viewport=0,0 1024x768 frame=853x480 dest=0,96 1024x576 flags=0x4
+PS4_STAGE STARTUP_STATUS_VISIBLE elapsed_ms=749 step_ms=23
+PS4_PAD_INIT transport=host-raw-fixture physical=0
+Allocating new surfaces
+CompositeSurface (685x480)
+TileSurface (685x480)
+SidebarSurface (168x480)
+HiddenSurface (853x480)
+AlternateSurface (853x480)
+PS4_SURFACES_READY 853x480
+Calc_Confining_Rect(0,0,640,480)
+PS4_STAGE SDL_AUDIO_INIT elapsed_ms=770 step_ms=20
+PS4_AUDIO_SYSTEM status=0 driver=dummy error=none
+PS4_STAGE REGISTER_CLASSES elapsed_ms=773 step_ms=2
+PS4_AUDIO_OPEN driver=dummy rate=48000 channels=2 format=0x8120 period=1024
+Audio: SDL2 PS4 audio, 48000 Hz, 2 x 1024 frames
+PS4_AUDIO_ENGINE_INIT available=1
+PS4_ENGINE_MAIN_GAME
+PS4_STAGE MAIN_GAME elapsed_ms=780 step_ms=7
+Init Game
+Init Encryption Keys.
+Init_Keys - declarations
+Init_Keys - Load
+Init_Keys - Init fast key
+Bootstrap.....[MIX] registered PATCH.MIX count=4 size=887530 data=58
+ PATCH.MIX[MIX] registered EXPAND01.MIX count=49 size=35603549 data=684
+ EXPAND01.MIX[MIX] registered ECACHE01.MIX count=47 size=2228544 data=16031616
+ ECACHE01.MIX[MIX] registered TIBSUN.MIX count=17 size=75094416 data=300
+ TIBSUN.MIX (android early cache) TIBSUN.MIX cached CACHE.MIX[MIX] registered CACHE.MIX count=26 size=168752 data=404
+ CACHE.MIX[MIX] registered LOCAL.MIX count=317 size=18040816 data=3900
+ LOCAL.MIXWWFontClass: 219 glyphs, 16x16 cell, code page 437 order
+WWFontClass: 255 glyphs, 6x9 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x10 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 8x8 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x11 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 16x16 cell, Windows-1252 order
+ WAYPOINT.PAL done
+ Bootstrap complete
+ ...OK
+Init Mouse
+Init Secondary Mixfiles.....[MIX] registered CONQUER.MIX count=307 size=5696288 data=3780
+ CONQUER.MIX MAPS01.MIX[MIX] registered MAPS01.MIX count=21 size=3667888 data=348
+ MAPS01.MIX[MIX] registered MAPS01.MIX count=21 size=3667888 data=348
+ MAPS02.MIX[MIX] registered MAPS02.MIX count=20 size=3503408 data=332
+ MAPS02.MIX[MIX] registered MAPS02.MIX count=20 size=3503408 data=332
+ MAPS03.MIX[MIX] registered MAPS03.MIX count=18 size=3713824 data=308
+ MAPS03.MIX[MIX] registered MAPS03.MIX count=18 size=3713824 data=308
+[MIX] registered MULTI.MIX count=40 size=12165835 data=490
+ MULTI.MIX[MIX] registered SOUNDS01.MIX count=72 size=989120 data=26861528
+ SOUNDS01.MIX[MIX] registered SOUNDS.MIX count=275 size=3220720 data=3396
+ SOUNDS.MIX[MIX] registered SCORES.MIX count=34 size=75388959 data=418
+ SCORES.MIX SCORES01.MIXMOVIES*.MIX not found; continuing without optional movies
+ ...OK
+Init Campaigns
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Init Heaps
+Init Threads
+Reading Game Settings
+--------- Loading SUN.INI settings ---------------
+GameSpeed = 3
+Difficulty = 1
+ScrollMethod = 0
+ScrollRate = 3
+AutoScroll is ON
+DetailLevel = 2
+SideBar on RIGHT
+Sidebar Text is ON
+Sidebar Sorting is ON
+ActionLines are ON
+ToolTips are ON
+TextBackgroundColor = 12
+AutoSaveInterval = 10800
+Resolution = 853 X 480
+StretchMovies is OFF
+ScaleMode is 2, IntegerScaling is OFF
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+Emulated sound card latency default = 9
+--------- Complete -------------------------------
+Init Anim System
+Playing startup movies.
+[MIX] registered GMENU.MIX count=53 size=3915431 data=646
+INFO: PS4_VIDEO_TIMING fps=0.3 compose_ms=2.44 update_ms=0.01 frames=2 output=1024x768
+Init Color Remap Tables
+Creating TacticalMap
+Init Bulk Data
+RadarClass::One_Time()
+Set_View_Dimensions(0,16,685,464)
+Deleting ZBuffer
+Allocating ZBuffer (685x464)
+Deleting ABuffer
+Allocating ABuffer (685x464)
+MessageListClass::Init(Width: 677)
+MessageListClass::Set_Width(677)
+Set_View_Dimensions(exit)
+Checking available disk space
+GetDiskFreeSpaceEx failed with error code 0 - Success
+Session one time init. UniqueID is 2cd1cf7d
+Reading UI.INI
+UI.INI not found, using the defaults.
+Reading SOUND.INI
+ Loaded SOUND.INI
+ Loaded SOUND01.INI
+Init Rules
+Capture_Mouse()
+Theater 0: TEMPERATE
+Theater 1: SNOW
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Reading THEME.INI
+ Loaded THEME.INI
+ Loaded THEME01.INI
+Init random number
+Seed is 0346842e
+Init Commands
+Game Init Completed.
+Theme::PlaySong(30) - Repeating
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_HOST_MENU_CHECK frames=1 quit queued
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Theme::Stop(0) - Fading
+Release_Mouse()
+PS4_AUDIO_SUMMARY callbacks=504 frames=516096 nonzero=79484 peak=0.018812 invalid=0
+MessageListClass::Init(Width: 632)

@@ -5,6 +5,7 @@
  ******************************************************************************/
 
 #include "always.h"
+#include "port_branding.h"
 
 #include "_alpha.h"
 #include "_deploymentconfig.h"
@@ -217,7 +218,7 @@ int main(int argc, char *argv[])
 		MouseCursor = nullptr;
 		result = game_status == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 	} else {
-		fprintf(stderr, "Unable to initialize OpenTS-A drawing surfaces.\n");
+		fprintf(stderr, "Unable to initialize " OPENTS_PORT_NAME " drawing surfaces.\n");
 		Reset_Surfaces();
 	}
 	SDL_Quit();

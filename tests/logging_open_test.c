@@ -3,8 +3,12 @@
 #include <assert.h>
 #include <fcntl.h>
 #include <stdarg.h>
+#include <stdlib.h>
+#include <string.h>
 int __real_open(const char *,int,...);
 int __wrap_open(const char *path,int flags,...){
+ if(getenv("OPENTS_TEST_FORBID_HISTORY")&&(flags&O_ACCMODE)==O_RDONLY)
+  assert(!strstr(path,"/menu.log")&&!strstr(path,"/boot.log"));
 #ifdef O_SYNC
  assert((flags&O_SYNC)==0 && "per-write USB sync would stall startup");
 #endif

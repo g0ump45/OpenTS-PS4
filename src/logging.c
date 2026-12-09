@@ -16,6 +16,7 @@ static int access_checked;
 
 static int log_fd = -1;
 static char destination[1024];
+static char history_internal[1024], history_folder[1024];
 static int is_directory(const char *path) {
 #if defined(OPENTS_PS4) && !defined(OPENTS_PS4_HOST_TEST)
     /* Avoid the SDK public stat-layout mismatch for directory checks. */
@@ -82,7 +83,7 @@ static void copy_previous(const char *source, const char *folder, const char *na
         if(stamp>=0){int n=snprintf(text,sizeof(text),"%lld\n",(long long)end);write(stamp,text,(size_t)n);close(stamp);}}
 }
 static int try_usb(const char *root, const char *internal) {
-    char folder[1024], source[1024];
+    char folder[1024];
     if (!root || !*root || !is_directory(root)) return 0;
     if (snprintf(folder,sizeof(folder),"%s/opents-ps4",root) >= (int)sizeof(folder)) return 0;
     /* Directory-open success alone does not establish removable media. Require
@@ -104,10 +105,9 @@ static int try_usb(const char *root, const char *internal) {
         log_fd=append_file(destination);
         if(log_fd<0) return 0;
     }
-    snprintf(source,sizeof(source),"%s/menu.log",internal);
-    copy_previous(source,folder,"previous-menu.log");
-    snprintf(source,sizeof(source),"%s/../boot.log",internal);
-    copy_previous(source,folder,"previous-boot.log");
+    /* Keep first-frame startup independent of historical log volume. */
+    snprintf(history_internal,sizeof(history_internal),"%s",internal);
+    snprintf(history_folder,sizeof(history_folder),"%s",folder);
     return 1;
 }
 static void open_log(void) {
@@ -143,6 +143,16 @@ static void open_log(void) {
         access_state.version_reply.carry,access_state.requested,(unsigned)access_state.request_reply.value,access_state.request_reply.carry);
     raw_write(line);
 #endif
+}
+void ot_log_archive_previous(void) {
+    char source[1060];
+    open_log();
+    if(!history_folder[0]){raw_write("PS4_LOG_ARCHIVE USB unavailable; internal logs retained\n");return;}
+    snprintf(source,sizeof(source),"%s/menu.log",history_internal);
+    copy_previous(source,history_folder,"previous-menu.log");
+    snprintf(source,sizeof(source),"%s/../boot.log",history_internal);
+    copy_previous(source,history_folder,"previous-boot.log");
+    ot_log_stage("HISTORICAL_LOG_EXPORT_COMPLETE");
 }
 #if defined(OPENTS_PS4) && !defined(OPENTS_PS4_HOST_TEST)
 /* Plain .init_array entry, linked before engine objects. SDK link.x does not

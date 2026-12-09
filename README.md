@@ -1,4 +1,8 @@
-# Current build: Cutscene & Launch Test 0.5.7
+# Current build: Startup & PS4 Labels Test 0.5.8
+
+Moves historical diagnostic exports out of launch, brings the loading message forward and updates PS4 About/support labels while keeping donation links unchanged. Install `OpenTS-PS4-0.5.8-startup-test.pkg`; keep existing game data, movies, saves and Android unchanged. See [changes and installation](docs/STARTUP-058-RELEASE-NOTES.md). Physical startup timing remains to be confirmed.
+
+# Earlier build: Cutscene & Launch Test 0.5.7
 
 Fixes reproduced cutscene corruption at the PS4's 853-pixel surface width, removes per-write synchronous USB logging during startup, and adds a loading message with timed diagnostics. Install `OpenTS-PS4-0.5.7-media-test.pkg`; keep Android 1.4.4 and existing game files unchanged. See [installation and validation](docs/MEDIA-057-RELEASE-NOTES.md). Physical PS4 testing is still required.
 

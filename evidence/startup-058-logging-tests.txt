@@ -1,0 +1,12 @@
+PASS first frame: no historical log reads or copies; current USB log is live
+PASS explicit recovery preserves internal files and exports their history
+PASS launch 1 : live unbuffered log, no O_SYNC, historical bytes copied once, new bytes preserved
+PASS launch 2 : live unbuffered log, no O_SYNC, historical bytes copied once, new bytes preserved
+PASS launch 3 : live unbuffered log, no O_SYNC, historical bytes copied once, new bytes preserved
+PASS usb0 live stdout/stderr/stage writes; append and previous log preservation
+PASS usb1 live stdout/stderr/stage writes; append and previous log preservation
+PASS internal live stdout/stderr/stage writes; append and previous log preservation
+PASS access_first live logs and measured access status
+PASS root_fallback live logs and measured access status
+PASS unprepared_root live logs and measured access status
+PASS probe_anchor live logs and measured access status

@@ -1,4 +1,8 @@
 #include "always.h"
+#include "port_branding.h"
+#ifdef OPENTS_PS4
+#include "../../src/logging.h"
+#endif
 
 #if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
 #ifdef __ANDROID__
@@ -1734,7 +1738,7 @@ void Show_About_Link(Menu & menu, char const * title, char const * url)
 void Support(Menu & menu)
 {
 	for (;;) {
-		int const result = menu.Show("Support OpenTS-A", {
+		int const result = menu.Show("Support " OPENTS_PORT_NAME, {
 			{1, "Ko-fi", 170, 285, 300},
 			{2, "GitHub Sponsors", 170, 335, 300},
 			{3, "Back", 170, 390, 300}}, {
@@ -1759,14 +1763,15 @@ void PS4_Tools(Menu &menu){
         int action=menu.Show("PS4 Files and Updates",{{1,"Back up saves to USB",110,150,420,!ScenarioActive},
             {2,"Manage game files",110,200,420,!ScenarioActive},
             {3,"Updates from USB",110,250,420},{4,"Last exported file",110,300,420},
-            {5,"Back",220,395,200}}, {"Game data: /data/opents-ps4/data", "Settings and saves: /data/opents-ps4/user"});
+            {6,"Recover diagnostic logs",110,345,420},{5,"Back",220,395,200}}, {"Game data: /data/opents-ps4/data", "Settings and saves: /data/opents-ps4/user"});
         try{
             if(action==1){auto path=PS4_Backup_Saves();menu.Show("Save backup",{{1,"Back",220,395,200}},{"Original saves were kept. Backup:",path});}
             else if(action==2){if(menu.Confirm("Open game-file setup?","The app will close. Reopen it to install/import files.")){PS4_Request_Setup();SDL_Event quit{};quit.type=SDL_QUIT;SDL_PushEvent(&quit);return;}}
-            else if(action==3){auto files=PS4_USB_Updates();std::vector<std::string> lines{"Installed: 0.5.2 (private test)","Close this app. Use GoldHEN Package Installer.","Copy a newer private OpenTS PKG to the USB root.","Only package headers are checked here."};
+            else if(action==3){auto files=PS4_USB_Updates();std::vector<std::string> lines{"Installed: 0.5.8 (private test)","Close this app. Use GoldHEN Package Installer.","Copy a newer private OpenTS PKG to the USB root.","Only package headers are checked here."};
                 for(size_t i=0;i<std::min(files.size(),size_t(5));++i)lines.push_back(files[i]);
                 if(files.empty())lines.push_back("No OpenTS PKG found on USB.");menu.Show("PS4 Updates",{{1,"Back",220,395,200}},lines);}
             else if(action==4){auto path=PS4_Last_Export();menu.Show("Export location",{{1,"Back",220,395,200}},{path.empty()?"No file exported during this session.":path,"Room codes and chat reports copy to USB when visible.","Public profile keys are excluded from save backups."});}
+            else if(action==6){ot_log_archive_previous();PS4_Recover_Sync_Reports();menu.Message("Diagnostic logs","Recovery finished. Internal files were kept.");}
             else return;
         }catch(std::exception const &e){menu.Message("Files and Updates",e.what());}
     }
@@ -1775,17 +1780,21 @@ void PS4_Tools(Menu &menu){
 void About(Menu & menu)
 {
 	for (;;) {
-		int const result = menu.Show("About OpenTS-A", {
+		int const result = menu.Show("About " OPENTS_PORT_NAME, {
 			#ifdef OPENTS_PS4
             {4,"PS4 Files and Updates",170,245,300},
 #endif
-			{1, "Support Development", 170, 290, 300},
+			#ifdef OPENTS_PS4
+            {1, "Support OpenTS-PS4", 170, 290, 300},
+#else
+            {1, "Support Development", 170, 290, 300},
+#endif
 			{2, "OpenTS Project", 170, 335, 300},
 			{3, "Back", 170, 390, 300}}, {
 #ifdef __ANDROID__
 			"Android port by GEARS0FUMP45.",
 #else
-			"OpenTS-A handheld port by GEARS0FUMP45.",
+			OPENTS_PORT_CREDIT,
 #endif
 			"Based on OpenTS by the OpenTS developers.",
 			"Tiberian Sun was created by Westwood Studios",
@@ -1905,9 +1914,9 @@ void Controls(Menu & menu)
 			{40, Toggle("Edge Scroll", Options.AutoScroll), 325, 316, 205},
 #endif
 #ifdef OPENTS_PORTMASTER
-			{9, "About OpenTS-A", 110, 354, 205}, {41, "Display", 325, 354, 205},
+			{9, "About " OPENTS_PORT_NAME, 110, 354, 205}, {41, "Display", 325, 354, 205},
 #else
-			{9, "About OpenTS-A", 210, 354, 220},
+			{9, "About " OPENTS_PORT_NAME, 210, 354, 220},
 #endif
 			{6, "Sound", 110, 395, 125, AudioEngine.Is_Available()}, {7, "Keyboard", 255, 395, 125}, {8, "Options Menu", 400, 395, 130}});
 		int const result = menu.Show("Game Controls", choices);
@@ -2349,7 +2358,7 @@ int PortMaster_Game_Options()
 		std::vector<Choice> choices = {{1, "Game Controls", 195, 86, 250},
 			{2, "Restate Briefing", 195, 132, 250, Session.Type == GAME_NORMAL},
 			{3, "Load Game", 195, 178, 250, present}, {4, "Save Game", 195, 224, 250, solo || SaveManager.Is_Multiplayer_Saving_Allowed()},
-			{5, "Delete Game", 195, 270, 250, present}, {6, "Abort Mission", 195, 316, 250}, {8, "About OpenTS-A", 195, 354, 250}, {7, "Resume Mission", 195, 390, 250}};
+			{5, "Delete Game", 195, 270, 250, present}, {6, "Abort Mission", 195, 316, 250}, {8, "About " OPENTS_PORT_NAME, 195, 354, 250}, {7, "Resume Mission", 195, 390, 250}};
 		if (!solo) choices.erase(std::remove_if(choices.begin(), choices.end(), [](Choice const & c) { return c.ID == 2 || c.ID == 5; }), choices.end());
 		if (networkMatch) choices.insert(choices.begin() + 1, {9, "Chat", 0, 0, 0});
 		for (size_t i = 0; i < choices.size(); ++i) {

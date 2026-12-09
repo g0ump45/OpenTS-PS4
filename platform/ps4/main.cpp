@@ -55,7 +55,7 @@ static bool OpenSurfaces() {
     LogicalSurface=HiddenSurface;DepthBuffer=new ZBuffer(TacticalRect);
     DepthBuffer->Set_Scroll(ZBUFFER_MAX);AlphaBuffer=new ABuffer(TacticalRect);return true;
 }
-static void Show_Startup_Status() {
+void PS4_Show_Startup_Status() {
     SDL_Window *window=SDL_GetWindowFromID(1);
     SDL_Surface *target=window?SDL_GetWindowSurface(window):nullptr;
     SDL_Surface *image=SDL_CreateRGBSurfaceWithFormat(0,640,480,32,SDL_PIXELFORMAT_ARGB8888);
@@ -81,7 +81,7 @@ int main(int argc,char **argv) {
 #ifndef OPENTS_PS4_HOST_TEST
     ot_ps4_clock_diagnostics();
 #endif
-    fprintf(stderr,"PS4_ENGINE_START 0.5.7 odd-width movie pitch, immediate USB writes without per-write sync; Android unchanged\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.5.8 first-frame startup without historical exports, PS4 branding; Android unchanged\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
@@ -106,7 +106,6 @@ int main(int argc,char **argv) {
     char *engineargs[]={argv[0],dataarg.data(),userarg.data()};
     ot_log_stage("GAME_DIRECTORIES");
     if(!Parse_Command_Line(3,engineargs)||!Apply_Game_Directories()) return EXIT_FAILURE;
-    PS4_Recover_Sync_Reports();
     // Resource fallbacks in the inherited engine also use relative file names.
     if(chdir(data)) {fprintf(stderr,"PS4_DATA_CHDIR_FAILED\n");return EXIT_FAILURE;}
     Android_Init_Language();
@@ -118,17 +117,16 @@ int main(int argc,char **argv) {
 #ifndef OPENTS_PS4_HOST_TEST
     SDL_setenv("SDL_AUDIODRIVER","ps4",0);
 #endif
-    ot_log_stage("SDL_AUDIO_INIT");
-    int audio_system=SDL_InitSubSystem(SDL_INIT_AUDIO);
-    fprintf(stderr,"PS4_AUDIO_SYSTEM status=%d driver=%s error=%s\n",audio_system,
-        SDL_GetCurrentAudioDriver()?SDL_GetCurrentAudioDriver():"none",audio_system?SDL_GetError():"none");
     int result=EXIT_FAILURE;
     ot_log_stage("VIDEO_AND_SURFACES");
     if(Video_Init({},0,0,60)&&OpenSurfaces()) {
         fprintf(stderr,"PS4_SURFACES_READY %dx%d\n",VideoModeWidth,VideoModeHeight);
-        Show_Startup_Status();
         KeyboardClass keyboard;WWMouseClass mouse(nullptr);Keyboard=&keyboard;MouseCursor=&mouse;
         keyboard.Set_Mouse_Position(VideoModeWidth/2,VideoModeHeight/2);GameInFocus=true;
+        ot_log_stage("SDL_AUDIO_INIT");
+        int audio_system=SDL_InitSubSystem(SDL_INIT_AUDIO);
+        fprintf(stderr,"PS4_AUDIO_SYSTEM status=%d driver=%s error=%s\n",audio_system,
+            SDL_GetCurrentAudioDriver()?SDL_GetCurrentAudioDriver():"none",audio_system?SDL_GetError():"none");
         ot_log_stage("REGISTER_CLASSES");
         RegisterClasses();
         fprintf(stderr,"PS4_AUDIO_ENGINE_INIT available=%d\n",AudioEngine.Init());

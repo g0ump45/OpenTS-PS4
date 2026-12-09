@@ -1,0 +1,16 @@
+{
+  "nativeLabelsAndLinksPresent": [
+    "About OpenTS-PS4",
+    "Support OpenTS-PS4",
+    "OpenTS-PS4 port by GEARS0FUMP45.",
+    "https://ko-fi.com/gears0fump45",
+    "https://github.com/sponsors/g0ump45"
+  ],
+  "oldUiLabelsAbsent": [
+    "About OpenTS-A",
+    "Support OpenTS-A",
+    "OpenTS-A handheld port by GEARS0FUMP45."
+  ],
+  "donationHeaderUnchanged": true,
+  "downloadAndRelayEndpointsUnchanged": true
+}

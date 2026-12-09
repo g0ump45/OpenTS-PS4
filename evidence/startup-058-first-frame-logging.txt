@@ -1,0 +1,2 @@
+PASS first frame: no historical log reads or copies; current USB log is live
+PASS explicit recovery preserves internal files and exports their history

@@ -5,6 +5,7 @@
  ******************************************************************************/
 
 #include "always.h"
+#include "port_branding.h"
 #include "video.h"
 
 #include "_keyboar.h"
@@ -113,7 +114,7 @@ bool Video_Init(NativeWindow const &, int, int, int refreshrate)
 	FrameHeight = setting.Mode == PortMasterDisplayMode::Custom ? setting.Height : 480;
 	char const * layouts[] = {"auto", "safe", "native", "custom"};
 	Presenter.requested_layout = layouts[static_cast<int>(setting.Mode)];
-	if (PortMaster_OpenVideo(&Presenter, "OpenTS-A", FrameWidth, FrameHeight) != 0) {
+	if (PortMaster_OpenVideo(&Presenter, OPENTS_PORT_NAME, FrameWidth, FrameHeight) != 0) {
 		DebugString("SDL video initialization failed: %s\n", SDL_GetError());
 		return false;
 	}
@@ -130,6 +131,10 @@ bool Video_Init(NativeWindow const &, int, int, int refreshrate)
 	height = Presenter.output_height;
 	Video_On_Resize(width, height);
 	Video_Set_Refresh_Rate(refreshrate);
+#ifdef OPENTS_PS4
+	extern void PS4_Show_Startup_Status();
+	PS4_Show_Startup_Status();
+#endif
 	PortMaster_Open_Input();
 	return true;
 }
