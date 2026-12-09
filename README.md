@@ -1,4 +1,8 @@
-# Current build: Desync Report Recovery 0.5.4
+# Current build: Android 1.4.4 Crossplay Test 0.5.5
+
+Fixes the reproduced first-mission infantry walking discrepancy on PS4 while keeping Android 1.4.4 unchanged. The corrected hosted PS4 engine and unchanged Android APK completed frame 3600 with all 128 shared samples matching through frame 3584. The native PS4 package builds and extracts correctly; physical PS4 acceptance is still required. Install `OpenTS-PS4-0.5.5-crossplay-test.pkg` and retry Co-Commanders GDI Mission 1. Existing game data stays at `/data/opents-ps4/data` or `USB:/opents-ps4/data`; movies remain optional. [Evidence, installation and limits](docs/DESYNC-055-RELEASE-NOTES.md).
+
+# Earlier build: Desync Report Recovery 0.5.4
 
 Repairs the console-confirmed unsupported filesystem operation that prevented detailed desync reports reaching USB. At startup, recovers up to three existing internal reports to USB and embeds their contents in the main log. Install `OpenTS-PS4-0.5.4-recovery-test.pkg`, keep USB inserted, open to the menu, then close and collect the logs; no new match is needed just to retrieve the existing frame-905 report. The Android/PS4 desync remains under investigation. Android is unchanged. [Evidence, recovery steps and limits](docs/DESYNC-054-RELEASE-NOTES.md).
 

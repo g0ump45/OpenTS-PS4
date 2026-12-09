@@ -1,0 +1,1400 @@
+TS Sync
+
+Version zzz
+Internal Version 0.2.0
+Release Build: unknown on unknown - unknown
+Local house: H2 Computer
+Session identity: (lobby) scenario=GDI1A.MAP seed=0001e240 players=2
+Seed: 0001e240
+Session type: 3
+FPU control word: 0
+CPU vendor: 
+Frames: 905
+Average FPS: 17
+Max MaxAhead: 6
+Latency setting: 1
+Game speed setting: 2
+FrameSendRate: 1
+
+----- Frame checksum ring (newest first) -----
+Frame 905 slot 137 d2a77133
+Frame 904 slot 136 3a3560dc
+Frame 903 slot 135 06e91034
+Frame 902 slot 134 6cb07542
+Frame 901 slot 133 b4abd0fd
+Frame 900 slot 132 c6b46855
+Frame 899 slot 131 df7a9bea
+Frame 898 slot 130 4ee5a00e
+Frame 897 slot 129 4a1ee9b0
+Frame 896 slot 128 36a8146b
+Frame 895 slot 127 e5dde292
+Frame 894 slot 126 1d46f62a
+Frame 893 slot 125 e73ca98b
+Frame 892 slot 124 e217359b
+Frame 891 slot 123 104a36dd
+Frame 890 slot 122 f85644c2
+Frame 889 slot 121 a3f3a49b
+Frame 888 slot 120 236fae42
+Frame 887 slot 119 126fe253
+Frame 886 slot 118 5b31ee57
+Frame 885 slot 117 0d5fc857
+Frame 884 slot 116 124f8b5e
+Frame 883 slot 115 9ec43d15
+Frame 882 slot 114 10bfb4b7
+Frame 881 slot 113 16aab5c2
+Frame 880 slot 112 48080da1
+Frame 879 slot 111 2a8cf0c7
+Frame 878 slot 110 a2beb817
+Frame 877 slot 109 eea071d2
+Frame 876 slot 108 06056149
+Frame 875 slot 107 404d96ce
+Frame 874 slot 106 09b9ae62
+Frame 873 slot 105 682f93bf
+Frame 872 slot 104 2bb44e2e
+Frame 871 slot 103 328a489d
+Frame 870 slot 102 9be18ef4
+Frame 869 slot 101 7de70340
+Frame 868 slot 100 b6b89cc5
+Frame 867 slot  99 131b11e4
+Frame 866 slot  98 77a3788d
+Frame 865 slot  97 352c4da0
+Frame 864 slot  96 f67889ff
+Frame 863 slot  95 2001d499
+Frame 862 slot  94 0ffaf751
+Frame 861 slot  93 c9f28dd4
+Frame 860 slot  92 6b65b025
+Frame 859 slot  91 8d2b7f4f
+Frame 858 slot  90 e1327920
+Frame 857 slot  89 aecd4958
+Frame 856 slot  88 cdc2e765
+Frame 855 slot  87 90cb7222
+Frame 854 slot  86 5ece28aa
+Frame 853 slot  85 00d9a98e
+Frame 852 slot  84 146680b7
+Frame 851 slot  83 37e00289
+Frame 850 slot  82 bebb6b5c
+Frame 849 slot  81 cca9817a
+Frame 848 slot  80 287d7241
+Frame 847 slot  79 7ec015e6
+Frame 846 slot  78 500ef1fc
+Frame 845 slot  77 938b4554
+Frame 844 slot  76 e70b0b04
+Frame 843 slot  75 8d25f504
+Frame 842 slot  74 e7146575
+Frame 841 slot  73 fe00a759
+Frame 840 slot  72 a009d71b
+Frame 839 slot  71 c0a12dde
+Frame 838 slot  70 22f1dbbf
+Frame 837 slot  69 ac095ae8
+Frame 836 slot  68 cbd939b7
+Frame 835 slot  67 4745aea2
+Frame 834 slot  66 d35b5e3f
+Frame 833 slot  65 43681258
+Frame 832 slot  64 5027ba9d
+Frame 831 slot  63 cbd290ef
+Frame 830 slot  62 d56bdd2d
+Frame 829 slot  61 e61c8d32
+Frame 828 slot  60 806ee0a7
+Frame 827 slot  59 7c7ef61d
+Frame 826 slot  58 ac390984
+Frame 825 slot  57 e73a1401
+Frame 824 slot  56 d09cb3ee
+Frame 823 slot  55 9f330232
+Frame 822 slot  54 d71d3110
+Frame 821 slot  53 fafbafaf
+Frame 820 slot  52 9ccea183
+Frame 819 slot  51 d5c60756
+Frame 818 slot  50 8238f0e7
+Frame 817 slot  49 fd6e8697
+Frame 816 slot  48 2fc9ed1e
+Frame 815 slot  47 455e492a
+Frame 814 slot  46 6502bece
+Frame 813 slot  45 e863b727
+Frame 812 slot  44 f9b6af93
+Frame 811 slot  43 2a40cfee
+Frame 810 slot  42 2e5677c0
+Frame 809 slot  41 cd9decf1
+Frame 808 slot  40 d15bbee2
+Frame 807 slot  39 6d49a24e
+Frame 806 slot  38 0ac67145
+Frame 805 slot  37 d800b1bd
+Frame 804 slot  36 ae3e5ae2
+Frame 803 slot  35 fe7563da
+Frame 802 slot  34 bc87e073
+Frame 801 slot  33 b7c12595
+Frame 800 slot  32 e8382eaf
+Frame 799 slot  31 ed62df43
+Frame 798 slot  30 4db7df71
+Frame 797 slot  29 3f6f79b0
+Frame 796 slot  28 8b3e1ac1
+Frame 795 slot  27 f0531a28
+Frame 794 slot  26 3acfdfe1
+Frame 793 slot  25 9e298e08
+Frame 792 slot  24 85c8b0ef
+Frame 791 slot  23 1d5f4ac4
+Frame 790 slot  22 3c26bd58
+Frame 789 slot  21 be68b966
+Frame 788 slot  20 6486c1e0
+Frame 787 slot  19 32d4272b
+Frame 786 slot  18 347be81d
+Frame 785 slot  17 a18ecd00
+Frame 784 slot  16 7f29892f
+Frame 783 slot  15 963f77b5
+Frame 782 slot  14 0c956844
+Frame 781 slot  13 454b3584
+Frame 780 slot  12 be5ea92b
+Frame 779 slot  11 4f408756
+Frame 778 slot  10 03623f4f
+Frame 777 slot   9 a2e15af7
+Frame 776 slot   8 74cabdaf
+Frame 775 slot   7 010c998d
+Frame 774 slot   6 a4114e10
+Frame 773 slot   5 d667eb64
+Frame 772 slot   4 71d1ef7c
+Frame 771 slot   3 1bb2412b
+Frame 770 slot   2 6b30427e
+Frame 769 slot   1 39769dfb
+Frame 768 slot   0 c1d731c5
+Frame 767 slot 255 0519e98b
+Frame 766 slot 254 37a5ca1e
+Frame 765 slot 253 2a77066b
+Frame 764 slot 252 777ee218
+Frame 763 slot 251 58ef8c6d
+Frame 762 slot 250 680b4cdf
+Frame 761 slot 249 a767de8b
+Frame 760 slot 248 393b5a56
+Frame 759 slot 247 42edca71
+Frame 758 slot 246 6cbdf534
+Frame 757 slot 245 37991cce
+Frame 756 slot 244 e9a98823
+Frame 755 slot 243 68a7fb98
+Frame 754 slot 242 e50dc4ee
+Frame 753 slot 241 ba36d02c
+Frame 752 slot 240 10850465
+Frame 751 slot 239 543b4943
+Frame 750 slot 238 00e55e47
+Frame 749 slot 237 0d84c07c
+Frame 748 slot 236 8a76a06c
+Frame 747 slot 235 9b520bfd
+Frame 746 slot 234 e9805391
+Frame 745 slot 233 4da8f49c
+Frame 744 slot 232 41413ea5
+Frame 743 slot 231 81e934c5
+Frame 742 slot 230 ebd2353b
+Frame 741 slot 229 3535055a
+Frame 740 slot 228 35083c24
+Frame 739 slot 227 b6ed9353
+Frame 738 slot 226 bdfb4067
+Frame 737 slot 225 239b8093
+Frame 736 slot 224 6ddf1486
+Frame 735 slot 223 ce4080ed
+Frame 734 slot 222 cd57a773
+Frame 733 slot 221 5a6b514e
+Frame 732 slot 220 7479fbea
+Frame 731 slot 219 74d75f62
+Frame 730 slot 218 75b80419
+Frame 729 slot 217 f4d450fe
+Frame 728 slot 216 29ad6a02
+Frame 727 slot 215 b4db83ec
+Frame 726 slot 214 d26115c4
+Frame 725 slot 213 54f42e9d
+Frame 724 slot 212 47404f8b
+Frame 723 slot 211 27fc5da5
+Frame 722 slot 210 9f7d211f
+Frame 721 slot 209 52a84268
+Frame 720 slot 208 d13777da
+Frame 719 slot 207 9c2a5de4
+Frame 718 slot 206 6edcf631
+Frame 717 slot 205 6bf9865b
+Frame 716 slot 204 6be488db
+Frame 715 slot 203 2c71766c
+Frame 714 slot 202 ac1692a1
+Frame 713 slot 201 f6649ad1
+Frame 712 slot 200 aade6263
+Frame 711 slot 199 50fcd074
+Frame 710 slot 198 f34c8c97
+Frame 709 slot 197 93674b90
+Frame 708 slot 196 b44f4d4c
+Frame 707 slot 195 b166f38a
+Frame 706 slot 194 31f1f8d0
+Frame 705 slot 193 d6773362
+Frame 704 slot 192 5566d748
+Frame 703 slot 191 7abd6b83
+Frame 702 slot 190 39c090e6
+Frame 701 slot 189 5edd81d1
+Frame 700 slot 188 1bac3430
+Frame 699 slot 187 577e12c5
+Frame 698 slot 186 d1203865
+Frame 697 slot 185 363f9b10
+Frame 696 slot 184 70098fad
+Frame 695 slot 183 0f1b26c1
+Frame 694 slot 182 a91c440c
+Frame 693 slot 181 91edb961
+Frame 692 slot 180 efb1635c
+Frame 691 slot 179 aefc49ed
+Frame 690 slot 178 b030d95b
+Frame 689 slot 177 39fab647
+Frame 688 slot 176 a3d5a697
+Frame 687 slot 175 6f0ef79f
+Frame 686 slot 174 1203af18
+Frame 685 slot 173 94eba939
+Frame 684 slot 172 470dce74
+Frame 683 slot 171 40779e87
+Frame 682 slot 170 bfc22765
+Frame 681 slot 169 ab214ebf
+Frame 680 slot 168 c1d723f2
+Frame 679 slot 167 4d50f574
+Frame 678 slot 166 d243a38c
+Frame 677 slot 165 43fbd80a
+Frame 676 slot 164 6d2b51d2
+Frame 675 slot 163 14969857
+Frame 674 slot 162 bd058fe8
+Frame 673 slot 161 ce729f3a
+Frame 672 slot 160 f6f353ac
+Frame 671 slot 159 c87461e8
+Frame 670 slot 158 14ee2e8b
+Frame 669 slot 157 51ecc762
+Frame 668 slot 156 88accae6
+Frame 667 slot 155 fcc1c663
+Frame 666 slot 154 48f30c56
+Frame 665 slot 153 54cebb57
+Frame 664 slot 152 1a65449b
+Frame 663 slot 151 801dba7c
+Frame 662 slot 150 ca902365
+Frame 661 slot 149 e90c2030
+Frame 660 slot 148 a55c33e8
+Frame 659 slot 147 e1c90e97
+Frame 658 slot 146 83915232
+Frame 657 slot 145 abec99fe
+Frame 656 slot 144 1f9f43ec
+Frame 655 slot 143 5d3d1011
+Frame 654 slot 142 f3d58b6b
+Frame 653 slot 141 3a3a2b88
+Frame 652 slot 140 de6e7833
+Frame 651 slot 139 827b32f9
+Frame 650 slot 138 16b45cfc
+
+----- Houses -----
+1: Host      IsHuman:1  Color:Gold         ID:0   HouseType:GDI
+2: Guest     IsHuman:1  Color:Gold         ID:1   HouseType:GDI
+Computer     IsHuman:1  Color:Gold         ID:2   HouseType:GDI
+Computer     IsHuman:0  Color:DarkRed      ID:3   HouseType:Nod
+Computer     IsHuman:0  Color:Grey         ID:4   HouseType:Neutral
+Computer     IsHuman:0  Color:Grey         ID:5   HouseType:Special
+Computer     IsHuman:0  Color:Gold         ID:6   HouseType:GDI2
+Computer     IsHuman:0  Color:Grey         ID:7   HouseType:Neutral2
+Computer     IsHuman:0  Color:DarkRed      ID:8   HouseType:Nod2
+
+-------------------- GDI Infantry -------------------
+
+-------------------- GDI Infantry -------------------
+
+-------------------- GDI Infantry -------------------
+COORD: 12480, 15680,  624  Facing:191  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 13504, 15808,  624  Facing:156  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed: 256  NavCom:Cell(4128814)
+COORD: 13376, 16064,  624  Facing:156  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed: 256  NavCom:Cell(4128814)
+COORD: 13580, 16096,  624  Facing:156  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed: 256  NavCom:Cell(4128814)
+COORD: 13632, 17856,  624  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 13632, 18112,  624  Facing:192  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 12769, 16512,  719  Facing:128  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 12767, 16768,  717  Facing:128  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 12721, 17024,  669  Facing:128  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:Cell(4194354)
+COORD: 14371, 16256,  786  Facing:128  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 14366, 16512,  779  Facing:115  Mission: 2  Type:0(E1)          Tgt:Infantry(0)      Speed:   0  NavCom:None(0)
+
+-------------------- Nod Infantry -------------------
+COORD: 16448, 22464,  208  Facing: 96  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 16576, 22336,  208  Facing:  0  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 18880, 19648,  208  Facing:192  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 18752, 19648,  208  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 17344, 17088,  624  Facing:192  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 15040, 20800,  702  Facing:  0  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 16064, 12864,  624  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 13632, 24000,  520  Facing:192  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 13760, 23872,  520  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 17600, 21312,  208  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 17472, 21696,  208  Facing:192  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 17344, 13248,  624  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 17216, 13504,  624  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 16320, 17344,  624  Facing:192  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+
+-------------------- Neutral Infantry -------------------
+COORD: 16704, 17344,  624  Facing:128  Mission: 5  Type:7(CIV1)        Tgt:None(0)          Speed:   0  NavCom:None(0)
+
+-------------------- Special Infantry -------------------
+
+-------------------- GDI2 Infantry -------------------
+
+-------------------- Neutral2 Infantry -------------------
+
+-------------------- Nod2 Infantry -------------------
+COORD: 21568, 13248,  624  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+COORD: 21824, 13504,  624  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+
+-------------------- GDI Units -------------------
+
+-------------------- GDI Units -------------------
+
+-------------------- GDI Units -------------------
+
+-------------------- Nod Units -------------------
+COORD: 14208,  8576,  624  Facing:160  Facing2:160  Mission: 5  Type:24(BGGY)       Tgt:None(0)          NavCom:None(0)          TrkNum: -1 TrkInd: -1 SpdAc:0
+COORD: 18560, 15488,  208  Facing:128  Facing2:128  Mission: 5  Type:24(BGGY)       Tgt:None(0)          NavCom:None(0)          TrkNum: -1 TrkInd: -1 SpdAc:0
+COORD: 17280, 21120,  208  Facing: 32  Facing2: 32  Mission: 5  Type:24(BGGY)       Tgt:None(0)          NavCom:None(0)          TrkNum: -1 TrkInd: -1 SpdAc:0
+
+-------------------- Neutral Units -------------------
+
+-------------------- Special Units -------------------
+
+-------------------- GDI2 Units -------------------
+
+-------------------- Neutral2 Units -------------------
+
+-------------------- Nod2 Units -------------------
+
+-------------------- GDI Buildings -------------------
+
+-------------------- GDI Buildings -------------------
+
+-------------------- GDI Buildings -------------------
+COORD: 11136, 15744,  624  Facing: 64  Mission: 5  Type:5(GACTWR)      Tgt:340f858c
+COORD:  7296, 15232,  728  Facing:  0  Mission: 5  Type:12(GACNST)     Tgt:340f8591
+COORD: 10368, 17536,  624  Facing:  0  Mission: 5  Type:0(GAPOWR)      Tgt:340f8598
+COORD:  9344, 17024,  728  Facing:  0  Mission: 5  Type:0(GAPOWR)      Tgt:340f859f
+COORD: 11136, 16000,  624  Facing:  0  Mission: 5  Type:22(GAGATE_B)   Tgt:340f85a6
+COORD: 11136, 16768,  624  Facing: 64  Mission: 5  Type:5(GACTWR)      Tgt:340f85a7
+COORD: 10880, 17024,  624  Facing: 64  Mission: 5  Type:66(GASPOT)     Tgt:340f85b7
+COORD: 10880, 15232,  624  Facing: 64  Mission: 5  Type:66(GASPOT)     Tgt:340f85ba
+COORD:  8832, 19072, 1040  Facing:  0  Mission: 5  Type:70(INGALITE)   Tgt:340f85bd
+COORD:  8832, 14464,  624  Facing:  0  Mission: 5  Type:35(INBLULMP)   Tgt:340f85bf
+COORD:  8576, 13440,  624  Facing:  0  Mission: 5  Type:77(GARADR)     Tgt:340f85ce
+COORD: 10112, 16768,  624  Facing:  0  Mission: 5  Type:0(GAPOWR)      Tgt:340f85d1
+
+-------------------- Nod Buildings -------------------
+COORD: 13952,  6528,  624  Facing:  0  Mission: 5  Type:14(NAPOWR)     Tgt:340f85c0
+COORD: 13184,  7040,  624  Facing:  0  Mission: 5  Type:16(NAHAND)     Tgt:340f85c3
+
+-------------------- Neutral Buildings -------------------
+COORD: 13696, 12160,  624  Facing:  0  Mission: 5  Type:19(CABHUT)     Tgt:340f8588
+COORD: 16768, 12928,  624  Facing:  0  Mission: 5  Type:19(CABHUT)     Tgt:340f8589
+COORD: 21632, 13952,  624  Facing:  0  Mission: 5  Type:19(CABHUT)     Tgt:340f858a
+COORD: 14720,  8576,  624  Facing:  0  Mission: 5  Type:19(CABHUT)     Tgt:340f858b
+
+-------------------- Special Buildings -------------------
+
+-------------------- GDI2 Buildings -------------------
+COORD: 16000, 19072,  624  Facing:  0  Mission: 5  Type:32(INGRNLMP)   Tgt:340f85af
+
+-------------------- Neutral2 Buildings -------------------
+COORD: 13184, 21888,  624  Facing:  0  Mission: 5  Type:114(CITY19)    Tgt:340f85ac
+COORD: 13440, 22400,  624  Facing:  0  Mission: 5  Type:115(CITY20)    Tgt:340f85ad
+COORD: 13184, 22400,  624  Facing:  0  Mission: 5  Type:116(CITY21)    Tgt:340f85ae
+COORD: 14720, 18048,  624  Facing:  0  Mission: 5  Type:122(CA0002)    Tgt:340f85b0
+COORD: 15488, 16256,  728  Facing:  0  Mission: 5  Type:125(CA0005)    Tgt:340f85b1
+COORD: 16256, 16512,  624  Facing:  0  Mission: 5  Type:134(CA0014)    Tgt:340f85b2
+COORD: 15744, 18304,  624  Facing:  0  Mission: 5  Type:135(CA0015)    Tgt:340f85b3
+COORD: 13696, 17536,  624  Facing:  0  Mission: 5  Type:136(CA0016)    Tgt:340f85b4
+COORD: 14720, 17024,  624  Facing:  0  Mission: 5  Type:124(CA0004)    Tgt:340f85b5
+COORD: 14976, 15488,  728  Facing:  0  Mission: 5  Type:121(CA0001)    Tgt:340f85b6
+COORD: 15232, 17024,  624  Facing:  0  Mission: 5  Type:130(CA0010)    Tgt:340f85be
+COORD: 16768, 13952,  624  Facing:  0  Mission: 5  Type:78(BBOARD01)   Tgt:340f85ca
+COORD: 13696, 13952,  624  Facing:  0  Mission: 5  Type:90(BBOARD13)   Tgt:340f85cb
+COORD: 14464, 22656,  624  Facing:  0  Mission: 5  Type:88(BBOARD11)   Tgt:340f85cc
+COORD: 13952,  7040,  624  Facing:  0  Mission: 5  Type:33(INREDLMP)   Tgt:340f85cd
+
+-------------------- Nod2 Buildings -------------------
+COORD: 16512,  6528,  208  Facing:  0  Mission: 5  Type:158(GAOLDCC4)  Tgt:340f85c8
+COORD: 17280,  7040,  208  Facing:  0  Mission: 5  Type:159(GAOLDCC5)  Tgt:340f85c9
+
+-------------------- GDI Aircraft -------------------
+
+-------------------- GDI Aircraft -------------------
+
+-------------------- GDI Aircraft -------------------
+
+-------------------- Nod Aircraft -------------------
+
+-------------------- Neutral Aircraft -------------------
+
+-------------------- Special Aircraft -------------------
+
+-------------------- GDI2 Aircraft -------------------
+
+-------------------- Neutral2 Aircraft -------------------
+
+-------------------- Nod2 Aircraft -------------------
+
+>>>> MAP LAYER 0 <<<<
+
+>>>> MAP LAYER 1 <<<<
+
+>>>> MAP LAYER 2 <<<<
+Object 0       2688,  2688,    0  ParticleSystem Type:0(GasCloudSys)   Owner: NONE
+Object 1      13184,  5504,  624  Terrain    Type:20(TREE07)       Owner: NONE
+Object 2      14208,  5760,  624  Terrain    Type:19(TREE06)       Owner: NONE
+Object 3      13696,  6016,  624  Terrain    Type:33(TREE20)       Owner: NONE
+Object 4      13184,  6016,  624  Terrain    Type:21(TREE08)       Owner: NONE
+Object 5      14976,  6272,  624  Terrain    Type:18(TREE05)       Owner: NONE
+Object 6      15488,  6272,  624  Terrain    Type:17(TREE04)       Owner: NONE
+Object 7      16256,  6272,  208  Terrain    Type:16(TREE03)       Owner: NONE
+Object 8      16768,  6272,  208  Terrain    Type:19(TREE06)       Owner: NONE
+Object 9      13952,  6528,  624  Building   Type:14(NAPOWR)       Owner: Nod
+Object 10     13824,  6400,  624  Anim       Type:155(NAPOWR_A)    Owner: NONE
+Object 11     16512,  6528,  208  Building   Type:158(GAOLDCC4)    Owner: Nod2
+Object 12     12928,  6528,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 13     14464,  6528,  624  Terrain    Type:31(TREE18)       Owner: NONE
+Object 14     13184,  6528,  624  Terrain    Type:36(TREE23)       Owner: NONE
+Object 15     13696,  6528,  624  Terrain    Type:22(TREE09)       Owner: NONE
+Object 16     16256,  6528,  208  Terrain    Type:14(TREE01)       Owner: NONE
+Object 17     17024,  6528,  208  Terrain    Type:20(TREE07)       Owner: NONE
+Object 18     17280,  6528,  208  Terrain    Type:26(TREE13)       Owner: NONE
+Object 19     13696,  6784,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 20     14464,  6784,  624  Terrain    Type:30(TREE17)       Owner: NONE
+Object 21     13440,  6784,  624  Terrain    Type:23(TREE10)       Owner: NONE
+Object 22     15488,  6784,  624  Terrain    Type:16(TREE03)       Owner: NONE
+Object 23     14976,  6784,  624  Terrain    Type:15(TREE02)       Owner: NONE
+Object 24     12928,  6784,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 25     17024,  6784,  208  Terrain    Type:29(TREE16)       Owner: NONE
+Object 26     13184,  7040,  624  Building   Type:16(NAHAND)       Owner: Nod
+Object 27     13056,  6912,  624  Anim       Type:94(NAHAND_A)     Owner: NONE
+Object 28     13056,  6912,  624  Anim       Type:95(NAHAND_B)     Owner: NONE
+Object 29     17280,  7040,  208  Building   Type:159(GAOLDCC5)    Owner: Nod2
+Object 30     13952,  7040,  624  Building   Type:33(INREDLMP)     Owner: Neutral2
+Object 31     14464,  7040,  624  Terrain    Type:22(TREE09)       Owner: NONE
+Object 32     12928,  7040,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 33     12928,  7296,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 34     18048,  7296,  208  Terrain    Type:27(TREE14)       Owner: NONE
+Object 35     12928,  7552,  624  Terrain    Type:35(TREE22)       Owner: NONE
+Object 36     12416,  7552,  624  Terrain    Type:19(TREE06)       Owner: NONE
+Object 37     16768,  7552,  208  Terrain    Type:18(TREE05)       Owner: NONE
+Object 38     17280,  7552,  208  Terrain    Type:22(TREE09)       Owner: NONE
+Object 39     12928,  7808,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 40     13184,  7808,  624  Terrain    Type:33(TREE20)       Owner: NONE
+Object 41     15488,  7808,  624  Terrain    Type:18(TREE05)       Owner: NONE
+Object 42     12416,  7808,  624  Terrain    Type:22(TREE09)       Owner: NONE
+Object 43     18048,  7808,  208  Terrain    Type:21(TREE08)       Owner: NONE
+Object 44     12160,  8064,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 45     16000,  8064,  208  Terrain    Type:24(TREE11)       Owner: NONE
+Object 46     17536,  8064,  208  Terrain    Type:25(TREE12)       Owner: NONE
+Object 47     14976,  8320,  624  Terrain    Type:18(TREE05)       Owner: NONE
+Object 48     13184,  8320,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 49     15232,  8320,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 50     12416,  8320,  624  Terrain    Type:21(TREE08)       Owner: NONE
+Object 51     17024,  8320,  208  Terrain    Type:24(TREE11)       Owner: NONE
+Object 52     14720,  8576,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 53     13696,  8576,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 54     12416,  8576,  624  Terrain    Type:23(TREE10)       Owner: NONE
+Object 55     12160,  8576,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 56     14976,  8576,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 57     11392,  8576,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 58     15744,  8576,  208  Terrain    Type:15(TREE02)       Owner: NONE
+Object 59     17024,  8576,  208  Terrain    Type:17(TREE04)       Owner: NONE
+Object 60     18304,  8576,  208  Terrain    Type:23(TREE10)       Owner: NONE
+Object 61     14208,  8576,  624  Unit       Type:24(BGGY)         Owner: Nod
+Object 62     12416,  8832,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 63     12672,  8832,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 64     11904,  8832,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 65     12160,  8832,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 66     11392,  8832,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 67     11136,  8832,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 68     11648,  9088,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 69     11904,  9088,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 70     11136,  9088,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 71     11648,  9344,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 72     13696, 12160,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 73     16768, 12928,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 74     16064, 12864,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 75     16512, 12928,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 76     21568, 13248,  624  Infantry   Type:0(E1)            Owner: Nod2
+Object 77     17344, 13248,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 78      8576, 13440,  624  Building   Type:77(GARADR)       Owner: GDI
+Object 79      8448, 13312,  624  Anim       Type:213(GARADR_A)    Owner: NONE
+Object 80     21824, 13504,  624  Infantry   Type:0(E1)            Owner: Nod2
+Object 81     17216, 13504,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 82     21632, 13952,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 83     16768, 13952,  624  Building   Type:78(BBOARD01)     Owner: Neutral2
+Object 84     13696, 13952,  624  Building   Type:90(BBOARD13)     Owner: Neutral2
+Object 85      8832, 14464,  624  Building   Type:35(INBLULMP)     Owner: GDI
+Object 86      7296, 15232,  728  Building   Type:12(GACNST)       Owner: GDI
+Object 87      7168, 15104,  728  Anim       Type:88(GACNST_A)     Owner: NONE
+Object 88      7168, 15104,  728  Anim       Type:91(GACNST_C)     Owner: NONE
+Object 89      7168, 15104,  728  Anim       Type:90(GACNST_B)     Owner: NONE
+Object 90     10880, 15232,  624  Building   Type:66(GASPOT)       Owner: GDI
+Object 91     10752, 15104,  624  Anim       Type:160(GASPOT_A)    Owner: NONE
+Object 92     12672, 15232,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 93     14976, 15488,  728  Building   Type:121(CA0001)      Owner: Neutral2
+Object 94     18560, 15488,  208  Unit       Type:24(BGGY)         Owner: Nod
+Object 95     13685, 15488,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 96     11136, 15744,  624  Building   Type:5(GACTWR)        Owner: GDI
+Object 97     11008, 15616,  624  Anim       Type:80(GACTWR_A)     Owner: NONE
+Object 98     11008, 15616,  624  Anim       Type:81(GACTWR_B)     Owner: NONE
+Object 99     12480, 15680,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 100    12672, 15744,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 101    13696, 15744,  624  Anim       Type:39(FIRE3)        Owner: NONE
+Object 102    13685, 15744,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 103    13504, 15808,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 104    11136, 16000,  624  Building   Type:22(GAGATE_B)     Owner: GDI
+Object 105    13184, 16000,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 106    15744, 16000,  728  Terrain    Type:37(TREE24)       Owner: NONE
+Object 107    13685, 16000,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 108    13376, 16064,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 109    13580, 16096,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 110    15488, 16256,  728  Building   Type:125(CA0005)      Owner: Neutral2
+Object 111    15232, 16256,  728  Terrain    Type:38(TREE25)       Owner: NONE
+Object 112    15488, 16256,  728  ParticleSystem Type:0(SmallGreySSys) Owner: NONE
+Object 113    15488, 16256,  728  ParticleSystem Type:0(BigGreySmokeSys) Owner: NONE
+Object 114    16256, 16512,  624  Building   Type:134(CA0014)      Owner: Neutral2
+Object 115     9984, 16640,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 116    11136, 16768,  624  Building   Type:5(GACTWR)        Owner: GDI
+Object 117    11008, 16640,  624  Anim       Type:80(GACTWR_A)     Owner: NONE
+Object 118    11008, 16640,  624  Anim       Type:81(GACTWR_B)     Owner: NONE
+Object 119    10112, 16768,  624  Building   Type:0(GAPOWR)        Owner: GDI
+Object 120     9984, 16640,  624  Anim       Type:67(GAPOWR_A)     Owner: NONE
+Object 121     9216, 16896,  728  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 122     9344, 17024,  728  Building   Type:0(GAPOWR)        Owner: GDI
+Object 123     9216, 16896,  728  Anim       Type:67(GAPOWR_A)     Owner: NONE
+Object 124    14720, 17024,  624  Building   Type:124(CA0004)      Owner: Neutral2
+Object 125    10880, 17024,  624  Building   Type:66(GASPOT)       Owner: GDI
+Object 126    10752, 16896,  624  Anim       Type:160(GASPOT_A)    Owner: NONE
+Object 127    15232, 17024,  624  Building   Type:130(CA0010)      Owner: Neutral2
+Object 128     9994, 16906,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 129    17344, 17088,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 130     9226, 17162,  728  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 131    16320, 17344,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 132    16704, 17344,  624  Infantry   Type:7(CIV1)          Owner: Neutral
+Object 133    10240, 17408,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 134    10368, 17536,  624  Building   Type:0(GAPOWR)        Owner: GDI
+Object 135    10240, 17408,  624  Anim       Type:67(GAPOWR_A)     Owner: NONE
+Object 136    13696, 17536,  624  Building   Type:136(CA0016)      Owner: Neutral2
+Object 137    14976, 17536,  624  ParticleSystem Type:0(SmallGreySSys) Owner: NONE
+Object 138    10250, 17674,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 139    13698, 17792,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 140    13632, 17856,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 141    14720, 18048,  624  Building   Type:122(CA0002)      Owner: Neutral2
+Object 142    13698, 18048,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 143    13632, 18112,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 144    15744, 18304,  624  Building   Type:135(CA0015)      Owner: Neutral2
+Object 145    13696, 18560,  624  Terrain    Type:33(TREE20)       Owner: NONE
+Object 146    13440, 18816,  624  Terrain    Type:34(TREE21)       Owner: NONE
+Object 147    16000, 19072,  624  Building   Type:32(INGRNLMP)     Owner: GDI2
+Object 148     8832, 19072, 1040  Building   Type:70(INGALITE)     Owner: GDI
+Object 149    14720, 19328,  624  Terrain    Type:37(TREE24)       Owner: NONE
+Object 150    14720, 19584,  624  Terrain    Type:36(TREE23)       Owner: NONE
+Object 151    18880, 19648,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 152    18752, 19648,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 153    15232, 19840,  624  Terrain    Type:35(TREE22)       Owner: NONE
+Object 154    15040, 20800,  702  Infantry   Type:0(E1)            Owner: Nod
+Object 155    17280, 21120,  208  Unit       Type:24(BGGY)         Owner: Nod
+Object 156    17600, 21312,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 157    17280, 21376,  208  Terrain    Type:25(TREE12)       Owner: NONE
+Object 158    17472, 21696,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 159    13184, 21888,  624  Building   Type:114(CITY19)      Owner: Neutral2
+Object 160    13440, 22400,  624  Building   Type:115(CITY20)      Owner: Neutral2
+Object 161    13184, 22400,  624  Building   Type:116(CITY21)      Owner: Neutral2
+Object 162    16576, 22336,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 163    16768, 22400,  208  Terrain    Type:22(TREE09)       Owner: NONE
+Object 164    16448, 22464,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 165    14464, 22656,  624  Building   Type:88(BBOARD11)     Owner: Neutral2
+Object 166    16256, 22912,  208  Terrain    Type:21(TREE08)       Owner: NONE
+Object 167    17024, 23168,  208  Terrain    Type:24(TREE11)       Owner: NONE
+Object 168    13760, 23872,  520  Infantry   Type:0(E1)            Owner: Nod
+Object 169    13632, 24000,  520  Infantry   Type:0(E1)            Owner: Nod
+
+>>>> MAP LAYER 3 <<<<
+Object 0      11848, 17449,  624  Light      Type:0                Owner: NONE
+Object 1      11848, 14806,  624  Light      Type:0                Owner: NONE
+Object 2      16133,  5797,  624  Anim       Type:135(WB04X)       Owner: NONE
+Object 3      12293, 10149,  624  Anim       Type:135(WB04X)       Owner: NONE
+Object 4      16106,  6058,  624  Anim       Type:132(WB01X)       Owner: NONE
+Object 5      12282, 10288,  624  Anim       Type:133(WB02X)       Owner: NONE
+Object 6      12325, 10736,  624  Anim       Type:134(WB03X)       Owner: NONE
+Object 7      12282, 11056,  624  Anim       Type:133(WB02X)       Owner: NONE
+Object 8      12266, 11434,  624  Anim       Type:132(WB01X)       Owner: NONE
+Object 9      15500, 16273, 1335  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 10     15574, 16255, 1064  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 11     15485, 16285, 1307  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 12     15504, 16262, 1202  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 13     14976, 17562, 1011  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 14     15425, 16166, 1115  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 15     14978, 17572,  990  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 16     15491, 16246, 1094  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 17     15072, 17485, 1034  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 18     15618, 16242, 1138  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 19     15472, 16319, 1008  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 20     14915, 17581, 1057  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 21     15368, 16354, 1103  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 22     15455, 16333,  972  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 23     14972, 17543,  964  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 24     15535, 16290, 1068  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 25     14983, 17522,  926  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 26     15475, 16243,  986  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 27     15503, 16254,  973  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 28     14939, 17557,  884  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 29     15488, 16208,  988  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 30     14981, 17536,  842  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 31     15473, 16253,  946  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 32     15491, 16256,  884  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 33     12721, 17024,  669  Infantry   Type:0(E1)            Owner: GDI
+Object 34     12767, 16768,  717  Infantry   Type:0(E1)            Owner: GDI
+Object 35     12769, 16512,  719  Infantry   Type:0(E1)            Owner: GDI
+Object 36     14366, 16512,  779  Infantry   Type:0(E1)            Owner: GDI
+Object 37     14371, 16256,  786  Infantry   Type:0(E1)            Owner: GDI
+Object 38     14957, 17549,  799  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 39     15492, 16234,  926  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 40     15469, 16266,  861  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 41     14965, 17535,  750  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 42     15488, 16261,  854  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 43     14140, 16203,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 44     12737, 17077,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 45     12628, 16695,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 46     12645, 16592,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 47     14285, 16477,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 48     14226, 16338,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 49     14981, 17531,  692  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 50     15507, 16256,  796  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 51     12708, 17100,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 52     12661, 16852,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 53     12603, 16461,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 54     14124, 16497,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 55     14226, 16338,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 56     15491, 16266,  772  Particle   Type:0(LargeGreySmoke) Owner: NONE
+Object 57     13039, 17024,  993  Anim       Type:27(SMOKEY)       Owner: NONE
+Object 58     12663, 17108,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 59     14973, 17535,  650  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 60     15493, 16253,  756  Particle   Type:0(SmallGreySmoke) Owner: NONE
+Object 61     12592, 16993,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 62     12639, 16689,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 63     12587, 16520,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 64     14197, 16596,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 65     14277, 16207,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+
+>>>> MAP LAYER 4 <<<<
+
+>>>> LOGIC LAYER <<<<
+Object 0      12672, 15744,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 1      12672, 15232,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 2      13184, 16000,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 3      13696, 18560,  624  Terrain    Type:33(TREE20)       Owner: NONE
+Object 4      13440, 18816,  624  Terrain    Type:34(TREE21)       Owner: NONE
+Object 5      15232, 19840,  624  Terrain    Type:35(TREE22)       Owner: NONE
+Object 6      14720, 19584,  624  Terrain    Type:36(TREE23)       Owner: NONE
+Object 7      14720, 19328,  624  Terrain    Type:37(TREE24)       Owner: NONE
+Object 8      15744, 16000,  728  Terrain    Type:37(TREE24)       Owner: NONE
+Object 9      15232, 16256,  728  Terrain    Type:38(TREE25)       Owner: NONE
+Object 10     16512, 12928,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 11     14976,  8320,  624  Terrain    Type:18(TREE05)       Owner: NONE
+Object 12     12928,  6528,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 13     12928,  7808,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 14     13184,  8320,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 15     13696,  8576,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 16     13696,  6784,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 17     14464,  6784,  624  Terrain    Type:30(TREE17)       Owner: NONE
+Object 18     14464,  6528,  624  Terrain    Type:31(TREE18)       Owner: NONE
+Object 19     13696,  6016,  624  Terrain    Type:33(TREE20)       Owner: NONE
+Object 20     13184,  7808,  624  Terrain    Type:33(TREE20)       Owner: NONE
+Object 21     12928,  7552,  624  Terrain    Type:35(TREE22)       Owner: NONE
+Object 22     13184,  6528,  624  Terrain    Type:36(TREE23)       Owner: NONE
+Object 23     15232,  8320,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 24     13440,  6784,  624  Terrain    Type:23(TREE10)       Owner: NONE
+Object 25     14464,  7040,  624  Terrain    Type:22(TREE09)       Owner: NONE
+Object 26     13696,  6528,  624  Terrain    Type:22(TREE09)       Owner: NONE
+Object 27     13184,  6016,  624  Terrain    Type:21(TREE08)       Owner: NONE
+Object 28     13184,  5504,  624  Terrain    Type:20(TREE07)       Owner: NONE
+Object 29     14208,  5760,  624  Terrain    Type:19(TREE06)       Owner: NONE
+Object 30     14976,  6272,  624  Terrain    Type:18(TREE05)       Owner: NONE
+Object 31     15488,  6272,  624  Terrain    Type:17(TREE04)       Owner: NONE
+Object 32     15488,  6784,  624  Terrain    Type:16(TREE03)       Owner: NONE
+Object 33     14976,  6784,  624  Terrain    Type:15(TREE02)       Owner: NONE
+Object 34     15488,  7808,  624  Terrain    Type:18(TREE05)       Owner: NONE
+Object 35     12416,  7552,  624  Terrain    Type:19(TREE06)       Owner: NONE
+Object 36     12416,  8320,  624  Terrain    Type:21(TREE08)       Owner: NONE
+Object 37     12416,  7808,  624  Terrain    Type:22(TREE09)       Owner: NONE
+Object 38     12416,  8576,  624  Terrain    Type:23(TREE10)       Owner: NONE
+Object 39     12160,  8576,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 40     12416,  8832,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 41     12672,  8832,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 42     12160,  8064,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 43     11904,  8832,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 44     12160,  8832,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 45     14976,  8576,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 46     11648,  9088,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 47     11904,  9088,  624  Terrain    Type:29(TREE16)       Owner: NONE
+Object 48     11392,  8832,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 49     11392,  8576,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 50     11136,  9088,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 51     11648,  9344,  624  Terrain    Type:25(TREE12)       Owner: NONE
+Object 52     11136,  8832,  624  Terrain    Type:24(TREE11)       Owner: NONE
+Object 53     12928,  7040,  624  Terrain    Type:26(TREE13)       Owner: NONE
+Object 54     12928,  6784,  624  Terrain    Type:27(TREE14)       Owner: NONE
+Object 55     12928,  7296,  624  Terrain    Type:28(TREE15)       Owner: NONE
+Object 56     16256,  6528,  208  Terrain    Type:14(TREE01)       Owner: NONE
+Object 57     15744,  8576,  208  Terrain    Type:15(TREE02)       Owner: NONE
+Object 58     16256,  6272,  208  Terrain    Type:16(TREE03)       Owner: NONE
+Object 59     17024,  8576,  208  Terrain    Type:17(TREE04)       Owner: NONE
+Object 60     16768,  7552,  208  Terrain    Type:18(TREE05)       Owner: NONE
+Object 61     16768,  6272,  208  Terrain    Type:19(TREE06)       Owner: NONE
+Object 62     17024,  6528,  208  Terrain    Type:20(TREE07)       Owner: NONE
+Object 63     18048,  7808,  208  Terrain    Type:21(TREE08)       Owner: NONE
+Object 64     18304,  8576,  208  Terrain    Type:23(TREE10)       Owner: NONE
+Object 65     17024,  8320,  208  Terrain    Type:24(TREE11)       Owner: NONE
+Object 66     17280,  7552,  208  Terrain    Type:22(TREE09)       Owner: NONE
+Object 67     16000,  8064,  208  Terrain    Type:24(TREE11)       Owner: NONE
+Object 68     17536,  8064,  208  Terrain    Type:25(TREE12)       Owner: NONE
+Object 69     17280,  6528,  208  Terrain    Type:26(TREE13)       Owner: NONE
+Object 70     18048,  7296,  208  Terrain    Type:27(TREE14)       Owner: NONE
+Object 71     17024,  6784,  208  Terrain    Type:29(TREE16)       Owner: NONE
+Object 72     16256, 22912,  208  Terrain    Type:21(TREE08)       Owner: NONE
+Object 73     16768, 22400,  208  Terrain    Type:22(TREE09)       Owner: NONE
+Object 74     17024, 23168,  208  Terrain    Type:24(TREE11)       Owner: NONE
+Object 75     17280, 21376,  208  Terrain    Type:25(TREE12)       Owner: NONE
+Object 76     14208,  8576,  624  Unit       Type:24(BGGY)         Owner: Nod
+Object 77     18560, 15488,  208  Unit       Type:24(BGGY)         Owner: Nod
+Object 78     17280, 21120,  208  Unit       Type:24(BGGY)         Owner: Nod
+Object 79     16448, 22464,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 80     16576, 22336,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 81     18880, 19648,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 82     18752, 19648,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 83     17344, 17088,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 84     15040, 20800,  702  Infantry   Type:0(E1)            Owner: Nod
+Object 85     16064, 12864,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 86     13632, 24000,  520  Infantry   Type:0(E1)            Owner: Nod
+Object 87     13760, 23872,  520  Infantry   Type:0(E1)            Owner: Nod
+Object 88     17600, 21312,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 89     17472, 21696,  208  Infantry   Type:0(E1)            Owner: Nod
+Object 90     12480, 15680,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 91     21568, 13248,  624  Infantry   Type:0(E1)            Owner: Nod2
+Object 92     21824, 13504,  624  Infantry   Type:0(E1)            Owner: Nod2
+Object 93     17344, 13248,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 94     17216, 13504,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 95     13696, 12160,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 96     16768, 12928,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 97     21632, 13952,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 98     14720,  8576,  624  Building   Type:19(CABHUT)       Owner: Neutral
+Object 99     11136, 15744,  624  Building   Type:5(GACTWR)        Owner: GDI
+Object 100    11008, 15616,  624  Anim       Type:80(GACTWR_A)     Owner: NONE
+Object 101    11008, 15616,  624  Anim       Type:81(GACTWR_B)     Owner: NONE
+Object 102     7296, 15232,  728  Building   Type:12(GACNST)       Owner: GDI
+Object 103     7168, 15104,  728  Anim       Type:88(GACNST_A)     Owner: NONE
+Object 104     7168, 15104,  728  Anim       Type:91(GACNST_C)     Owner: NONE
+Object 105     7168, 15104,  728  Anim       Type:90(GACNST_B)     Owner: NONE
+Object 106    10368, 17536,  624  Building   Type:0(GAPOWR)        Owner: GDI
+Object 107    10240, 17408,  624  Anim       Type:67(GAPOWR_A)     Owner: NONE
+Object 108    10240, 17408,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 109    10250, 17674,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 110     9344, 17024,  728  Building   Type:0(GAPOWR)        Owner: GDI
+Object 111     9216, 16896,  728  Anim       Type:67(GAPOWR_A)     Owner: NONE
+Object 112     9216, 16896,  728  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 113     9226, 17162,  728  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 114    11136, 16000,  624  Building   Type:22(GAGATE_B)     Owner: GDI
+Object 115    11136, 16768,  624  Building   Type:5(GACTWR)        Owner: GDI
+Object 116    11008, 16640,  624  Anim       Type:80(GACTWR_A)     Owner: NONE
+Object 117    11008, 16640,  624  Anim       Type:81(GACTWR_B)     Owner: NONE
+Object 118    13184, 21888,  624  Building   Type:114(CITY19)      Owner: Neutral2
+Object 119    13440, 22400,  624  Building   Type:115(CITY20)      Owner: Neutral2
+Object 120    13184, 22400,  624  Building   Type:116(CITY21)      Owner: Neutral2
+Object 121    16000, 19072,  624  Building   Type:32(INGRNLMP)     Owner: GDI2
+Object 122    14720, 18048,  624  Building   Type:122(CA0002)      Owner: Neutral2
+Object 123    15488, 16256,  728  Building   Type:125(CA0005)      Owner: Neutral2
+Object 124    16256, 16512,  624  Building   Type:134(CA0014)      Owner: Neutral2
+Object 125    15744, 18304,  624  Building   Type:135(CA0015)      Owner: Neutral2
+Object 126    13696, 17536,  624  Building   Type:136(CA0016)      Owner: Neutral2
+Object 127    14720, 17024,  624  Building   Type:124(CA0004)      Owner: Neutral2
+Object 128    14976, 15488,  728  Building   Type:121(CA0001)      Owner: Neutral2
+Object 129    10880, 17024,  624  Building   Type:66(GASPOT)       Owner: GDI
+Object 130    10752, 16896,  624  Anim       Type:160(GASPOT_A)    Owner: NONE
+Object 131    11848, 17449,  624  Light      Type:                 Owner: NONE
+Object 132    10880, 15232,  624  Building   Type:66(GASPOT)       Owner: GDI
+Object 133    10752, 15104,  624  Anim       Type:160(GASPOT_A)    Owner: NONE
+Object 134    11848, 14806,  624  Light      Type:                 Owner: NONE
+Object 135     8832, 19072, 1040  Building   Type:70(INGALITE)     Owner: GDI
+Object 136    15232, 17024,  624  Building   Type:130(CA0010)      Owner: Neutral2
+Object 137     8832, 14464,  624  Building   Type:35(INBLULMP)     Owner: GDI
+Object 138    13952,  6528,  624  Building   Type:14(NAPOWR)       Owner: Nod
+Object 139    13824,  6400,  624  Anim       Type:155(NAPOWR_A)    Owner: NONE
+Object 140    13184,  7040,  624  Building   Type:16(NAHAND)       Owner: Nod
+Object 141    13056,  6912,  624  Anim       Type:94(NAHAND_A)     Owner: NONE
+Object 142    13056,  6912,  624  Anim       Type:95(NAHAND_B)     Owner: NONE
+Object 143    16512,  6528,  208  Building   Type:158(GAOLDCC4)    Owner: Nod2
+Object 144    17280,  7040,  208  Building   Type:159(GAOLDCC5)    Owner: Nod2
+Object 145    16768, 13952,  624  Building   Type:78(BBOARD01)     Owner: Neutral2
+Object 146    13696, 13952,  624  Building   Type:90(BBOARD13)     Owner: Neutral2
+Object 147    14464, 22656,  624  Building   Type:88(BBOARD11)     Owner: Neutral2
+Object 148    13952,  7040,  624  Building   Type:33(INREDLMP)     Owner: Neutral2
+Object 149     8576, 13440,  624  Building   Type:77(GARADR)       Owner: GDI
+Object 150     8448, 13312,  624  Anim       Type:213(GARADR_A)    Owner: NONE
+Object 151    10112, 16768,  624  Building   Type:0(GAPOWR)        Owner: GDI
+Object 152     9984, 16640,  624  Anim       Type:67(GAPOWR_A)     Owner: NONE
+Object 153     9984, 16640,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 154     9994, 16906,  624  Anim       Type:105(GAPOWR_B)    Owner: NONE
+Object 155    16133,  5797,  624  Anim       Type:135(WB04X)       Owner: NONE
+Object 156    12293, 10149,  624  Anim       Type:135(WB04X)       Owner: NONE
+Object 157    16106,  6058,  624  Anim       Type:132(WB01X)       Owner: NONE
+Object 158    12282, 10288,  624  Anim       Type:133(WB02X)       Owner: NONE
+Object 159    12325, 10736,  624  Anim       Type:134(WB03X)       Owner: NONE
+Object 160    12282, 11056,  624  Anim       Type:133(WB02X)       Owner: NONE
+Object 161    12266, 11434,  624  Anim       Type:132(WB01X)       Owner: NONE
+Object 162     2688,  2688,    0  ParticleSystem Type:                 Owner: NONE
+Object 163    14976, 17536,  624  ParticleSystem Type:                 Owner: NONE
+Object 164    15488, 16256,  728  ParticleSystem Type:                 Owner: NONE
+Object 165    15488, 16256,  728  ParticleSystem Type:                 Owner: NONE
+Object 166    16704, 17344,  624  Infantry   Type:7(CIV1)          Owner: Neutral
+Object 167    16320, 17344,  624  Infantry   Type:0(E1)            Owner: Nod
+Object 168    13696, 15744,  624  Anim       Type:39(FIRE3)        Owner: NONE
+Object 169    13580, 16096,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 170    13685, 16000,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 171    13504, 15808,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 172    13685, 15488,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 173    13376, 16064,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 174    13685, 15744,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 175    13632, 18112,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 176    13698, 18048,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 177    13632, 17856,  624  Infantry   Type:0(E1)            Owner: GDI
+Object 178    13698, 17792,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+Object 179    12721, 17024,  669  Infantry   Type:0(E1)            Owner: GDI
+Object 180    12767, 16768,  717  Infantry   Type:0(E1)            Owner: GDI
+Object 181    12769, 16512,  719  Infantry   Type:0(E1)            Owner: GDI
+Object 182    14366, 16512,  779  Infantry   Type:0(E1)            Owner: GDI
+Object 183    14371, 16256,  786  Infantry   Type:0(E1)            Owner: GDI
+Object 184    14140, 16203,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 185    12737, 17077,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 186    12628, 16695,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 187    12645, 16592,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 188    14285, 16477,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 189    14226, 16338,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 190    12708, 17100,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 191    12661, 16852,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 192    12603, 16461,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 193    14124, 16497,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 194    14226, 16338,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 195    13039, 17024,  993  Anim       Type:27(SMOKEY)       Owner: NONE
+Object 196    12663, 17108,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 197    12592, 16993,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 198    12639, 16689,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 199    12587, 16520,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 200    14197, 16596,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+Object 201    14277, 16207,  624  Anim       Type:38(PIFFPIFF)     Owner: NONE
+
+Scenario generator: Index1=66 Index2=169
+My Frame:905
+
+Out of sync with 1 player(s).
+
+Offending event from 1: Host:
+Type:         27
+Frame:        905
+House ID:     0
+Their CRC:    e527cf80
+CommandCount: 13
+Delay:        4
+Checked frame:901
+Our CRC:      b4abd0fd
+
+----- Random draws (newest first) -----
+
+----- Executed events (newest first) -----
+
+----- Queued events (newest first) -----
+
+----- Target assignments (newest first) -----
+
+----- Mission orders (newest first) -----
+
+----- Facing assignments (newest first) -----
+
+----- Animation creations (newest first) -----
+
+----- Heap checksums -----
+HouseTypes                   count=7     crc=c487434b
+Houses                       count=9     crc=a8548f07
+UnitTypes                    count=35    crc=fb03f892
+Units                        count=3     crc=846860fc
+InfantryTypes                count=24    crc=cf885bd0
+Infantry                     count=28    crc=3b03ea7b
+BuildingTypes                count=170   crc=c94f5f7d
+Buildings                    count=36    crc=ac0512f3
+AircraftTypes                count=8     crc=0304aea0
+Aircraft                     count=0     crc=00000000
+AITriggerTypes               count=432   crc=bac6d222
+Anims                        count=59    crc=4168e28e
+AnimTypes                    count=279   crc=4ab05396
+TaskForces                   count=78    crc=fabc01bb
+TeamTypes                    count=410   crc=379bcd82
+Teams                        count=3     crc=192ed7d3
+ScriptTypes                  count=41    crc=cde8a47b
+Scripts                      count=9     crc=263abc3c
+TagTypes                     count=48    crc=fc548f8e
+Tags                         count=33    crc=afc92dcd
+TriggerTypes                 count=52    crc=27748b15
+Triggers                     count=36    crc=bdefbb3e
+Actions                      count=111   crc=71d9c9ad
+Events                       count=67    crc=663df8c8
+Factories                    count=0     crc=00000000
+VoxelAnimTypes               count=10    crc=0e0036ea
+VoxelAnims                   count=0     crc=00000000
+Warheads                     count=29    crc=c49fae53
+Weapons                      count=43    crc=e1a1c426
+ParticleTypes                count=16    crc=cc803024
+Particles                    count=34    crc=651d9cba
+ParticleSystems              count=4     crc=fbe2e7fe
+ParticleSystemTypes          count=13    crc=b59ae32a
+BulletTypes                  count=22    crc=d2ae9081
+Bullets                      count=0     crc=00000000
+WaypointPaths                count=12    crc=9cf2b18f
+SmudgeTypes                  count=46    crc=475864c3
+OverlayTypes                 count=180   crc=eb7c0b85
+LightSources                 count=4     crc=16b17f30
+BuildingLights               count=2     crc=361dc0f5
+Tubes                        count=0     crc=00000000
+Sides                        count=4     crc=0fde6816
+Tiberiums                    count=4     crc=ecee11b7
+EMPulseClass::EMPulses       count=0     crc=00000000
+SuperWeaponTypes             count=6     crc=6665f755
+SuperWeapons                 count=54    crc=cfdd5788
+TerrainTypes                 count=43    crc=c5442a3a
+Terrains                     count=76    crc=c8fec49b
+
+--- Houses ---
+00000  ID:1000924   ee61b5dc
+00001  ID:1000931   c6ce2bda
+00002  ID:1000938   936c99e0
+00003  ID:1000945   5a1d0f24
+00004  ID:1000952   bdbe55df
+00005  ID:1000959   c04619a2
+00006  ID:1000966   22e82db9
+00007  ID:1000973   7f9b82a3
+00008  ID:1000980   a8548f07
+
+--- Units ---
+00000  ID:1017204   a7674fac
+00001  ID:1017205   f2d79700
+00002  ID:1017206   846860fc
+
+--- Infantry ---
+00000  ID:1017207   577f8889
+00001  ID:1017208   16aee979
+00002  ID:1017209   c211a5c3
+00003  ID:1017210   ea8e5ce4
+00004  ID:1017211   cecd2bef
+00005  ID:1017212   d5c1d7c3
+00006  ID:1017213   2d9fd036
+00007  ID:1017214   b3710eef
+00008  ID:1017215   a3cbc59f
+00009  ID:1017216   7e05eac1
+00010  ID:1017217   34fc1761
+00011  ID:1017218   9f295e51
+00012  ID:1017220   54601d5f
+00013  ID:1017221   3639c5bb
+00014  ID:1017222   6f9c403c
+00015  ID:1017223   2983ca15
+00016  ID:1017359   1f405287
+00017  ID:1017394   15bd8ed8
+00018  ID:1017712   9808e3e4
+00019  ID:1017713   06d4d7ec
+00020  ID:1017714   7bf42295
+00021  ID:1017793   dd71e77f
+00022  ID:1017794   3e6a65e3
+00023  ID:1017842   461fcf44
+00024  ID:1017843   7d37741f
+00025  ID:1017844   5ed34980
+00026  ID:1017848   38745b34
+00027  ID:1017849   3b03ea7b
+
+--- Buildings ---
+00000  ID:1017224   6be7967f
+00001  ID:1017225   0749b3b1
+00002  ID:1017226   c3be3d93
+00003  ID:1017227   b0019a58
+00004  ID:1017228   c1577a5b
+00005  ID:1017233   da6563a6
+00006  ID:1017240   eabb7690
+00007  ID:1017247   6b05e807
+00008  ID:1017254   2d7c0698
+00009  ID:1017255   edd5a994
+00010  ID:1017260   8e017de1
+00011  ID:1017261   f1f232eb
+00012  ID:1017262   01f042eb
+00013  ID:1017263   062074d1
+00014  ID:1017264   00f3a435
+00015  ID:1017265   78417a62
+00016  ID:1017266   a12fe10b
+00017  ID:1017267   abed901c
+00018  ID:1017268   d1481edf
+00019  ID:1017269   32f1591d
+00020  ID:1017270   6468b337
+00021  ID:1017271   46a3523c
+00022  ID:1017274   aef73aae
+00023  ID:1017277   98aa3e5e
+00024  ID:1017278   d5925c67
+00025  ID:1017279   666e84ea
+00026  ID:1017280   0a5e217e
+00027  ID:1017283   643200d4
+00028  ID:1017288   6be3e0a5
+00029  ID:1017289   2bfe144c
+00030  ID:1017290   99a88e7d
+00031  ID:1017291   0779b9f6
+00032  ID:1017292   54d6ac73
+00033  ID:1017293   7ef8d696
+00034  ID:1017294   0db4835c
+00035  ID:1017297   ac0512f3
+
+--- Aircraft ---
+
+--- Anims ---
+00000  ID:1017230   17f16f8a
+00001  ID:1017232   1a9ba4b9
+00002  ID:1017237   baceb92f
+00003  ID:1017238   edd3e53c
+00004  ID:1017239   4ff490f6
+00005  ID:1017243   bfa88de2
+00006  ID:1017244   3a5eeff1
+00007  ID:1017246   8d513e0c
+00008  ID:1017250   c843050f
+00009  ID:1017251   29d007de
+00010  ID:1017253   159a0710
+00011  ID:1017257   609eeea1
+00012  ID:1017259   dcfa95fd
+00013  ID:1017273   66766327
+00014  ID:1017276   6911a9a8
+00015  ID:1017282   47e0d707
+00016  ID:1017286   ff3237d2
+00017  ID:1017287   64ffc5b6
+00018  ID:1017296   48b16456
+00019  ID:1017300   6b999a74
+00020  ID:1017301   1f0e9e7b
+00021  ID:1017303   8b0b9c13
+00022  ID:1017304   a151cfcf
+00023  ID:1017305   ba05757f
+00024  ID:1017306   0baaad31
+00025  ID:1017307   7c046feb
+00026  ID:1017308   c7a75e26
+00027  ID:1017309   6f7ff089
+00028  ID:1017310   a1979bc0
+00029  ID:1017748   627cfb99
+00030  ID:1017776   ada7d1fb
+00031  ID:1017779   a9105131
+00032  ID:1017780   001a82bf
+00033  ID:1017839   d276f309
+00034  ID:1017841   0c521384
+00035  ID:1017882   ca763436
+00036  ID:1017886   29ba36c7
+00037  ID:1017887   735241ee
+00038  ID:1017888   ab1f1195
+00039  ID:1017889   5984d030
+00040  ID:1017890   e0558cd6
+00041  ID:1017891   021dce8e
+00042  ID:1017892   d6b2b88d
+00043  ID:1017893   31e13260
+00044  ID:1017894   c29f6049
+00045  ID:1017895   7ca83ee7
+00046  ID:1017896   132f774d
+00047  ID:1017899   97d783e5
+00048  ID:1017900   181107b7
+00049  ID:1017901   3824f760
+00050  ID:1017902   8fac90c0
+00051  ID:1017903   c23916a9
+00052  ID:1017905   04f3ac04
+00053  ID:1017906   8fd2e9c6
+00054  ID:1017909   c6b4e96f
+00055  ID:1017910   f074a18d
+00056  ID:1017911   7354b0da
+00057  ID:1017912   39446ecf
+00058  ID:1017913   4168e28e
+
+--- Teams ---
+00000  ID:-1        0f23a656
+00001  ID:-1        0997427e
+00002  ID:-1        192ed7d3
+
+--- Scripts ---
+00000  ID:-1        584a9e7c
+00001  ID:-1        ad82a98d
+00002  ID:-1        62c95bf5
+00003  ID:-1        bea9a3aa
+00004  ID:-1        d1882fec
+00005  ID:-1        a91e953f
+00006  ID:-1        7c3d6691
+00007  ID:-1        cad3dcf0
+00008  ID:-1        263abc3c
+
+--- Tags ---
+00000  ID:-1        16201c62
+00001  ID:-1        5938775f
+00002  ID:-1        db5e0191
+00003  ID:-1        ae419343
+00004  ID:-1        3f4a2f32
+00005  ID:-1        3c5ca00f
+00006  ID:-1        ceb5bb19
+00007  ID:-1        5cfb5de2
+00008  ID:-1        33bf268c
+00009  ID:-1        ca9fa0b9
+00010  ID:-1        3411c16c
+00011  ID:-1        5ff442de
+00012  ID:-1        9e31344d
+00013  ID:-1        1a2315c5
+00014  ID:-1        56426641
+00015  ID:-1        219aa36a
+00016  ID:-1        55f314f0
+00017  ID:-1        30268111
+00018  ID:-1        9bcc467f
+00019  ID:-1        eb5a140a
+00020  ID:-1        90e10d8e
+00021  ID:-1        f9ed3e67
+00022  ID:-1        d61393df
+00023  ID:-1        6c63d47f
+00024  ID:-1        693b70fc
+00025  ID:-1        764c54b9
+00026  ID:-1        1306fe7f
+00027  ID:-1        bc02b7f3
+00028  ID:-1        79951d63
+00029  ID:-1        e816eaf8
+00030  ID:-1        e7f44e70
+00031  ID:-1        4ebe9833
+00032  ID:-1        afc92dcd
+
+--- Triggers ---
+00000  ID:-1        a1183963
+00001  ID:-1        6b9f87a3
+00002  ID:-1        6477671b
+00003  ID:-1        03ba9971
+00004  ID:-1        c03cbb38
+00005  ID:-1        c0db3a32
+00006  ID:-1        825bf84b
+00007  ID:-1        539f539f
+00008  ID:-1        c4964a3c
+00009  ID:-1        02d9cf27
+00010  ID:-1        a36022f5
+00011  ID:-1        45d5d903
+00012  ID:-1        63fec460
+00013  ID:-1        65e88fbf
+00014  ID:-1        37448aea
+00015  ID:-1        bd09ab89
+00016  ID:-1        4df47a43
+00017  ID:-1        e711a178
+00018  ID:-1        cb409dca
+00019  ID:-1        ecdd2fd2
+00020  ID:-1        2c60eba4
+00021  ID:-1        51efc4f3
+00022  ID:-1        9da1e63f
+00023  ID:-1        e5c087f7
+00024  ID:-1        1d613174
+00025  ID:-1        cbe7c5c1
+00026  ID:-1        f217c805
+00027  ID:-1        24a8b6a8
+00028  ID:-1        c6128423
+00029  ID:-1        083f1ac4
+00030  ID:-1        c71d10cb
+00031  ID:-1        fa773ec9
+00032  ID:-1        62442bcb
+00033  ID:-1        dc38dc27
+00034  ID:-1        0439c891
+00035  ID:-1        bdefbb3e
+
+--- Factories ---
+
+--- VoxelAnims ---
+
+--- Particles ---
+00000  ID:1017731   4db280a7
+00001  ID:1017735   3636cd71
+00002  ID:1017743   57146998
+00003  ID:1017761   e42508b0
+00004  ID:1017763   85cdb6bd
+00005  ID:1017764   77cdc377
+00006  ID:1017774   5e6e12b7
+00007  ID:1017775   70fe4b05
+00008  ID:1017781   119f6dfa
+00009  ID:1017782   fbadd2c5
+00010  ID:1017783   eb2bd338
+00011  ID:1017788   6bf13e84
+00012  ID:1017789   7bad05ce
+00013  ID:1017798   cd610acc
+00014  ID:1017804   9dc53539
+00015  ID:1017805   3802fec8
+00016  ID:1017813   add9e7e9
+00017  ID:1017814   00ee0436
+00018  ID:1017817   ffb73362
+00019  ID:1017825   7885a5c0
+00020  ID:1017826   c6dcabc2
+00021  ID:1017831   a5e953b6
+00022  ID:1017832   9f999c6e
+00023  ID:1017833   69b94d65
+00024  ID:1017852   c28010d4
+00025  ID:1017853   3ec2ad2f
+00026  ID:1017869   19ec385f
+00027  ID:1017880   151336e5
+00028  ID:1017881   f23904da
+00029  ID:1017897   71111c70
+00030  ID:1017898   a71e919b
+00031  ID:1017904   54586503
+00032  ID:1017907   f20aa8f4
+00033  ID:1017908   651d9cba
+
+--- ParticleSystems ---
+00000  ID:1017311   43d1bff7
+00001  ID:1017312   ccf104c0
+00002  ID:1017314   c3d7118d
+00003  ID:1017332   fbe2e7fe
+
+--- Bullets ---
+
+--- WaypointPaths ---
+00000  ID:-1        6a45dbdb
+00001  ID:-1        74cf2d57
+00002  ID:-1        151088b7
+00003  ID:-1        a0e4d12d
+00004  ID:-1        08c3acac
+00005  ID:-1        6a8ad238
+00006  ID:-1        497cbd63
+00007  ID:-1        f9de6e7c
+00008  ID:-1        4fa4c418
+00009  ID:-1        7ebdb619
+00010  ID:-1        51e64572
+00011  ID:-1        9cf2b18f
+
+--- LightSources ---
+00000  ID:-1        092b96ce
+00001  ID:-1        f235f7a4
+00002  ID:-1        dbb58645
+00003  ID:-1        16b17f30
+
+--- BuildingLights ---
+00000  ID:-1        0ad03b26
+00001  ID:-1        361dc0f5
+
+--- Tubes ---
+
+--- EMPulseClass::EMPulses ---
+
+--- SuperWeapons ---
+00000  ID:1000925   4b230646
+00001  ID:1000926   c7373c54
+00002  ID:1000927   f302ef23
+00003  ID:1000928   0137ffd9
+00004  ID:1000929   9071accf
+00005  ID:1000930   babf93c1
+00006  ID:1000932   628b968f
+00007  ID:1000933   8d89d13d
+00008  ID:1000934   22e3822f
+00009  ID:1000935   47df32b3
+00010  ID:1000936   8862daf6
+00011  ID:1000937   a0bcd0d6
+00012  ID:1000939   9ed53bb4
+00013  ID:1000940   97c6698c
+00014  ID:1000941   22030a4e
+00015  ID:1000942   a65fe9d7
+00016  ID:1000943   5ac87fd3
+00017  ID:1000944   ec64bb10
+00018  ID:1000946   7dfbc734
+00019  ID:1000947   84a88392
+00020  ID:1000948   fc25645f
+00021  ID:1000949   b8029088
+00022  ID:1000950   54875d0f
+00023  ID:1000951   c5f8bb94
+00024  ID:1000953   bcfe2d73
+00025  ID:1000954   a1c44cd8
+00026  ID:1000955   e304187a
+00027  ID:1000956   0943002e
+00028  ID:1000957   636664fe
+00029  ID:1000958   f99a886e
+00030  ID:1000960   6527170e
+00031  ID:1000961   0258899f
+00032  ID:1000962   ce9c77c7
+00033  ID:1000963   50878afe
+00034  ID:1000964   391a8ace
+00035  ID:1000965   7a2412c3
+00036  ID:1000967   978f85d9
+00037  ID:1000968   4844664f
+00038  ID:1000969   d0df2860
+00039  ID:1000970   d647bd5f
+00040  ID:1000971   efc8d22b
+00041  ID:1000972   740c09d3
+00042  ID:1000974   d59c19cb
+00043  ID:1000975   665bf7e7
+00044  ID:1000976   b0553de7
+00045  ID:1000977   a1345d74
+00046  ID:1000978   79582883
+00047  ID:1000979   9eeb5556
+00048  ID:1000981   42f48da5
+00049  ID:1000982   692ece58
+00050  ID:1000983   c546657a
+00051  ID:1000984   d3f40021
+00052  ID:1000985   48a029eb
+00053  ID:1000986   cfdd5788
+
+--- Terrains ---
+00000  ID:1017128   1bc7c4e5
+00001  ID:1017129   a1bbc2a7
+00002  ID:1017130   eea8283a
+00003  ID:1017131   df8c2996
+00004  ID:1017132   555fc6d5
+00005  ID:1017133   bae4afe4
+00006  ID:1017134   e0b03ba1
+00007  ID:1017135   9d720e80
+00008  ID:1017136   ea07ad3c
+00009  ID:1017137   8d3e7b7a
+00010  ID:1017138   f88d85ef
+00011  ID:1017139   642c527f
+00012  ID:1017140   9e9cf6d9
+00013  ID:1017141   25d1ffe3
+00014  ID:1017142   032d2a07
+00015  ID:1017143   2be62ad5
+00016  ID:1017144   f12de76b
+00017  ID:1017145   36b01384
+00018  ID:1017146   c49ca8ec
+00019  ID:1017147   97cea276
+00020  ID:1017148   5411d023
+00021  ID:1017149   bc284831
+00022  ID:1017150   ccdde194
+00023  ID:1017151   5e776a2e
+00024  ID:1017152   691b4f60
+00025  ID:1017153   6969aa27
+00026  ID:1017154   f171f224
+00027  ID:1017155   ef84a278
+00028  ID:1017156   de9daddf
+00029  ID:1017157   a442b85f
+00030  ID:1017158   faf5614f
+00031  ID:1017159   182d88a3
+00032  ID:1017160   a998adb5
+00033  ID:1017161   32f733f1
+00034  ID:1017162   2d290654
+00035  ID:1017163   a0a50818
+00036  ID:1017164   fcd251b2
+00037  ID:1017165   113270c7
+00038  ID:1017166   0080562c
+00039  ID:1017167   2b1d563c
+00040  ID:1017168   502a2a0f
+00041  ID:1017169   1076f4b1
+00042  ID:1017170   0ba862fe
+00043  ID:1017171   29eb5e0b
+00044  ID:1017172   b3ba5802
+00045  ID:1017173   282c39e1
+00046  ID:1017174   59dada05
+00047  ID:1017175   955c8611
+00048  ID:1017176   b1c69ddf
+00049  ID:1017177   42b48bbc
+00050  ID:1017178   86cc2fe9
+00051  ID:1017179   af900db1
+00052  ID:1017180   feef6a07
+00053  ID:1017181   29fc7919
+00054  ID:1017182   ea642bc4
+00055  ID:1017183   9bd01e1c
+00056  ID:1017184   6910e4f0
+00057  ID:1017185   c0a95567
+00058  ID:1017186   0a647cdb
+00059  ID:1017187   6761c833
+00060  ID:1017188   80afbfe2
+00061  ID:1017189   3c041ed1
+00062  ID:1017190   375b3295
+00063  ID:1017191   311741c5
+00064  ID:1017192   734baf0d
+00065  ID:1017193   6ec478f0
+00066  ID:1017194   24eca726
+00067  ID:1017195   7e15b0b7
+00068  ID:1017196   03a52e3f
+00069  ID:1017197   3149d3cc
+00070  ID:1017198   91bd6762
+00071  ID:1017199   351717d5
+00072  ID:1017200   88a78deb
+00073  ID:1017201   81ef1bfd
+00074  ID:1017202   3f4f74ca
+00075  ID:1017203   c8fec49b

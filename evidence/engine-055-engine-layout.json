@@ -1,0 +1,178 @@
+[
+  {
+    "path": "/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/engine-055/engine.elf",
+    "entry": 6538368,
+    "interpreterCount": 0,
+    "headers": [
+      {
+        "type": 1,
+        "flags": 5,
+        "offset": 16384,
+        "address": 0,
+        "filesz": 7235376,
+        "memsz": 7235376,
+        "alignment": 16384
+      },
+      {
+        "type": 1,
+        "flags": 4,
+        "offset": 7251760,
+        "address": 7235376,
+        "filesz": 2045592,
+        "memsz": 2045592,
+        "alignment": 4096
+      },
+      {
+        "type": 1,
+        "flags": 6,
+        "offset": 9306112,
+        "address": 9289728,
+        "filesz": 182128,
+        "memsz": 182128,
+        "alignment": 16384
+      },
+      {
+        "type": 1,
+        "flags": 6,
+        "offset": 9502720,
+        "address": 9486336,
+        "filesz": 415552,
+        "memsz": 1891012,
+        "alignment": 16384
+      },
+      {
+        "type": 7,
+        "flags": 4,
+        "offset": 9297352,
+        "address": 9280968,
+        "filesz": 0,
+        "memsz": 8,
+        "alignment": 8
+      },
+      {
+        "type": 2,
+        "flags": 6,
+        "offset": 9474872,
+        "address": 9458488,
+        "filesz": 512,
+        "memsz": 512,
+        "alignment": 8
+      },
+      {
+        "type": 1685382482,
+        "flags": 4,
+        "offset": 9306112,
+        "address": 9289728,
+        "filesz": 182128,
+        "memsz": 182128,
+        "alignment": 1
+      },
+      {
+        "type": 1685382480,
+        "flags": 4,
+        "offset": 9038508,
+        "address": 9022124,
+        "filesz": 164652,
+        "memsz": 164652,
+        "alignment": 4
+      },
+      {
+        "type": 1685382481,
+        "flags": 6,
+        "offset": 0,
+        "address": 0,
+        "filesz": 0,
+        "memsz": 0,
+        "alignment": 0
+      }
+    ]
+  },
+  {
+    "path": "/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/engine-055/engine/engine.oelf",
+    "entry": 6538368,
+    "interpreterCount": 1,
+    "headers": [
+      {
+        "type": 1,
+        "flags": 5,
+        "offset": 16384,
+        "address": 0,
+        "filesz": 9289728,
+        "memsz": 9289728,
+        "alignment": 16384
+      },
+      {
+        "type": 1627389968,
+        "flags": 4,
+        "offset": 9306112,
+        "address": 9289728,
+        "filesz": 212992,
+        "memsz": 212992,
+        "alignment": 16384
+      },
+      {
+        "type": 1,
+        "flags": 6,
+        "offset": 9519104,
+        "address": 9502720,
+        "filesz": 399168,
+        "memsz": 1874640,
+        "alignment": 16384
+      },
+      {
+        "type": 1627389953,
+        "flags": 4,
+        "offset": 9519104,
+        "address": 9502720,
+        "filesz": 80,
+        "memsz": 80,
+        "alignment": 8
+      },
+      {
+        "type": 2,
+        "flags": 6,
+        "offset": 74396880,
+        "address": 74396880,
+        "filesz": 1120,
+        "memsz": 1120,
+        "alignment": 8
+      },
+      {
+        "type": 3,
+        "flags": 4,
+        "offset": 16384,
+        "address": 0,
+        "filesz": 21,
+        "memsz": 21,
+        "alignment": 1
+      },
+      {
+        "type": 7,
+        "flags": 4,
+        "offset": 9297352,
+        "address": 9280968,
+        "filesz": 0,
+        "memsz": 8,
+        "alignment": 32
+      },
+      {
+        "type": 1685382480,
+        "flags": 4,
+        "offset": 9038508,
+        "address": 9022124,
+        "filesz": 164652,
+        "memsz": 164652,
+        "alignment": 4
+      },
+      {
+        "type": 1627389952,
+        "flags": 4,
+        "offset": 73933472,
+        "address": 0,
+        "filesz": 464528,
+        "memsz": 0,
+        "alignment": 16
+      }
+    ]
+  }
+]

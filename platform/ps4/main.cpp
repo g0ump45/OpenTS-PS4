@@ -64,7 +64,7 @@ int main(int argc,char **argv) {
     mkdir(user,0777);
     ot_log_init();
     ot_log_stage("ENGINE_MAIN_ENTERED");
-    fprintf(stderr,"PS4_ENGINE_START 0.5.4 desync recovery: POSIX USB export, embedded reports, Android unchanged\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.5.5 Android 1.4.4 walking compatibility; missing-intro alignment; Android unchanged\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST

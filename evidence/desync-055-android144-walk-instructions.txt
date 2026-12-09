@@ -1,0 +1,45 @@
+  580b6c: 94050ad9     	bl	0x6c36d0 <atan2@plt>
+  580b70: b0ffe1a8     	adrp	x8, 0x1b5000 <IsometricTileTypeClass::Get_Tile_Image(int, unsigned char**, int, int)::_tilemask+0x3917>
+  580b74: aa1303e0     	mov	x0, x19
+  580b78: fd47b101     	ldr	d1, [x8, #0xf60]
+  580b7c: d0ffe1a8     	adrp	x8, 0x1b6000 <Obfuscate(char const*)::_addbits+0x48>
+  580b80: fd439d08     	ldr	d8, [x8, #0x738]
+  580b84: f9400268     	ldr	x8, [x19]
+  580b88: 1e612800     	fadd	d0, d0, d1
+  580b8c: f9405908     	ldr	x8, [x8, #0xb0]
+  580b90: 1e681800     	fdiv	d0, d0, d8
+  580b94: 1e780017     	fcvtzs	w23, d0
+  580b98: 92403ee1     	and	x1, x23, #0xffff
+  580b9c: d63f0100     	blr	x8
+  580ba0: f9400a60     	ldr	x0, [x19, #0x10]
+  580ba4: f9400008     	ldr	x8, [x0]
+  580ba8: f9418908     	ldr	x8, [x8, #0x310]
+  580bac: d63f0100     	blr	x8
+  580bb0: 2a0003f5     	mov	w21, w0
+  580bb4: f9400a60     	ldr	x0, [x19, #0x10]
+  580bb8: b81ec3b5     	stur	w21, [x29, #-0x14]
+  580bbc: f9400008     	ldr	x8, [x0]
+  580bc0: f9418108     	ldr	x8, [x8, #0x300]
+  580bc4: d63f0100     	blr	x8
+  580bc8: 1287ffc8     	mov	w8, #-0x3fff
+  580bcc: aa0003f6     	mov	x22, x0
+  580bd0: 910023e0     	add	x0, sp, #0x8
+  580bd4: 0b0802e8     	add	w8, w23, w8
+  580bd8: aa0103f7     	mov	x23, x1
+  580bdc: 910003e1     	mov	x1, sp
+  580be0: 1e620100     	scvtf	d0, w8
+  580be4: 1e680800     	fmul	d0, d0, d8
+  580be8: 1e6202c8     	scvtf	d8, w22
+  580bec: 94050a9d     	bl	0x6c3660 <sincos@plt>
+  580bf0: 1e620280     	scvtf	d0, w20
+  580bf4: 6d400be1     	ldp	d1, d2, [sp]
+  580bf8: d360fec8     	lsr	x8, x22, #32
+  580bfc: f9400a60     	ldr	x0, [x19, #0x10]
+  580c00: b81e83b7     	stur	w23, [x29, #-0x18]
+  580c04: 1e600821     	fmul	d1, d1, d0
+  580c08: 1e600840     	fmul	d0, d2, d0
+  580c0c: 1e620102     	scvtf	d2, w8
+  580c10: 1e682821     	fadd	d1, d1, d8
+  580c14: 1e603840     	fsub	d0, d2, d0
+  580c18: 1e780028     	fcvtzs	w8, d1
+  580c1c: 1e780009     	fcvtzs	w9, d0

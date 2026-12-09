@@ -1,0 +1,4 @@
+PASS 1510 native source files match the frozen SHA256 manifest and retained Ubuntu-24.04 native build source.
+PASS Android 1.4.4 reference source/APK hashes unchanged.
+PASS 128 paired Android/PS4-host state samples through frame 3584; scheduled host completion at frame 3600.
+Physical PS4 acceptance remains required.

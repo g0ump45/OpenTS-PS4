@@ -1,0 +1,1 @@
+PASS compatibility assertions: southwest full heading 47843 produces (13677,16000); wrapped short -17693 produces (13677,16001). Existing float-math and network free-unit threshold checks also pass.

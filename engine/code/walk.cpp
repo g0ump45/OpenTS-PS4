@@ -14,6 +14,10 @@
 #include "always.h"
 
 #include "walk.h"
+#ifdef OPENTS_PS4
+#include "android_sim_compat.h"
+#include "android_lan_game.h"
+#endif
 
 #include "_map.h"
 #include "_rules.h"
@@ -512,7 +516,23 @@ void WalkLocomotionClass::Movement_AI(bool first_pass)
 		Do_Turn(face);
 
 		Cell old_cell = LinkedTo->Get_Cell();
+#ifdef OPENTS_PS4
+		Coord new_coord;
+		if (Android_LAN_Active()) {
+			// Android 1.4.4's ARM64 walking code retains the full converted
+			// heading for movement, before the displayed 16-bit facing wraps.
+			auto from = LinkedTo->Get_Coord();
+			auto center = LinkedTo->Center_Coord();
+			double radians = ps4_android::Walking_Radians(std::atan2(
+				double(center.Y) - double(HeadToCoord.Y), double(HeadToCoord.X) - double(center.X)));
+			new_coord = Coord(from.X + std::cos(radians) * speed,
+				from.Y - std::sin(radians) * speed, from.Z);
+		} else {
+			new_coord = Move_Coord(LinkedTo->Get_Coord(), face, speed);
+		}
+#else
 		Coord new_coord = Move_Coord(LinkedTo->Get_Coord(), face, speed);
+#endif
 		Cell new_cell = new_coord.As_Cell();
 
 		if (old_cell != new_cell) {

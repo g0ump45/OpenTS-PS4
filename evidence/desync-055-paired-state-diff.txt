@@ -1,0 +1,55 @@
+--- Android
+
++++ PS4-host
+
+@@ -1,16 +1,16 @@
+
+ TS Sync
+ 
+ Version zzz
+-Internal Version 0.2.0
++Internal Version 0.2.0-ps4-controls
+ Release Build: unknown on unknown - unknown
+ Local house: H2 Computer
+ Session identity: (lobby) scenario=GDI1A.MAP seed=0001e240 players=2
+ Seed: 0001e240
+ Session type: 3
+ FPU control word: 0
+-CPU vendor: 
++CPU vendor: GenuineIntel 
+ Frames: 905
+-Average FPS: 17
++Average FPS: 16
+ Max MaxAhead: 6
+ Latency setting: 1
+ Game speed setting: 2
+@@ -21,7 +21,7 @@
+
+ Frame 904 slot 136 3a3560dc
+ Frame 903 slot 135 06e91034
+ Frame 902 slot 134 6cb07542
+-Frame 901 slot 133 b4abd0fd
++Frame 901 slot 133 e527cf80
+ Frame 900 slot 132 c6b46855
+ Frame 899 slot 131 df7a9bea
+ Frame 898 slot 130 4ee5a00e
+@@ -293,7 +293,7 @@
+
+ COORD: 12480, 15680,  624  Facing:191  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+ COORD: 13504, 15808,  624  Facing:156  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed: 256  NavCom:Cell(4128814)
+ COORD: 13376, 16064,  624  Facing:156  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed: 256  NavCom:Cell(4128814)
+-COORD: 13580, 16096,  624  Facing:156  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed: 256  NavCom:Cell(4128814)
++COORD: 13580, 16097,  624  Facing:156  Mission: 2  Type:0(E1)          Tgt:None(0)          Speed: 256  NavCom:Cell(4128814)
+ COORD: 13632, 17856,  624  Facing: 64  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+ COORD: 13632, 18112,  624  Facing:192  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+ COORD: 12769, 16512,  719  Facing:128  Mission: 5  Type:0(E1)          Tgt:None(0)          Speed:   0  NavCom:None(0)
+@@ -538,7 +538,7 @@
+
+ Object 106    15744, 16000,  728  Terrain    Type:37(TREE24)       Owner: NONE
+ Object 107    13685, 16000,  624  Anim       Type:248(DROPPOD)     Owner: NONE
+ Object 108    13376, 16064,  624  Infantry   Type:0(E1)            Owner: GDI
+-Object 109    13580, 16096,  624  Infantry   Type:0(E1)            Owner: GDI
++Object 109    13580, 16097,  624  Infantry   Type:0(E1)            Owner: GDI
+ Object 110    15488, 16256,  728  Building   Type:125(CA0005)      Owner: Neutral2
+ Object 111    15232, 16256,  728  Terrain    Type:38(TREE25)       Owner: NONE
+ Object 112    15488, 16256,  728  ParticleSystem Type:0(SmallGreySSys) Owner: NONE

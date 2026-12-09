@@ -64,5 +64,9 @@ void Choose_Side(int side)
 		return;
 	}
 
+#if defined(__ANDROID__) || defined(OPENTS_PS4)
+	// Match Android: an absent faction movie must not enter a network movie vote.
+	if (side == 1 || side == 2) return;
+#endif
 	Play_Movie("INTRO.VQA");
 }

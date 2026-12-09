@@ -1,8 +1,8 @@
 # Game data, first-run setup, saves and logs
 
-## Current build: LAN Test 0.5.0
+## Current build: Crossplay Test 0.5.5
 
-If game files are already installed, launch **OpenTS LAN Test 0.5.0**. It detects `/data/opents-ps4/data` and opens the engine directly. You do not need to download or import again, and movie archives remain optional. This build replaces the PS4 engine presentation path that triggered the reported SDL software-renderer viewport assertion. It writes RGB565 frames and the cursor to the SDL window framebuffer using surface blits, without creating an SDL renderer or using its command queue. Engine initialization and resize detection use the surface dimensions rather than querying an absent renderer. The current build uses cached nearest-neighbour scaling for 32-bit output, retains the pacing fix and logs aggregate display timings every five seconds. Setup, saves/settings, installed data, HTTPS trust and USB logging are retained.
+Launch **OpenTS-PS4 (C&C TS & FS)** after installing the 0.5.5 test package. It detects existing game data and opens the engine directly. Downloads and imports install to **`/data/opents-ps4/data`** on the PS4 internal drive; a USB installation uses **`USB:/opents-ps4/data`**. Keep existing data and saves when updating. Movies are optional. This PS4 build includes the Android 1.4.4 network walking compatibility correction; physical console crossplay acceptance remains required.
 
 ## First-run setup
 

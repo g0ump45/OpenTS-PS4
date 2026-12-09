@@ -1,0 +1,12 @@
+{
+  "reference": "unchanged Android 1.4.4 ARM64 APK",
+  "apkSha256": "1353cf2f12b51c10d0bdd286dfbf7eae3886b9c56e5fff8b70092db63f4c7626",
+  "test": "PS4 hosted engine vs read-only Android emulator over local UDP bridge",
+  "seed": 123456,
+  "scenario": "GDI1A.MAP",
+  "sharedSamples": 128,
+  "lastComparedFrame": 3584,
+  "mismatches": [],
+  "hostFrame3600Complete": true,
+  "physicalPS4Tested": false
+}

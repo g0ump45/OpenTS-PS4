@@ -14,6 +14,15 @@ int main(){
         old_differences+=std::sin(v)!=ps4_android::Sin(v);
     }
     assert(old_differences>0);
+    // Binary-reference regression: retaining 47843 instead of wrapping it
+    // to -17693 moves this infantry southwest to y=16000, not y=16001.
+    double heading=std::atan2(-32.0,-254.0);
+    double radians=ps4_android::Walking_Radians(heading);
+    assert(int(13685+std::cos(radians)*8)==13677);
+    assert(int(16000-std::sin(radians)*8)==16000);
+    constexpr double step=(360.0/65534.0)*0.01745329251994329576923690768489f;
+    double wrapped=(-17693-16383)*-step;
+    assert(int(16000-std::sin(wrapped)*8)==16001);
     double pi=3.141592653589793;
     int old_height=int(80+2*std::sin(pi)),android_height=int(80+2*double(::sinf(float(pi))));
     assert(old_height!=android_height&&int(80+2*ps4_android::Sin(pi))==android_height);
