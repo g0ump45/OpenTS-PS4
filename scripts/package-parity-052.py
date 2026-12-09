@@ -13,7 +13,8 @@ import xml.etree.ElementTree as ET
 root=Path(__file__).resolve().parents[1]
 sdk=Path(os.environ['OO_PS4_TOOLCHAIN']).resolve()
 flavor='engine'
-title_id,tail,title='OTPS40024','OPENTSPS4ENGN052','OpenTS Features Test 0.5.2'
+branding=json.loads((root/'platform/ps4/assets/branding.json').read_text())
+title_id,tail,title='OTPS40024','OPENTSPS4ENGN052',branding['installedTitle']
 content=f'IV0000-{title_id}_00-{tail}'
 assert len(content)==36
 out=root/'build/engine-052'/flavor
@@ -35,7 +36,9 @@ with (root/f'evidence/engine-052-{flavor}-package.txt').open('w') as log:
  for path in modules:
   target=out/path;target.parent.mkdir(parents=True,exist_ok=True)
   shutil.copy2(sdk/'samples/SDL2'/path,target)
- run(sys.executable,root/'scripts/icon.py',out/'sce_sys/icon0.png')
+ icon=root/'platform/ps4/assets'/branding['icon']
+ assert hashlib.sha256(icon.read_bytes()).hexdigest()==branding['iconSha256']
+ shutil.copy2(icon,out/'sce_sys/icon0.png')
  sfo=out/'sce_sys/param.sfo'
  run(tools/'PkgTool.Core','sfo_new',sfo)
  fields=[('APP_TYPE','Integer',4,'1'),('APP_VER','Utf8',8,'00.56'),('ATTRIBUTE','Integer',4,'0'),
@@ -43,7 +46,7 @@ with (root/f'evidence/engine-052-{flavor}-package.txt').open('w') as log:
  ('SYSTEM_VER','Integer',4,'0'),('TITLE','Utf8',128,title),('TITLE_ID','Utf8',12,title_id),('VERSION','Utf8',8,'00.56')]
  for key,kind,size,value in fields:
   run(tools/'PkgTool.Core','sfo_setentry',sfo,key,'--type',kind,'--maxsize',size,'--value',value)
- notices=['docs/SETUP-LICENSES.txt','docs/GAME-DATA.md','docs/ANDROID-PARITY.md','docs/PARITY-052-RELEASE-NOTES.md','docs/NETWORK-TLS-LICENSE.txt','LICENSE.md']
+ notices=['docs/SETUP-LICENSES.txt','docs/GAME-DATA.md','docs/ANDROID-PARITY.md','docs/PARITY-052-RELEASE-NOTES.md','docs/NETWORK-TLS-LICENSE.txt','docs/PS4-BRANDING.md','LICENSE.md']
  for path in notices:
   target=out/path;target.parent.mkdir(parents=True,exist_ok=True)
   shutil.copy2(root/path,target)
