@@ -1,0 +1,8 @@
+PASS usb0 live stdout/stderr/stage writes; append and previous log preservation
+PASS usb1 live stdout/stderr/stage writes; append and previous log preservation
+PASS internal live stdout/stderr/stage writes; append and previous log preservation
+PASS access_first live logs and measured access status
+PASS root_fallback live logs and measured access status
+PASS unprepared_root live logs and measured access status
+PASS probe_anchor live logs and measured access status
+PASS persistent results rendering, bounds guards and missing-destination case

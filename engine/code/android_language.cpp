@@ -1,8 +1,11 @@
 #include "always.h"
 #include "language/language.h"
+#include "language_resources.h"
+#include <fstream>
+#include <vector>
 
 #if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
-char const * Android_Fetch_String(int id)
+static char const * Android_English_String(int id)
 {
     switch (id) {
         case TXT_NONE: return " ";
@@ -757,4 +760,38 @@ char const * Android_Fetch_String(int id)
         default: return "";
     }
 }
+static std::map<unsigned, std::string> & Android_Language_Strings()
+{
+    static std::map<unsigned, std::string> strings;
+    return strings;
+}
+
+static unsigned AndroidLanguageCode;
+
+void Android_Init_Language()
+{
+    std::ifstream choice(".opents-game-language");
+    std::string language;
+    choice >> language;
+    unsigned code = language == "es" ? 10 : language == "fr" ? 12 : language == "de" ? 7 : 0;
+    AndroidLanguageCode = code;
+    if (!code) return;
+    std::ifstream file("LANGUAGE.DLL", std::ios::binary | std::ios::ate);
+    auto size = file.tellg();
+    if (!file || size <= 0 || size > 4 * 1024 * 1024) return;
+    file.seekg(0);
+    std::vector<unsigned char> bytes(static_cast<size_t>(size));
+    if (file.read(reinterpret_cast<char *>(bytes.data()), bytes.size()))
+        Read_Language_Strings(bytes, code, Android_Language_Strings());
+}
+
+char const * Android_Fetch_String(int id)
+{
+    char const * english = Android_English_String(id);
+    auto const & strings = Android_Language_Strings();
+    auto found = strings.find(id);
+    if (found != strings.end() && Compatible_Language_Format(english, found->second)) return found->second.c_str();
+    return english;
+}
+
 #endif

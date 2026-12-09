@@ -1,6 +1,20 @@
-# Game data, saves and USB logs
+# Game data, first-run setup, saves and logs
 
-Insert a writable USB drive **before launching** the USB Logs Test. Put the complete legally obtained Tiberian Sun game data in this layout:
+## First-run setup in Game Files Test 0.4.8
+
+If no usable game data is found, the app opens **Install game files**, following the Android first-run flow. You can select English, Spanish, German or French, download the freeware packages, choose an installed game folder, or choose a ZIP containing one installation. The screen is drawn without game assets, so setup works before TIBSUN.MIX is installed.
+
+Use the DualShock 4 D-pad to select a row, Cross to confirm, and Circle to go back or cancel a running installation. Select the language row to cycle languages; Left/Right also change it. Download opens a size/storage confirmation. Keep the screen open and the network connected. Cancelled downloads retain their partial files; choosing Download again resumes them. Every completed archive is checked against its pinned length and SHA256 before extraction. A failed check appears on screen and in the log.
+
+Choose folder and Choose ZIP open a browser for USB0, USB1 or `/data/opents-ps4`. For a folder, navigate to the installed game's root and select **Use this installation folder**. ZIP selection imports directly. Nested INI, MIX and MOVIES layouts are supported. Choose one installation, not a disc image or an executable installer. Copies preserve settings and saves and exclude executable files. Only data files are imported; LANGUAGE.DLL is parsed as text-resource data and is never executed.
+
+**Downloads and imports install to `/data/opents-ps4/data` on the PS4 internal drive.** You do not have to prepare a data folder when using Download. The app creates its own storage. After completion select **Start game**, or close and relaunch from the PS menu. If installation was interrupted while committing files, the pending marker returns you to setup until a retry succeeds.
+
+The menu and installer have local test coverage. Native display, HTTPS/TLS, archive extraction, language rendering and the full engine still require testing on the console. A successful host test is not a claim that the PS4 game starts.
+
+## Manual data placement
+
+You may still place a complete legally obtained installation directly on USB:
 
 ```text
 USB root/
@@ -8,19 +22,25 @@ USB root/
     data/
       tibsun.mix
       local.mix
-      [all other game data files and folders]
+      [all remaining complete game data]
     logs/
-      opents-ps4.log       (created automatically)
-      previous-menu.log   (copied from internal storage if present)
-      previous-boot.log   (copied from internal storage if present)
+      opents-ps4.log
 ```
 
-The data directory is `/mnt/usb0/opents-ps4/data` or `/mnt/usb1/opents-ps4/data` on the console. `tibsun.mix` and `local.mix` must be directly inside `data`, not inside another installation folder. Those two files identify a candidate folder; they are not the entire required game data. Original game files are not supplied with this project.
+On your PC's current USB drive that is **`J:\opents-ps4\data`**. On PS4 it is `/mnt/usb0/opents-ps4/data` or `/mnt/usb1/opents-ps4/data`. MIX names are detected without regard to case. `tibsun.mix` must be directly inside `data`; it identifies an installation but is not the entire game. Some installations have a loose `local.mix`; the freeware installer keeps it inside TIBSUN.MIX, so a separate copy is not required.
 
-Alternatively, put the full data at **`/data/opents-ps4/data`** on internal storage. The engine checks internal data first, then USB0, USB1 and `/app0/data`.
+The internal manual destination is `/data/opents-ps4/data`. Search order is internal, USB0, USB1 and `/app0/data`. Game files are not bundled with the PKG or source archive. Existing complete data skips first-run setup.
 
-Saves and settings stay at **`/data/opents-ps4/user`**. They are separate from game data and USB logs.
+For imports, the source folder or ZIP may be elsewhere on the USB: the browser locates it, then copies the supported game data to internal storage. Leave several GB free internally; allow roughly 3 GB for English setup, 4 GB for Spanish, 4.5 GB for German and 3.5 GB for French. The PS4 storage API has not yet been validated, so these are guidance amounts; storage write errors stop setup and appear in the log.
 
-The new USB Logs Test prefers a writable USB0, then USB1, and appends application stdout, stderr and startup stages to `opents-ps4/logs/opents-ps4.log`. Standard output and error are unbuffered. The file is opened with synchronous writes where supported; stage markers are also flushed to storage. Existing reports are retained. If neither USB can be opened for writing, logging falls back to `/data/opents-ps4/user/menu.log`. Insert the USB before launch and leave it connected while the application runs; live USB insertion/removal is not supported.
+## Saves and settings
 
-This change requires the new build; Controls Test 0.4 cannot acquire USB logging automatically. It cannot capture PS4 system crash dumps or failures before the application logger runs, and it does not establish a fix for CE-34878-0. A missing report is possible. Close the application before removing the drive, then share the files from `opents-ps4/logs`.
+Saves and settings remain at **`/data/opents-ps4/user`**, separate from game data and logs. Setup never imports SUN.INI, KEYBOARD.INI, DDRAW.INI, SPAWN files or QUEST saves over these. Language choice and managed language filenames are recorded in the data directory. English setup is the safest first console test; localized game text/voice/movie support follows the Android data packages and resource reader but still needs native verification.
+
+## USB logs
+
+Insert the writable USB before launching and keep it connected. The new engine uses the current-process GoldHEN SDK access method confirmed by your USB Raw Reply Test 0.4.7. It requests access before opening the engine logger. It does not modify console firmware.
+
+Logging prefers USB0, then USB1. The drive must already contain either the `opents-ps4` folder or the `OpenTS-PS4-USB-TEST.log` created by 0.4.7, to distinguish the real drive from empty mount placeholders. Your successful test log provides that anchor. Logs append to **`opents-ps4/logs/opents-ps4.log`**; if the nested folder cannot be opened, the root fallback is **`OpenTS-PS4.log`**. If no writable USB is available, use `/data/opents-ps4/user/menu.log` internally. Existing internal reports are copied to USB when possible.
+
+Application stdout/stderr and startup stages are unbuffered, with synchronous writes where supported. This cannot capture PS4 system crash dumps or failures before the application logger. Close the app before removing USB. Share `opents-ps4/logs/opents-ps4.log` (or the root fallback) after a test.

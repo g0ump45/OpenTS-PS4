@@ -1,0 +1,4 @@
+-- Could NOT find Gettext (missing: GETTEXT_MSGMERGE_EXECUTABLE GETTEXT_MSGFMT_EXECUTABLE) 
+-- Configuring done (6.0s)
+-- Generating done (3.5s)
+-- Build files have been written to: /tmp/opents-setup-check/build

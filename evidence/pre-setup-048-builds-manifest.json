@@ -1,0 +1,314 @@
+[
+  {
+    "name": "arm64-crossplay-notes-receipt.json",
+    "sha256": "ad4e978239b3365cdfbf87d49885888cecc069bc9b0d80ace8f5ef357044b708"
+  },
+  {
+    "name": "OpenTS-A-1.4.3-crossplay-preview-20261208-source.zip",
+    "sha256": "062be2cddcd1ec81f0a0732567e67ab4e42c95a89bc3be1f557bf05ca5d57c1f"
+  },
+  {
+    "name": "OpenTS-A-1.4.3-crossplay-preview-20261208.apk",
+    "sha256": "93e2daf08446eab39798964a39cce046ac53bd6f6f958ca744114c265ea83746"
+  },
+  {
+    "name": "OpenTS-A-1.4.3-crossplay-preview-20261208.apk.idsig",
+    "sha256": "d45278e900de1eb39154b992f45908b475d3789c6ba0530777ea333d378e8162"
+  },
+  {
+    "name": "OpenTS-A-v1.4.3-source.zip",
+    "sha256": "3b4bb9e1d47d1bd342e8affb84e19d13f6977c95effabd2791bdb8889e78b945"
+  },
+  {
+    "name": "OpenTS-A-v1.4.3.apk",
+    "sha256": "cb93b7f975c4662df9ce23d2cc4a5e6c8b91f70f75b6090f4ad41e78aba75dd3"
+  },
+  {
+    "name": "OpenTS-A-v1.4.3.apk.idsig",
+    "sha256": "b22cfceb40458f8afd1e50d1998e1c182b6a1a24a9bfa9254fbb465592924965"
+  },
+  {
+    "name": "OpenTS-A-v1.4.4-source.zip",
+    "sha256": "926d6faf39b71a48549b90dcf0bac9aa9d23879fbfe95d4a8e33dfdf5777039d"
+  },
+  {
+    "name": "OpenTS-A-v1.4.4.apk",
+    "sha256": "1353cf2f12b51c10d0bdd286dfbf7eae3886b9c56e5fff8b70092db63f4c7626"
+  },
+  {
+    "name": "OpenTS-A-v1.4.4.apk.idsig",
+    "sha256": "5c169f9f6808a94a21f02a5740f669bfc4053c62af61f8fbe46fe7f47dd9af43"
+  },
+  {
+    "name": "OpenTS-Android-20261208-crossplay-fixes.apk",
+    "sha256": "5af723074ce22808ca611868d6d10a5f8a79daec87598c26236432f20ab8f09d"
+  },
+  {
+    "name": "OpenTS-ARM64-20261208-crossplay-fixes-NOTES.md",
+    "sha256": "cbfe8a830cde8587f2fd821180aa9faf28722b405c18214034610e73cf957d22"
+  },
+  {
+    "name": "OpenTS-ARM64-20261208-crossplay-fixes-README.md",
+    "sha256": "2b18b64d9242ce802c904de83d54b9bba92297337cc738aab0cc6415ee691357"
+  },
+  {
+    "name": "OpenTS-ARM64-20261208-crossplay-fixes-RESULTS.md",
+    "sha256": "812dd13d7bf5ee165151b858433bd5dacc72688cd069ec312e630c4928bd3c48"
+  },
+  {
+    "name": "OpenTS-ARM64-20261208-crossplay-fixes-SHA256SUMS.txt",
+    "sha256": "1f5261dbd32c2ef77372a42cd998fe35ddd147a67a0135b67dc63cba96ac7bd2"
+  },
+  {
+    "name": "OpenTS-ARM64-20261208-crossplay-fixes-source.zip",
+    "sha256": "53e4828975f121799be37bfe23e8ef019aeec86610cedd4aeae515cd11bfaa4b"
+  },
+  {
+    "name": "OpenTS-ARM64-20261208-crossplay-fixes.zip",
+    "sha256": "d4d315472fc002ef046cc914eb2289895e1d6b0c18d436ae7682c9adf06a260b"
+  },
+  {
+    "name": "OpenTS-Crossplay-Fixes-20261208-3-Builds.zip",
+    "sha256": "3e16aaee9e8a87cdbbfa295886bf4a35ebe2d09b308dad5e8286734f3d27ad20"
+  },
+  {
+    "name": "OpenTS-Crossplay-Fixes-20261208-All-3.zip",
+    "sha256": "8cfc1714b65e61cd822519142363be564af30d438b9beb6e2b46fa0eb9115743"
+  },
+  {
+    "name": "OpenTS-Crossplay-Fixes-20261208-source.zip",
+    "sha256": "2ba1edc05bd43027b9cb920ccf61d13a6d98438cf1761eea0d5211b741fcea07"
+  },
+  {
+    "name": "OpenTS-Crossplay-Tester-20261205-RISCV-and-ARM64.zip",
+    "sha256": "106b2ac312eb5511bb6bab85720be330190caa810e88e06f1db89924e0ffd1a2"
+  },
+  {
+    "name": "OpenTS-PS4-0.1-boot-test-source.zip",
+    "sha256": "a4df04273ca44003d19740d61ec9d2ef4741c3c6112c211c67b01a29af45831c"
+  },
+  {
+    "name": "OpenTS-PS4-0.1-boot-test-work.zip",
+    "sha256": "4f1fd1be4c4375f4d33a620fa38edee5e95c5e5147f7f77505fb4f3cbb33b91d"
+  },
+  {
+    "name": "OpenTS-PS4-0.1-boot-test.pkg",
+    "sha256": "7daf6f985f343ad06b2c4cdfe817b00153e107f5b2465ecdf3bfecf81c21038d"
+  },
+  {
+    "name": "OpenTS-PS4-0.1-SHA256SUMS.txt",
+    "sha256": "cb6c817871281ae8a5364f3994964d870999834cb3e1c1a34eb1351cd378f73c"
+  },
+  {
+    "name": "OpenTS-PS4-0.2-menu-test-source.zip",
+    "sha256": "23274b1f7c9c1de367ddf36a50373e15cdc7739738432782d4b6f0fb89a53b2a"
+  },
+  {
+    "name": "OpenTS-PS4-0.2-menu-test-work.zip",
+    "sha256": "346bbad51da572cc14eb5b3b6ccc472d22975f96eaf9235a082aa8028f64f468"
+  },
+  {
+    "name": "OpenTS-PS4-0.2-menu-test.pkg",
+    "sha256": "1a781493961a51f89fa4103890bf92899041e308c5d072b7ca22e1b1e25c2086"
+  },
+  {
+    "name": "OpenTS-PS4-0.2-SHA256SUMS.txt",
+    "sha256": "9ce3eae606f7a33cd6ba356b54402243966407ef67f3f9edf5b2c125012542ab"
+  },
+  {
+    "name": "OpenTS-PS4-0.3-play-test-source.zip",
+    "sha256": "d21fc04ada90f2dace774f138c86c44ca7736d805598df2f0e3a1ecc7959ceb6"
+  },
+  {
+    "name": "OpenTS-PS4-0.3-play-test-work.zip",
+    "sha256": "67ab57db8f0426a72c389f3586f33b3423601336365865e1a6143b9e1881a533"
+  },
+  {
+    "name": "OpenTS-PS4-0.3-play-test.pkg",
+    "sha256": "60a71312fffc93bfeede10d944af28942038ee0057ae960043b12b8b344e5a2f"
+  },
+  {
+    "name": "OpenTS-PS4-0.3-SHA256SUMS.txt",
+    "sha256": "3d4ee06c4f9c7359d8a249538abf127525e419391a94cfa2de1ab467fc1357b1"
+  },
+  {
+    "name": "OpenTS-PS4-0.4-controls-test-source.zip",
+    "sha256": "eb809acb4e7fbd465b5682d43f337c65889500b620f898dd080a43724c1311c4"
+  },
+  {
+    "name": "OpenTS-PS4-0.4-controls-test-work.zip",
+    "sha256": "db064bf3d0723a421aec437e40e78e82e1593a0d98d6954510b62734c2ea1012"
+  },
+  {
+    "name": "OpenTS-PS4-0.4-controls-test.pkg",
+    "sha256": "5c3cd9d15c2f16261edab3cebeecbe6db02511de08ce22de7d3cb8d71ed53a92"
+  },
+  {
+    "name": "OpenTS-PS4-0.4-SHA256SUMS.txt",
+    "sha256": "7b855d4679b22447f38d54c63c273f0cf6fd8bc50ad9011970b835037d018c17"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.1-SHA256SUMS.txt",
+    "sha256": "7a0e7f7f324e35f74943f9876ff7217c5ef916dc4892a77597385bce220ebedd"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.1-startup-check.pkg",
+    "sha256": "5a4f884861f78e2e148ee91cbc3249a23b68158106a8d9b198ed41f80038e106"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.1-usb-diagnostics-source.zip",
+    "sha256": "f3939dcd281415b1bc9f14861ac2026f5a3e5c341c550e7ad099d36505ddf06e"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.1-usb-diagnostics-work.zip",
+    "sha256": "2d3b330e9d4112b1d3b6a536c4d9ba9b9f78c7eb462e2cd28c7753379a9b6812"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.1-usb-logs-test.pkg",
+    "sha256": "3743df41f4f41303b027681c246572e40a561abdc1c55a77374fb8e8aebb8853"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.2-engine-retry.pkg",
+    "sha256": "c58520c2138dce8059045014703da4fe20c6c1e2ee44b1f7005fbd0087660385"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.2-launch-probe.pkg",
+    "sha256": "208711e46eeaa543bd9218fc027dd9da01682c0e16d3b299243062e404c15335"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.2-launch-source.zip",
+    "sha256": "f51be64fd72531ee1e0c3568bf94a2c85435cf6be5dd933262803b0c13c36259"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.2-launch-work.zip",
+    "sha256": "390b60bc48e8b3b0249683b2a2e4d2d6d1ee77f3ddb21ac712fb204a5f6b1ed2"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.2-SHA256SUMS.txt",
+    "sha256": "e147ab52fd0af58a4c820cde3a7a386692e2ff356a85e1467a73af6ec50435d5"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.2-startup-check.pkg",
+    "sha256": "17ce53c2ec5f4f7eb61365819c881ccb43da7b3f1fbe04f8c27f2b838fe7355e"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.3-SHA256SUMS.txt",
+    "sha256": "e14ea552d841f8cd370b89d886dfb9d589f5fc226e3f5669ac166748c1501260"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.3-usb-path-probe.pkg",
+    "sha256": "30acdd111eaf24773020af0374373a78d8e10878baf6db74ba427ce0e4d88cd2"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.3-usb-path-source.zip",
+    "sha256": "0da2c658c82672559c7f347f6f97d8d9dd5975d33409189f4393105ef53c8e4c"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.3-usb-path-work.zip",
+    "sha256": "d527532fa674dac16805d19e016c26c3fe0e581064a4756b2971952f502baaba"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.4-SHA256SUMS.txt",
+    "sha256": "4d4c3ad3539aee5b695db87ad72c19122ffc7a3c100f7ac3c082f247bd989804"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.4-usb-results-screen.pkg",
+    "sha256": "f67267700bd3fc7a5b2670eee7f96cfb16ad6cb9eb0300257fb97ea9dce3dc54"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.4-usb-results-source.zip",
+    "sha256": "bd4c47464091b2f0da582fbc40a5fe46a1e6d9fa7e07accd2b112e8d12f947dc"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.4-usb-results-work.zip",
+    "sha256": "16f70a40b2a4c9e06f35777e57149ddd2dc4c0f26cd227de5d4951c48a6e3393"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.5-SHA256SUMS.txt",
+    "sha256": "5de54ff14b56f0ba42c3367ac6c8be47c21d08782da95133deded207594626d8"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.5-usb-mount-check.pkg",
+    "sha256": "447586ce62733632d8f6b780cfa768f638d205f498e0a9d0955c58e4db8b40b4"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.5-usb-mount-source.zip",
+    "sha256": "be59c9c626e9fc9f2f43da5daed1b656be48b6eac4f5369e6a38d8aa50e4e264"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.5-usb-mount-work.zip",
+    "sha256": "74abb166d49d2663bda1d8a6e5308c9b6f126134c28c5787eb2f6287f657f993"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.6-SHA256SUMS.txt",
+    "sha256": "8c50be974f2d3c72516b028dbd8f310bf031e55b9edd3f10e70cb1ea8a6e7552"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.6-usb-access-source.zip",
+    "sha256": "cd6fa219d2930c0b914d6a8f48d5d5fffd47159af648a3421f51c401a857aa6e"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.6-usb-access-test.pkg",
+    "sha256": "e0ad8f91ffe70e347aad8dde8a4f73ced7305b93e736e9125a004219cf256624"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.6-usb-access-work.zip",
+    "sha256": "5fc5629369677238a4230051de51e8274d8c7916e3262f7851d6d97276d8dc34"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.7-SHA256SUMS.txt",
+    "sha256": "a1d61c32a5797b3b0cbbd90cd6fc13bffefd5ae6e4d8f460116151a9d1ef5143"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.7-usb-raw-reply-source.zip",
+    "sha256": "08aeb325aa0a72f012561ac26d7b799ed650ab402791522d4d10b8213f2d57d0"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.7-usb-raw-reply-test.pkg",
+    "sha256": "4d4e56748a109e74e4c2f46d66c6f16529f9b8fe739acd7b0e1b22e025aaac88"
+  },
+  {
+    "name": "OpenTS-PS4-0.4.7-usb-raw-reply-work.zip",
+    "sha256": "d80b02f052b32515616f8960898c31b7d65d6eacb769e8c253bf34e7669eafd5"
+  },
+  {
+    "name": "OpenTS-RISCV-20261208-crossplay-fixes-NOTES.md",
+    "sha256": "ceafbf4de0f6fd8cd8ebb1dcd8ee162bc15bd042ed7e65aa3e3f15d4d7725c29"
+  },
+  {
+    "name": "OpenTS-RISCV-20261208-crossplay-fixes-README.md",
+    "sha256": "2b18b64d9242ce802c904de83d54b9bba92297337cc738aab0cc6415ee691357"
+  },
+  {
+    "name": "OpenTS-RISCV-20261208-crossplay-fixes-RESULTS.md",
+    "sha256": "812dd13d7bf5ee165151b858433bd5dacc72688cd069ec312e630c4928bd3c48"
+  },
+  {
+    "name": "OpenTS-RISCV-20261208-crossplay-fixes-SHA256SUMS.txt",
+    "sha256": "41b3da1fad1a9cd5a175ff1f14e489c50de6bb79c16976f95704e7ccb93e95bb"
+  },
+  {
+    "name": "OpenTS-RISCV-20261208-crossplay-fixes-source.zip",
+    "sha256": "55ed6a26d642f07cb8cdb9f839b08fb1bfeb1fe4d1fff504782027352315bd12"
+  },
+  {
+    "name": "OpenTS-RISCV-20261208-crossplay-fixes.zip",
+    "sha256": "8e640542dafa51cf679c2bb7621b5a66051c90ac20100258662c7099e6a3d871"
+  },
+  {
+    "name": "riscv-github-draft-receipt.json",
+    "sha256": "b098e0230d53c471eec8f000fc4c8fef5fa6860e021b65f6a983a1da1cf15850"
+  },
+  {
+    "name": "RISCV-UPDATE-NOTES.md",
+    "sha256": "db0a60f3ed16bdd0dd420a5ad74fd804ab190f2b1b6acd7fda2f0b856240bb07"
+  },
+  {
+    "name": "update-arm64-crossplay-notes.ps1",
+    "sha256": "ba5c2c678507b964328bbcb9d59e97322a1a426f57fff5f55a248e7d8503ec24"
+  },
+  {
+    "name": "update-riscv-draft.ps1",
+    "sha256": "8edf41bd38567330dd8a30f1d11d268786a0b10d4b0d3f22a1f34cca7d5ef439"
+  }
+]

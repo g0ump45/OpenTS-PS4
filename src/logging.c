@@ -6,12 +6,24 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#ifdef OPENTS_PS4_ACCESS_ENABLED
+#include "../platform/launch/access_raw.h"
+static OtRawAccessResult access_state;
+static int access_checked;
+#endif
 
 static int log_fd = -1;
 static char destination[1024];
 static int is_directory(const char *path) {
+#if defined(OPENTS_PS4) && !defined(OPENTS_PS4_HOST_TEST)
+    /* Avoid the SDK public stat-layout mismatch for directory checks. */
+    int fd=open(path,O_RDONLY|O_DIRECTORY);
+    if(fd<0) return 0;
+    close(fd);return 1;
+#else
     struct stat st;
     return stat(path, &st) == 0 && S_ISDIR(st.st_mode);
+#endif
 }
 static int append_file(const char *path) {
     int fd;
@@ -60,12 +72,25 @@ static int try_usb(const char *root, const char *internal) {
     char folder[1024], source[1024];
     if (!root || !*root || !is_directory(root)) return 0;
     if (snprintf(folder,sizeof(folder),"%s/opents-ps4",root) >= (int)sizeof(folder)) return 0;
-    mkdir(folder,0777);
+    /* Directory-open success alone does not establish removable media. Require
+       a user-prepared folder or the known probe report before creating folders
+       below a candidate USB root. Never create the mount root itself. */
+    if (!is_directory(folder)) {
+        char anchor[1024];
+        if(snprintf(anchor,sizeof(anchor),"%s/OpenTS-PS4-USB-TEST.log",root)>=(int)sizeof(anchor)) return 0;
+        int fd=open(anchor,O_RDONLY);
+        if(fd<0) return 0;
+        close(fd);mkdir(folder,0777);
+    }
     if (snprintf(folder,sizeof(folder),"%s/opents-ps4/logs",root) >= (int)sizeof(folder)) return 0;
     mkdir(folder,0777);
     if (snprintf(destination,sizeof(destination),"%s/opents-ps4.log",folder) >= (int)sizeof(destination)) return 0;
     log_fd = append_file(destination);
-    if (log_fd < 0) return 0;
+    if (log_fd < 0) {
+        if(snprintf(destination,sizeof(destination),"%s/OpenTS-PS4.log",root)>=(int)sizeof(destination)) return 0;
+        log_fd=append_file(destination);
+        if(log_fd<0) return 0;
+    }
     snprintf(source,sizeof(source),"%s/menu.log",internal);
     copy_previous(source,folder,"previous-menu.log");
     snprintf(source,sizeof(source),"%s/../boot.log",internal);
@@ -76,6 +101,9 @@ static void open_log(void) {
     const char *internal = "/data/opents-ps4/user";
     const char *usb0 = "/mnt/usb0", *usb1 = "/mnt/usb1";
     if (log_fd >= 0) return;
+#ifdef OPENTS_PS4_ACCESS_ENABLED
+    if(!access_checked) {access_checked=1;access_state=ot_request_usb_access_raw();}
+#endif
 #if !defined(OPENTS_PS4) || defined(OPENTS_PS4_HOST_TEST)
     internal = getenv("OPENTS_PS4_TEST_USER");
     if (!internal) internal = ".";
@@ -94,6 +122,13 @@ static void open_log(void) {
     dup2(log_fd,STDOUT_FILENO); dup2(log_fd,STDERR_FILENO);
     raw_write("\n=== OPENTS-PS4 LOG SESSION ===\n");
     raw_write(destination); raw_write("\n");
+#ifdef OPENTS_PS4_ACCESS_ENABLED
+    char line[256];
+    snprintf(line,sizeof(line),"PS4_ACCESS before=0x%08x after=0x%08x version=0x%08x version_cf=%u requested=%d request=0x%08x request_cf=%u\n",
+        (unsigned)access_state.before,(unsigned)access_state.after,(unsigned)access_state.version_reply.value,
+        access_state.version_reply.carry,access_state.requested,(unsigned)access_state.request_reply.value,access_state.request_reply.carry);
+    raw_write(line);
+#endif
 }
 #if defined(OPENTS_PS4) && !defined(OPENTS_PS4_HOST_TEST)
 /* Plain .init_array entry, linked before engine objects. SDK link.x does not

@@ -1,5 +1,6 @@
 * text=auto eol=lf
 engine/** -text
+platform/setup/setup-manifests.json -text
 LICENSE.md -text
 *.png -text
 *.flac -text

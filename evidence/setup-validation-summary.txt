@@ -1,0 +1,7 @@
+Game Files Test 0.4.8 validation
+Current first-run screen: setup-first-run-menu.png (host render, not console).
+engine-048-missing-data.png is an earlier retained static-panel render, superseded by the interactive setup menu.
+Host: installer safety, SHA256 boundaries, raw LZMA offsets/CRC, folder and ZIP UI flows, download confirmation/back, language-resource parser.
+Host engine: Tiberian Sun main menu frame presented, audio callbacks/nonzero output, clean exit.
+Native: OpenOrbis build, ELF layout, early logger first, no IFUNC resolvers, PKG extraction equals inputs.
+Hardware: only the user's 0.4.7 USB probe is confirmed. The 0.4.8 engine/setup is not console-tested.

@@ -1,0 +1,22 @@
+[  7%] Built target zlibstatic
+[ 41%] Built target liblzma
+[ 97%] Built target archive_static
+[ 98%] Building CXX object setup/CMakeFiles/opents-setup.dir/setup.cpp.o
+[ 98%] Linking CXX static library libopents-setup.a
+[100%] Built target opents-setup
+[100%] Building CXX object CMakeFiles/setup-test.dir/setup_test.cpp.o
+[100%] Linking CXX executable setup-test
+[100%] Built target setup-test
+[  7%] Built target zlibstatic
+[ 40%] Built target liblzma
+[ 95%] Built target archive_static
+[ 97%] Built target opents-setup
+[ 97%] Building CXX object CMakeFiles/setup-menu-test.dir/setup_menu_test.cpp.o
+[ 98%] Building CXX object CMakeFiles/setup-menu-test.dir/pad_input.cpp.o
+[ 98%] Building CXX object CMakeFiles/setup-menu-test.dir/setup/menu.cpp.o
+[100%] Linking CXX executable setup-menu-test
+[100%] Built target setup-menu-test
+[  0%] Building CXX object CMakeFiles/language-test.dir/language_resources_test.cpp.o
+[100%] Building CXX object CMakeFiles/language-test.dir/engine/code/language_resources.cpp.o
+[100%] Linking CXX executable language-test
+[100%] Built target language-test

@@ -1,0 +1,22 @@
+RAW_047 CRT_MAIN_REACHED
+RAW_047 READBACK_PROBE
+OpenTS 0.4.7 main reached. Destination: USB: /mnt/usb0/OpenTS-PS4-USB-TEST.log. Write OK. Read-back VERIFIED
+/mnt/usb0 directory=0x0000000F write=0x0000000F
+/mnt/usb1 directory=0x00000010 write=NOT TRIED
+/mnt/usb2 directory=0x00000010 write=NOT TRIED
+/mnt/usb3 directory=0x00000010 write=NOT TRIED
+/mnt/usb4 directory=0x00000010 write=NOT TRIED
+/mnt/usb5 directory=0x00000010 write=NOT TRIED
+/mnt/usb6 directory=0x00000010 write=NOT TRIED
+/mnt/usb7 directory=0x00000010 write=NOT TRIED
+/usb0 directory=0x80020002 write=NOT TRIED
+/usb1 directory=0x80020002 write=NOT TRIED
+/usb2 directory=0x80020002 write=NOT TRIED
+/usb3 directory=0x80020002 write=NOT TRIED
+/usb4 directory=0x80020002 write=NOT TRIED
+/usb5 directory=0x80020002 write=NOT TRIED
+/usb6 directory=0x80020002 write=NOT TRIED
+/usb7 directory=0x80020002 write=NOT TRIED
+GoldHEN SDK version=0x00000100 request=0x00000000 errno=0x00000000
+VERSION RAW LOW=0x00000100 HIGH=0x00000000 CF=0x00000001
+REQUEST RAW LOW=0x00000000 HIGH=0x00000000 CF=0x00000000

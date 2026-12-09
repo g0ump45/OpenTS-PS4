@@ -1,0 +1,10 @@
+[  0%] Built target libgnu
+[  3%] Built target zlibstatic
+[  5%] Built target zlib
+[ 16%] Built target liblzma
+[ 33%] Built target archive_static
+[ 33%] Building CXX object setup/CMakeFiles/opents-setup.dir/setup.cpp.obj
+[ 33%] Linking CXX static library libopents-setup.a
+[ 34%] Built target opents-setup
+[ 34%] Linking CXX executable opents-ps4-menu.elf
+[100%] Built target opents-ps4-menu

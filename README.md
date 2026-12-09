@@ -1,4 +1,16 @@
-# OpenTS-PS4 - raw GoldHEN reply test 0.4.7
+# OpenTS-PS4 - Game Files Test 0.4.8
+
+The first-run **Install game files** menu follows Android: choose English/Spanish/German/French, download the freeware packages, import a folder, or import a ZIP. It uses the controller and needs no game assets to draw. Downloads/imports install to **`/data/opents-ps4/data`** internally; complete existing USB data also works from **`USB/opents-ps4/data`**. Settings and saves remain separate. See [game-data and setup instructions](docs/GAME-DATA.md).
+
+The user's **USB Raw Reply Test 0.4.7** photo and actual USB log confirm `/mnt/usb0` write/read-back on PS4 Pro, firmware **11.00**, GoldHEN **2.4b18.9**. The full engine now uses that same raw SDK access method before opening its USB logger. This confirms the standalone USB component only, not the new full engine's startup timing or runtime.
+
+**Game Files Test 0.4.8** uses a separate title ID, `OTPS40016`, preserving every earlier installed test and delivered build. Install `OpenTS-PS4-0.4.8-game-files-test.pkg` with USB connected, launch it, then try English setup or import. [Release notes and verification limits](docs/SETUP-048-RELEASE-NOTES.md). No console firmware changes or public publication are part of this work.
+
+The menu/import/installer-decoding/language paths are tested locally. Native engine, HTTPS downloads, controller handling, graphics/audio, campaign progression and save/load still require console validation. Earlier CE-34878-0 is not declared resolved merely because the PKG builds.
+
+---
+
+# Historical raw GoldHEN reply test 0.4.7
 
 The user's 0.4.6 photo shows **SDK `0xFFFFFFFF`, errno `0x00000100`, ACCESS REQUEST NOT CALLED**, with `/mnt` still inaccessible and internal write/read-back working. `0x100` matches the official SDK version constant. The old POSIX-style wrapper maps a carry-set raw value into errno, so the access request was blocked before being tried. Raw-return handling is the next compatibility issue to verify; USB logging is not yet confirmed.
 

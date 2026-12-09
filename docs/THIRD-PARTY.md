@@ -15,3 +15,7 @@ The 0.4 direct controller transport uses the existing OpenOrbis SDK pad and user
 USB Access Test 0.4.6 uses the MIT-licensed GoldHEN Plugin SDK declarations and an adapted minimal syscall wrapper for its VERSION and current-process JAILBREAK commands. The unmodified header and MIT license are retained in `platform/launch/goldhen/`; the adapter credits GoldHEN, and `evidence/goldhen-sdk-provenance.txt` pins revision `bcea3c7ef01dac6d7f9f49ebf9e90fe66d86f5f7`. No process memory, PRX injection or firmware-offset implementation is used.
 
 Version 0.4.7 retains the same GoldHEN MIT declarations/license. Its adapted indirect syscall assembly captures raw RAX and carry instead of converting through errno. Only the published VERSION and current-process JAILBREAK commands are called; provenance and license remain unchanged.
+
+## First-run setup libraries
+
+See [SETUP-DEPENDENCIES.md](SETUP-DEPENDENCIES.md) for pinned libarchive, XZ/liblzma and zlib source archives, licenses, manifests and native API notes.

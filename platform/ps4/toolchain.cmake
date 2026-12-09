@@ -1,5 +1,7 @@
 set(CMAKE_SYSTEM_NAME Generic)
 set(CMAKE_SYSTEM_PROCESSOR x86_64)
+set(CMAKE_ASM_COMPILER /usr/bin/clang-18)
+set(CMAKE_ASM_COMPILER_TARGET x86_64-pc-freebsd12-elf)
 set(CMAKE_C_COMPILER /usr/bin/clang-18)
 set(CMAKE_CXX_COMPILER /usr/bin/clang++-18)
 set(CMAKE_AR /usr/bin/ar)

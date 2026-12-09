@@ -23,6 +23,8 @@
 #include "video.h"
 #include "wwmouse.h"
 #include "zbuffer.h"
+#include "../setup/setup.h"
+#include "../setup/menu.h"
 #include <SDL.h>
 #include <string>
 #include <sys/stat.h>
@@ -32,6 +34,10 @@ extern "C" {
 }
 extern bool GameInFocus;
 extern "C" int ot_boot_main(int,char **);
+#ifndef OPENTS_PS4_HOST_TEST
+extern "C" void ot_missing_data_screen(const char *logpath);
+#endif
+void Android_Init_Language();
 void Reset_Surfaces();
 bool WindowedMode=false;
 void Emergency_Exit() {AudioEngine.End();Reset_Surfaces();SDL_Quit();std::exit(EXIT_FAILURE);}
@@ -57,7 +63,7 @@ int main(int argc,char **argv) {
     mkdir(user,0777);
     ot_log_init();
     ot_log_stage("ENGINE_MAIN_ENTERED");
-    fprintf(stderr,"PS4_ENGINE_START 0.4 controls test: direct DS4, SDL audio enabled, networking disabled\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.4.8 engine USB test: direct DS4, SDL audio enabled, networking disabled\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
@@ -66,15 +72,23 @@ int main(int argc,char **argv) {
     if(!data)
     for(auto path:{"/data/opents-ps4/data","/mnt/usb0/opents-ps4/data","/mnt/usb1/opents-ps4/data","/app0/data"}) {
         unsigned mask=ot_data_probe(path);fprintf(stderr,"PS4_DATA %s mask=%u\n",path,mask);
-        if(mask==3) {data=path;break;}
+        if(otsetup::ready(path)) {data=path;break;}
     }
-    if(!data) {fprintf(stderr,"PS4_DATA_MISSING: opening diagnostic screen\n");return ot_boot_main(argc,argv);}
+    if(!data) {
+        fprintf(stderr,"PS4_DATA_MISSING: data belongs at USB/opents-ps4/data or /data/opents-ps4/data\n");
+#ifndef OPENTS_PS4_HOST_TEST
+        if(!otsetup::run_menu("/data/opents-ps4/data",ot_log_path())) return EXIT_SUCCESS;
+        if(otsetup::ready("/data/opents-ps4/data")) data="/data/opents-ps4/data";
+#endif
+        if(!data) return ot_boot_main(argc,argv);
+    }
     std::string dataarg=std::string("-DATADIR=")+data,userarg=std::string("-USERDIR=")+user;
     char *engineargs[]={argv[0],dataarg.data(),userarg.data()};
     ot_log_stage("GAME_DIRECTORIES");
     if(!Parse_Command_Line(3,engineargs)||!Apply_Game_Directories()) return EXIT_FAILURE;
     // Resource fallbacks in the inherited engine also use relative file names.
     if(chdir(data)) {fprintf(stderr,"PS4_DATA_CHDIR_FAILED\n");return EXIT_FAILURE;}
+    Android_Init_Language();
     DeploymentConfig.Read_File(Data_Directory().c_str());Init_Search_Folders(DeploymentConfig.SearchPaths.c_str());
     ot_log_stage("SDL_VIDEO_INIT");
     SDL_SetMainReady();if(SDL_Init(SDL_INIT_VIDEO)) {fprintf(stderr,"PS4_SDL_FAIL %s\n",SDL_GetError());return EXIT_FAILURE;}

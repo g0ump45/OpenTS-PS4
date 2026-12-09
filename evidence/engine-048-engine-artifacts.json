@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40016",
+  "contentId": "IV0000-OTPS40016_00-OPENTSPS4ENGN008",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/engine-usb/engine.elf",
+      "bytes": 68057224,
+      "sha256": "51ff666f36271984628eb2ff0d76ee7bc141015dfe64c1d77659cbc7859f355b"
+    },
+    {
+      "path": "build/engine-usb/engine/engine.oelf",
+      "bytes": 68472104,
+      "sha256": "c1fba88b1dc19775a9bdac94bf915b8ee8a4365ce5b1abdc9f8a46d853db5529"
+    },
+    {
+      "path": "build/engine-usb/engine/eboot.bin",
+      "bytes": 8978848,
+      "sha256": "04077a9abc777683f83e33e7c88d1526bb6d625187174ba42ecc933952b51315"
+    },
+    {
+      "path": "build/engine-usb/engine/IV0000-OTPS40016_00-OPENTSPS4ENGN008.pkg",
+      "bytes": 11665408,
+      "sha256": "e028c116ec3c936cfeda7c252bc1d686a4b6d1265c34aabc518f2251d243f593"
+    }
+  ]
+}
