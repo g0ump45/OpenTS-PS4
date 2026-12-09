@@ -1,0 +1,366 @@
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/media-057-before-campaign/usb/opents-ps4/logs/opents-ps4.log
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.5.6 wall-clock timing, movie-colour bounds, cached report recovery; Android unchanged
+PS4_STAGE DATA_DETECTION
+PS4_STAGE GAME_DIRECTORIES
+[GameDirs] User directory is /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/media-057-before-campaign/user/.
+[GameDirs] Data directory is /tmp/opents-media056-campaign-data/.
+PS4_DESYNC_RECOVERY found=0 exporting_latest_limit=3
+[GameDirs] Searching /tmp/opents-media056-campaign-data/INI/.
+[GameDirs] Searching /tmp/opents-media056-campaign-data/MIX/.
+[GameDirs] Searching /tmp/opents-media056-campaign-data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT
+PS4_STAGE SDL_AUDIO_INIT
+PS4_AUDIO_SYSTEM status=0 driver=dummy error=none
+PS4_STAGE VIDEO_AND_SURFACES
+INFO: OpenTS display-test 20261205-mp2 SDL=2.0.20 driver=dummy requested=853x480
+INFO: PS4_VIDEO_BACKEND cached-nearest-scaler: no SDL renderer command queue
+INFO: OpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1024x768 initial drawable=1024x768
+INFO: OpenTS requested layout=custom frame=853x480
+INFO: OpenTS display update: window=1024x768 drawable=1024x768 viewport=0,0 1024x768 frame=853x480 dest=0,96 1024x576 flags=0x4
+PS4_PAD_INIT transport=host-raw-fixture physical=0
+Allocating new surfaces
+CompositeSurface (685x480)
+TileSurface (685x480)
+SidebarSurface (168x480)
+HiddenSurface (853x480)
+AlternateSurface (853x480)
+PS4_SURFACES_READY 853x480
+Calc_Confining_Rect(0,0,640,480)
+PS4_STAGE REGISTER_CLASSES
+PS4_AUDIO_OPEN driver=dummy rate=48000 channels=2 format=0x8120 period=1024
+Audio: SDL2 PS4 audio, 48000 Hz, 2 x 1024 frames
+PS4_AUDIO_ENGINE_INIT available=1
+PS4_ENGINE_MAIN_GAME
+PS4_STAGE MAIN_GAME
+Init Game
+Init Encryption Keys.
+Init_Keys - declarations
+Init_Keys - Load
+Init_Keys - Init fast key
+Bootstrap.....[MIX] registered PATCH.MIX count=4 size=887530 data=58
+ PATCH.MIX[MIX] registered EXPAND01.MIX count=49 size=35603549 data=684
+ EXPAND01.MIX[MIX] registered ECACHE01.MIX count=47 size=2228544 data=16031616
+ ECACHE01.MIX[MIX] registered TIBSUN.MIX count=17 size=75094416 data=300
+ TIBSUN.MIX (android early cache) TIBSUN.MIX cached CACHE.MIX[MIX] registered CACHE.MIX count=26 size=168752 data=404
+ CACHE.MIX[MIX] registered LOCAL.MIX count=317 size=18040816 data=3900
+ LOCAL.MIXWWFontClass: 219 glyphs, 16x16 cell, code page 437 order
+WWFontClass: 255 glyphs, 6x9 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x10 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 8x8 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x11 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 16x16 cell, Windows-1252 order
+ WAYPOINT.PAL done
+ Bootstrap complete
+ ...OK
+Init Mouse
+Init Secondary Mixfiles.....[MIX] registered CONQUER.MIX count=307 size=5696288 data=3780
+ CONQUER.MIX MAPS01.MIX[MIX] registered MAPS01.MIX count=21 size=3667888 data=348
+ MAPS01.MIX[MIX] registered MAPS01.MIX count=21 size=3667888 data=348
+ MAPS02.MIX[MIX] registered MAPS02.MIX count=20 size=3503408 data=332
+ MAPS02.MIX[MIX] registered MAPS02.MIX count=20 size=3503408 data=332
+ MAPS03.MIX[MIX] registered MAPS03.MIX count=18 size=3713824 data=308
+ MAPS03.MIX[MIX] registered MAPS03.MIX count=18 size=3713824 data=308
+[MIX] registered MULTI.MIX count=40 size=12165835 data=490
+ MULTI.MIX[MIX] registered SOUNDS01.MIX count=72 size=989120 data=26861528
+ SOUNDS01.MIX[MIX] registered SOUNDS.MIX count=275 size=3220720 data=3396
+ SOUNDS.MIX[MIX] registered SCORES.MIX count=34 size=75388959 data=418
+ SCORES.MIX SCORES01.MIX MOVIES01.MIX[MIX] registered MOVIES01.MIX count=42 size=489980950 data=596
+ MOVIES01.MIX[MIX] registered MOVIES01.MIX count=42 size=489980950 data=596
+ ...OK
+Init Campaigns
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Init Heaps
+Init Threads
+Reading Game Settings
+--------- Loading SUN.INI settings ---------------
+GameSpeed = 3
+Difficulty = 1
+ScrollMethod = 0
+ScrollRate = 3
+AutoScroll is ON
+DetailLevel = 2
+SideBar on RIGHT
+Sidebar Text is ON
+Sidebar Sorting is ON
+ActionLines are ON
+ToolTips are ON
+TextBackgroundColor = 12
+AutoSaveInterval = 10800
+Resolution = 853 X 480
+StretchMovies is OFF
+ScaleMode is 2, IntegerScaling is OFF
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+Emulated sound card latency default = 9
+--------- Complete -------------------------------
+Init Anim System
+Playing startup movies.
+VQA WWLOGO.VQA: opened 640x400, 130 frames at 15 fps with audio.
+INFO: PS4_VIDEO_TIMING fps=0.2 compose_ms=0.60 update_ms=0.00 frames=2 output=1024x768
+PortMaster presentation: mode=3 source=106,40 640x400 game=853x480.
+PS4_HOST_MOVIE_CAPTURE WWLOGO.VQA frame=20 size=640x400
+VQA WWLOGO.VQA: playback ended at frame 21/130 (status 20, skipped).
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+[MIX] registered GMENU.MIX count=53 size=3915431 data=646
+Init Color Remap Tables
+Creating TacticalMap
+Init Bulk Data
+RadarClass::One_Time()
+Set_View_Dimensions(0,16,685,464)
+Deleting ZBuffer
+Allocating ZBuffer (685x464)
+Deleting ABuffer
+Allocating ABuffer (685x464)
+MessageListClass::Init(Width: 677)
+MessageListClass::Set_Width(677)
+Set_View_Dimensions(exit)
+Checking available disk space
+GetDiskFreeSpaceEx failed with error code 0 - Success
+Session one time init. UniqueID is 1d5a277c
+Reading UI.INI
+UI.INI not found, using the defaults.
+Reading SOUND.INI
+ Loaded SOUND.INI
+ Loaded SOUND01.INI
+Init Rules
+Capture_Mouse()
+Theater 0: TEMPERATE
+Theater 1: SNOW
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Reading THEME.INI
+ Loaded THEME.INI
+ Loaded THEME01.INI
+Init random number
+Seed is 032494a9
+Init Commands
+Game Init Completed.
+Theme::PlaySong(30) - Repeating
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+INFO: PS4_VIDEO_TIMING fps=4.7 compose_ms=0.35 update_ms=0.00 frames=24 output=1024x768
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_CLICK menu=Artwork main menu serial=1 x=256 y=384
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+VQA TS_Title.VQA: opened 640x400, 91 frames at 15 fps with audio.
+PortMaster presentation: mode=3 source=106,40 640x400 game=853x480.
+PS4_HOST_MOVIE_CAPTURE TS_Title.VQA frame=20 size=640x400
+VQA TS_Title.VQA: playback ended at frame 21/91 (status 20, skipped).
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_CLICK menu=Artwork main menu serial=2 x=512 y=320
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED New Campaign
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_CLICK menu=New Campaign serial=3 x=512 y=160
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Difficulty
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_CLICK menu=Difficulty serial=4 x=512 y=312
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Theme::Stop(0) - Fading
+Init random number
+Seed is 0324a889
+About to load a 0 player game.
+
+----- Starting scnenario: GDI1A.MAP -----
+Player Count: 0
+Reading scenario: GDI1A.MAP
+Scen->IsRandom = false
+Loading screen LOAD400D.PCX
+Read_Scenario_INI - Filename is GDI1A.MAP
+Load_Scenario_File - GDI1A.MAP read from the file (87356 bytes)
+Clearing old scenario
+Map.Init_Clear()
+Logic.Init()
+CurrentObjects.Clear()
+Scen->Clear_All_Waypoints()
+Init_Campaigns()
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Creating new tactical map
+Initializing Theater
+Init theater TEMPERATE
+[MIX] registered TEMPERAT.MIX count=254 size=2071024 data=11872094
+[MIX] registered TEM.MIX count=3 size=7680 data=46
+[MIX] registered ISOTEMP.MIX count=1221 size=9133088 data=2735922
+ Android theater palette ready; color schemes=100
+ Android theater color schemes complete
+ Android reloading sidebar
+ Android theater initialization complete
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Calling Prep_For_Side()
+Preparing Mixfiles for Side 00.
+     Initializing SIDEC01.MIX
+[MIX] registered SIDEC01.MIX count=24 size=998096 data=380
+     Initializing SIDENC01.MIX
+[MIX] registered SIDENC01.MIX count=85 size=6934048 data=1116
+     Initializing SIDECD01.MIX
+[MIX] registered SIDECD01.MIX count=38 size=12303664 data=548
+RadarClass::Init_For_House()
+Initializeing Rules
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Calling Prep_Speech_For_Side()
+     Initializing SPEECH01.MIX
+[MIX] registered SPEECH01.MIX count=209 size=6025632 data=2604
+Calling Scen->Read_Global_INI(*RuleINI);
+Calling Rule->Addition() with scenario overrides
+Processing sides.
+Finished Rule->Addition() with scenario overrides
+Reading in scenario house types
+INFO: PS4_VIDEO_TIMING fps=6.1 compose_ms=0.38 update_ms=0.00 frames=37 output=1024x768
+ANDROID SCENARIO TRACE: BEFORE Map.Read_INI
+Loaded 258 isometric tiles consuming 1200 Kb
+ANDROID SCENARIO TRACE: AFTER Map.Read_INI
+ANDROID SCENARIO TRACE: BEFORE Post_Read_Tile_Fixup
+ANDROID SCENARIO TRACE: AFTER Post_Read_Tile_Fixup
+INFO: PS4_VIDEO_TIMING fps=0.0 compose_ms=0.48 update_ms=0.00 frames=1 output=1024x768
+Demand loading image for WB04X
+Demand loading image for WB01X
+Demand loading image for WB02X
+Demand loading image for WB03X
+[RADAR-RAWBOUNDS] rect=(0,0,88,96)
+[RADAR-SOURCE] rect=(0,0,88,96) local=(2,10,44,47) play=(0,0,48,63) RadarX=43 RadarY=75
+[RADAR-NONE] count=791 bounds=(0,0)-(87,95)
+[RADAR-FILLED] count=8444 bounds=(0,0)-(87,95) source=88x96
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-GEOM] bg=140x108 radar=140x108 rect=(15,28,140,108) zoom=1.590909 rad=(0,16) off=(15,12)
+MessageListClass::Init(Width: 677)
+PortMaster mission load: 48531 ms (FSNOD01.MAP)
+Campaign intro: player side=0, faction alias=INTR1.VQA
+VQA INTR1.VQA: opened 640x400, 2716 frames at 15 fps with audio.
+PortMaster presentation: mode=3 source=106,40 640x400 game=853x480.
+PS4_HOST_MOVIE_CAPTURE INTR1.VQA frame=20 size=640x400
+VQA INTR1.VQA: playback ended at frame 21/2716 (status 20, skipped).
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Theme::QueueSong(-2)
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+IsTGrowth = 0
+IsTSpread = 1
+Theme::AI(Next song = 1)
+Theme::PlaySong(1) - Playing
+PortMaster: opened GASPOT at (42,59), free unit none, price 0, base cost 0, captured 0.
+PortMaster: opened GAGATE_B at (43,62), free unit none, price 0, base cost 250, captured 0.
+PortMaster: opened GASPOT at (42,66), free unit none, price 0, base cost 0, captured 0.
+PortMaster: opened GAPOWR at (36,66), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GAPOWR at (40,68), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GAPOWR at (39,65), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GACTWR at (43,65), free unit none, price 0, base cost 200, captured 0.
+PortMaster: opened GACTWR at (43,61), free unit none, price 0, base cost 200, captured 0.
+PortMaster: opened INGRNLMP at (62,74), free unit none, price 0, base cost 0, captured 0.
+PS4_GAMEPLAY_START scenario=GDI1A.MAP type=0 units=3 buildings=36
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+PS4_HOST_GAME_CHECK frame=10 scenario=GDI1A.MAP type=0
+Game loop finished. Average FPS = 1
+Theme::Stop(1)
+Theme::PlaySong(30) - Repeating
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+INFO: PS4_VIDEO_TIMING fps=9.7 compose_ms=0.34 update_ms=0.00 frames=51 output=1024x768
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Artwork main menu serial=5
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Theme::Stop(0) - Fading
+Release_Mouse()
+PS4_AUDIO_SUMMARY callbacks=3238 frames=3315712 nonzero=942755 peak=0.514748 invalid=0
+PS4_AUDIO_GAMEPLAY frames=57344 nonzero=106528
+MessageListClass::Init(Width: 632)

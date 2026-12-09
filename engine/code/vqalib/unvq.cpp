@@ -179,8 +179,13 @@ void __cdecl UnVQ2_C1_4x4(uint8_t * codebook, uint8_t * pointers, uint8_t * buff
 			   each block uses the next 16-bit color from the stream. */
 			uint32_t i;
 
-			/* the row step is deliberately rounded down to a multiple of 4 */
-			uint32_t step = 4u * (bufwidth >> 2);
+			/* Preserve the byte pitch on PS4, including odd pixel widths. */
+			// bufwidth is already a byte pitch; odd pixel widths need every byte.
+#ifdef OPENTS_PS4
+            uint32_t step = bufwidth;
+#else
+            uint32_t step = 4u * (bufwidth >> 2);
+#endif
 			for (i = 0; i < count; i++) {
 
 				uint32_t j;
@@ -216,8 +221,13 @@ void __cdecl UnVQ2_C1_4x4(uint8_t * codebook, uint8_t * pointers, uint8_t * buff
 
 			uint32_t i;
 
-			/* the row step is deliberately rounded down to a multiple of 4 */
-			uint32_t step = 4u * (bufwidth >> 2);
+			/* Preserve the byte pitch on PS4, including odd pixel widths. */
+			// bufwidth is already a byte pitch; odd pixel widths need every byte.
+#ifdef OPENTS_PS4
+            uint32_t step = bufwidth;
+#else
+            uint32_t step = 4u * (bufwidth >> 2);
+#endif
 			for (i = 0; i < count; i++) {
 
 				/* cb = codebook + 32 * *(uint16_t*)pointers; pointers += 2; */
@@ -416,7 +426,12 @@ void __cdecl UnVQ2_C4_4x4(uint8_t * codebook, uint8_t * pointers, uint8_t * buff
 			const uint8_t * cb = codebook + (*(src - 2) << 5);
 			uint8_t * rowp = dst;
 			uint32_t repeat = ((cb_index >> 7) & 0x3Eu) + 2u;
-			uint32_t step = 4u * (bufwidth >> 2);
+			// bufwidth is already a byte pitch; odd pixel widths need every byte.
+#ifdef OPENTS_PS4
+            uint32_t step = bufwidth;
+#else
+            uint32_t step = 4u * (bufwidth >> 2);
+#endif
 
 			for (uint32_t r = 0; r < 4; ++r) {
 				uint32_t lo = ((uint32_t)*(uint16_t *)(cb + 2) << 16) | *(uint16_t *)(cb + 0);
@@ -753,7 +768,12 @@ void __cdecl UnVQ2_C4_4x2(uint8_t * codebook, uint8_t * pointers, uint8_t * buff
 			const uint8_t * cb = codebook + (*(src - 2) << 4);
 			uint8_t * rowp = dst;
 			uint32_t repeat = ((cb_index >> 7) & 0x3Eu) + 2u;
-			uint32_t step = 4u * (bufwidth >> 2);
+			// bufwidth is already a byte pitch; odd pixel widths need every byte.
+#ifdef OPENTS_PS4
+            uint32_t step = bufwidth;
+#else
+            uint32_t step = 4u * (bufwidth >> 2);
+#endif
 
 			for (uint32_t r = 0; r < 2; ++r) {
 				uint32_t lo = ((uint32_t)*(uint16_t *)(cb + 2) << 16) | *(uint16_t *)(cb + 0);

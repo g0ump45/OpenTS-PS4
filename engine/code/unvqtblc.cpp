@@ -227,7 +227,11 @@ void __cdecl UnVQ2_4x4_Table(uint8_t * codebook, uint8_t * pointers, uint8_t * b
 			switch (code) {
 			case 0x5000:
 				if (count > 0) {
-					int fillwidth = 4 * (bufwidth >> 2);
+					#ifdef OPENTS_PS4
+                    int fillwidth = bufwidth;
+#else
+                    int fillwidth = 4 * (bufwidth >> 2);
+#endif
 					while (count > 0) {
 						unsigned int c2 = 4;
 						int fillpix = HicolorTable[*ptrs] | (HicolorTable[*ptrs] << 16);
@@ -246,7 +250,11 @@ void __cdecl UnVQ2_4x4_Table(uint8_t * codebook, uint8_t * pointers, uint8_t * b
 				break;
 			case 0x6000:
 				if (count > 0) {
-					int rowwidth = 4 * (bufwidth >> 2);
+					#ifdef OPENTS_PS4
+                    int rowwidth = bufwidth;
+#else
+                    int rowwidth = 4 * (bufwidth >> 2);
+#endif
 					while (count > 0) {
 						unsigned char * rowptr = buffer;
 						unsigned short * cbrow = (unsigned short *)&codebook[32 * *ptrs++];
@@ -609,7 +617,11 @@ void __cdecl UnVQ1_4x2_Table(uint8_t * codebook, uint8_t * pointers, uint8_t * b
 							unsigned char primary_idx = *((unsigned char *)src - 2);
 							unsigned int count = (((unsigned short)index >> 7) & 0x3E) + 2;
 							unsigned short * cb = (unsigned short *)&codebook[32 * primary_idx];
-							unsigned int stride = bufwidth >> 2;
+							#ifdef OPENTS_PS4
+                            unsigned int row_bytes = bufwidth;
+#else
+                            unsigned int row_bytes = 4 * (bufwidth >> 2);
+#endif
 							unsigned int w0;
 							unsigned int w1;
 							unsigned int w2;
@@ -625,12 +637,12 @@ void __cdecl UnVQ1_4x2_Table(uint8_t * codebook, uint8_t * pointers, uint8_t * b
 								w3 = cb[1];
 								cb += 6;
 								((unsigned int *)dstb)[1] = w2 | (w3 << 16);
-								dstb += 4 * stride;
+								dstb += row_bytes;
 							}
 							buffer += 8;
 							unsigned char * byte_src = (unsigned char *)src;
 
-							unsigned int full_stride = 8 * stride;
+							unsigned int full_stride = 2 * row_bytes;
 							unsigned int remaining = count;
 							do {
 								unsigned char * d2 = buffer;

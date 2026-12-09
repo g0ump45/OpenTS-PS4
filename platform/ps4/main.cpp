@@ -55,6 +55,19 @@ static bool OpenSurfaces() {
     LogicalSurface=HiddenSurface;DepthBuffer=new ZBuffer(TacticalRect);
     DepthBuffer->Set_Scroll(ZBUFFER_MAX);AlphaBuffer=new ABuffer(TacticalRect);return true;
 }
+static void Show_Startup_Status() {
+    SDL_Window *window=SDL_GetWindowFromID(1);
+    SDL_Surface *target=window?SDL_GetWindowSurface(window):nullptr;
+    SDL_Surface *image=SDL_CreateRGBSurfaceWithFormat(0,640,480,32,SDL_PIXELFORMAT_ARGB8888);
+    if(target&&image){
+        otsetup::MenuView view;view.title="Starting OpenTS-PS4";
+        view.status="Loading game resources. Please wait...";
+        otsetup::draw_menu(static_cast<uint32_t*>(image->pixels),640,480,view);
+        if(SDL_BlitScaled(image,nullptr,target,nullptr)==0&&SDL_UpdateWindowSurface(window)==0)
+            ot_log_stage("STARTUP_STATUS_VISIBLE");
+    }
+    if(image)SDL_FreeSurface(image);
+}
 int main(int argc,char **argv) {
     const char *user="/data/opents-ps4/user";
 #ifdef OPENTS_PS4_HOST_TEST
@@ -68,7 +81,7 @@ int main(int argc,char **argv) {
 #ifndef OPENTS_PS4_HOST_TEST
     ot_ps4_clock_diagnostics();
 #endif
-    fprintf(stderr,"PS4_ENGINE_START 0.5.6 wall-clock timing, movie-colour bounds, cached report recovery; Android unchanged\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.5.7 odd-width movie pitch, immediate USB writes without per-write sync; Android unchanged\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
@@ -113,6 +126,7 @@ int main(int argc,char **argv) {
     ot_log_stage("VIDEO_AND_SURFACES");
     if(Video_Init({},0,0,60)&&OpenSurfaces()) {
         fprintf(stderr,"PS4_SURFACES_READY %dx%d\n",VideoModeWidth,VideoModeHeight);
+        Show_Startup_Status();
         KeyboardClass keyboard;WWMouseClass mouse(nullptr);Keyboard=&keyboard;MouseCursor=&mouse;
         keyboard.Set_Mouse_Position(VideoModeWidth/2,VideoModeHeight/2);GameInFocus=true;
         ot_log_stage("REGISTER_CLASSES");

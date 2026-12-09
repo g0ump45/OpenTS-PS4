@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+#define _POSIX_C_SOURCE 200809L
 #include "logging.h"
 #include <fcntl.h>
 #include <stdio.h>
@@ -6,6 +7,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <sys/time.h>
 #ifdef OPENTS_PS4_ACCESS_ENABLED
 #include "../platform/launch/access_raw.h"
 static OtRawAccessResult access_state;
@@ -25,14 +27,20 @@ static int is_directory(const char *path) {
     return stat(path, &st) == 0 && S_ISDIR(st.st_mode);
 #endif
 }
+/* stdout/stderr remain unbuffered. O_SYNC on every tiny printf turns engine
+   initialization into thousands of USB media flushes. Sync stage boundaries. */
 static int append_file(const char *path) {
-    int fd;
-#ifdef O_SYNC
-    fd = open(path, O_WRONLY | O_CREAT | O_APPEND | O_SYNC, 0666);
-    if (fd >= 0) return fd;
+    return open(path, O_WRONLY | O_CREAT | O_APPEND, 0666);
+}
+static unsigned long long started_us, last_stage_us;
+static unsigned long long monotonic_us(void) {
+#if defined(OPENTS_PS4) && !defined(OPENTS_PS4_HOST_TEST)
+    extern unsigned long long sceKernelGetProcessTime(void);
+    return sceKernelGetProcessTime();
+#else
+    struct timeval t; gettimeofday(&t, NULL);
+    return (unsigned long long)t.tv_sec*1000000u+(unsigned)t.tv_usec;
 #endif
-    fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0666);
-    return fd;
 }
 static void raw_write(const char *text) {
     size_t left = strlen(text);
@@ -46,27 +54,32 @@ static void raw_write(const char *text) {
     fsync(log_fd);
 }
 static void copy_previous(const char *source, const char *folder, const char *name) {
-    char path[1024], buffer[4096];
-    int input = open(source, O_RDONLY), output;
-    ssize_t count;
+    char path[1024], checkpoint[1060], buffer[8192], text[64];
+    int input = open(source, O_RDONLY | O_NOFOLLOW), output, stamp;
+    long long saved = 0; off_t end; ssize_t count; int ok=1;
     if (input < 0) return;
-    if (snprintf(path, sizeof(path), "%s/%s", folder, name) >= (int)sizeof(path)) { close(input); return; }
-    output = append_file(path);
-    if (output >= 0) {
-        const char marker[] = "\n--- INTERNAL LOG COPY ---\n";
-        write(output, marker, sizeof(marker)-1);
-        while ((count = read(input, buffer, sizeof(buffer))) > 0) {
-            ssize_t offset = 0;
-            while (offset < count) {
-                ssize_t written = write(output, buffer + offset, (size_t)(count-offset));
-                if (written <= 0) break;
-                offset += written;
-            }
-            if (offset != count) break;
-        }
-        fsync(output); close(output);
+    end=lseek(input,0,SEEK_END);
+    if (end<0 || snprintf(path,sizeof(path),"%s/%s",folder,name)>=(int)sizeof(path)) {close(input);return;}
+    snprintf(checkpoint,sizeof(checkpoint),"%s.offset",path);
+    stamp=open(checkpoint,O_RDONLY | O_NOFOLLOW);
+    if(stamp>=0){count=read(stamp,text,sizeof(text)-1);if(count>0){text[count]=0;sscanf(text,"%lld",&saved);}close(stamp);}
+    /* These internal logs append. Do not recopy their entire history on every boot. */
+    if(saved<0 || saved>end || access(path,F_OK)!=0) saved=0;
+    if(saved==end || lseek(input,(off_t)saved,SEEK_SET)<0){close(input);return;}
+    output=open(path,O_WRONLY|O_CREAT|O_APPEND|O_NOFOLLOW,0666);
+    if(output<0){close(input);return;}
+    const char marker[]="\n--- INTERNAL LOG COPY ---\n";
+    if(write(output,marker,sizeof(marker)-1)!=(ssize_t)sizeof(marker)-1)ok=0;
+    while(ok && (count=read(input,buffer,sizeof(buffer)))>0){
+        ssize_t offset=0;
+        while(offset<count){ssize_t n=write(output,buffer+offset,(size_t)(count-offset));if(n<=0){ok=0;break;}offset+=n;}
     }
+    if(ok && count<0)ok=0;
+    if(fsync(output)!=0)ok=0;
+    if(close(output)!=0)ok=0;
     close(input);
+    if(ok){stamp=open(checkpoint,O_WRONLY|O_CREAT|O_TRUNC|O_NOFOLLOW,0666);
+        if(stamp>=0){int n=snprintf(text,sizeof(text),"%lld\n",(long long)end);write(stamp,text,(size_t)n);close(stamp);}}
 }
 static int try_usb(const char *root, const char *internal) {
     char folder[1024], source[1024];
@@ -101,6 +114,7 @@ static void open_log(void) {
     const char *internal = "/data/opents-ps4/user";
     const char *usb0 = "/mnt/usb0", *usb1 = "/mnt/usb1";
     if (log_fd >= 0) return;
+    started_us=monotonic_us();last_stage_us=started_us;
 #ifdef OPENTS_PS4_ACCESS_ENABLED
     if(!access_checked) {access_checked=1;access_state=ot_request_usb_access_raw();}
 #endif
@@ -145,6 +159,8 @@ void ot_log_init(void) {
     ot_log_stage("MAIN_LOGGING_READY");
 }
 void ot_log_stage(const char *stage) {
-    raw_write("PS4_STAGE "); raw_write(stage); raw_write("\n");
+    char line[256];unsigned long long now=monotonic_us();
+    snprintf(line,sizeof(line),"PS4_STAGE %s elapsed_ms=%llu step_ms=%llu\n",stage,(now-started_us)/1000,(now-last_stage_us)/1000);
+    last_stage_us=now;raw_write(line);
 }
 const char *ot_log_path(void) { return destination; }

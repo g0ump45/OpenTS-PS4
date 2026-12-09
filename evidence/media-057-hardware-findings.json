@@ -1,0 +1,16 @@
+{
+  "source": "hardware-056-persistent.log",
+  "testedBuild": "0.5.6",
+  "gameSurface": [
+    853,
+    480
+  ],
+  "bytePitch": 1706,
+  "legacyRoundedBytePitch": 1704,
+  "clockIdleWallUs": 20170,
+  "legacyClock1Us": 0,
+  "steadyClockUs": 20179,
+  "movieFpsApproximately": 15,
+  "preIntroDurationMeasured": false,
+  "newBuildPhysicallyTested": false
+}

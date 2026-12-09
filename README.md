@@ -1,6 +1,10 @@
-# Current build: Cutscene & Menu Timing Test 0.5.6
+# Current build: Cutscene & Launch Test 0.5.7
 
-PS4-native wall-clock timing for responsive idle menus/results, a bounded and initialized movie colour table, and cached desync-report recovery to avoid replaying old logs during the black-screen startup phase. Sampled logo/title/GDI intro frames match an independent decode, and idle-clock, report-cache and framebuffer checks pass. Install `OpenTS-PS4-0.5.6-media-test.pkg`; keep Android 1.4.4 and existing game files unchanged. Physical PS4 acceptance is still required. [Changes, evidence and installation](docs/MEDIA-056-RELEASE-NOTES.md).
+Fixes reproduced cutscene corruption at the PS4's 853-pixel surface width, removes per-write synchronous USB logging during startup, and adds a loading message with timed diagnostics. Install `OpenTS-PS4-0.5.7-media-test.pkg`; keep Android 1.4.4 and existing game files unchanged. See [installation and validation](docs/MEDIA-057-RELEASE-NOTES.md). Physical PS4 testing is still required.
+
+# Earlier build: Cutscene & Menu Timing Test 0.5.6
+
+Introduced the PS4-native wall-clock correction, bounded movie colour table and cached desync-report recovery. Its sampled movie tests used 640-pixel surfaces and did not cover the PS4's odd-width decoding defect fixed in 0.5.7. [Earlier notes](docs/MEDIA-056-RELEASE-NOTES.md).
 
 # Earlier build: Android 1.4.4 Crossplay Test 0.5.5
 

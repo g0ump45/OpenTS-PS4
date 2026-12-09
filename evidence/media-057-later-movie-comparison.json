@@ -1,0 +1,26 @@
+[
+  {
+    "movie": "INTR1.VQA",
+    "frame": 60,
+    "pixels": 256000,
+    "differentPixels": 0,
+    "uniqueColours": 756,
+    "capturedSha256": "d024a8f9b57456ca976f69a2cf7cf82b3580835809ecc1e872b7ee5ad497acaa"
+  },
+  {
+    "movie": "TS_Title.VQA",
+    "frame": 60,
+    "pixels": 256000,
+    "differentPixels": 0,
+    "uniqueColours": 2947,
+    "capturedSha256": "0f53f737070aa3aebef99fbe7ff6733e3923410db1bfb76b3ec574a0bbab3548"
+  },
+  {
+    "movie": "WWLOGO.VQA",
+    "frame": 60,
+    "pixels": 256000,
+    "differentPixels": 0,
+    "uniqueColours": 2556,
+    "capturedSha256": "534cdf8a1e9c071d1ae0fd6f988831e608d34ac01d4e1f99a7cbfdf578469fc3"
+  }
+]

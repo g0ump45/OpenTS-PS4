@@ -1,0 +1,12 @@
+width=640 block=4x4 differing_pixels=0
+width=640 block=4x2 differing_pixels=0
+width=852 block=4x4 differing_pixels=0
+width=852 block=4x2 differing_pixels=0
+width=853 block=4x4 differing_pixels=0
+width=853 block=4x2 differing_pixels=0
+width=854 block=4x4 differing_pixels=0
+width=854 block=4x2 differing_pixels=0
+width=855 block=4x4 differing_pixels=0
+width=855 block=4x2 differing_pixels=0
+width=1280 block=4x4 differing_pixels=0
+width=1280 block=4x2 differing_pixels=0

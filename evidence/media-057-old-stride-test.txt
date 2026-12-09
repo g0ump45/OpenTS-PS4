@@ -1,0 +1,7 @@
+width=640 block=4x4 differing_pixels=0
+width=640 block=4x2 differing_pixels=0
+width=852 block=4x4 differing_pixels=0
+width=852 block=4x2 differing_pixels=0
+width=853 block=4x4 differing_pixels=42
+test: /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/tests/movie_stride_test.cpp:22: void Check(Decoder, int, int): Assertion `differences==0' failed.
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/ps4-work/test-stride-057.sh: line 12: 72810 Aborted                 (core dumped) "$lab/test"
