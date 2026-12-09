@@ -1,0 +1,17 @@
+{
+  "samePlatformOnly": true,
+  "lastFrame": 960,
+  "sharedSamples": 46,
+  "lastComparedFrame": 960,
+  "peerMismatches": [],
+  "changedFrom053BaselineBeforeShutdown": [],
+  "baselineSamplesBeforeShutdown": 45,
+  "baselineComparisonLastFrame": 928,
+  "terminationFrameExcludedFromBaselineComparison": 960,
+  "diagnosticWindowExercised": true,
+  "startupRecoveryPassed": true,
+  "ENOSYSRegressionPassed": true,
+  "physicalExportAcceptancePending": true,
+  "physicalDesyncResolved": false,
+  "androidModified": false
+}

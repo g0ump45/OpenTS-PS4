@@ -1,0 +1,620 @@
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/desync-final-054/guest/usb/opents-ps4/logs/opents-ps4.log
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.5.4 desync recovery: POSIX USB export, embedded reports, Android unchanged
+PS4_STAGE DATA_DETECTION
+PS4_STAGE GAME_DIRECTORIES
+[GameDirs] User directory is /mnt/c/Users/danny/OneDrive/Documents/ChatGPT/OpenTSA Portmaster/OpenTS-PS4/build/desync-final-054/guest/user/.
+[GameDirs] Data directory is /tmp/opents-setup-check/real-game-data/.
+PS4_DESYNC_RECOVERY found=0 exporting_latest_limit=3
+[GameDirs] Searching /tmp/opents-setup-check/real-game-data/INI/.
+[GameDirs] Searching /tmp/opents-setup-check/real-game-data/MIX/.
+[GameDirs] Searching /tmp/opents-setup-check/real-game-data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT
+PS4_STAGE SDL_AUDIO_INIT
+PS4_AUDIO_SYSTEM status=0 driver=dummy error=none
+PS4_STAGE VIDEO_AND_SURFACES
+INFO: OpenTS display-test 20261205-mp2 SDL=2.0.20 driver=dummy requested=640x480
+INFO: PS4_VIDEO_BACKEND cached-nearest-scaler: no SDL renderer command queue
+INFO: OpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1024x768 initial drawable=1024x768
+INFO: OpenTS requested layout=safe frame=640x480
+INFO: OpenTS display update: window=1024x768 drawable=1024x768 viewport=0,0 1024x768 frame=640x480 dest=0,0 1024x768 flags=0x4
+PS4_PAD_INIT transport=host-raw-fixture physical=0
+Allocating new surfaces
+CompositeSurface (472x480)
+TileSurface (472x480)
+SidebarSurface (168x480)
+HiddenSurface (640x480)
+AlternateSurface (640x480)
+PS4_SURFACES_READY 640x480
+Calc_Confining_Rect(0,0,640,480)
+PS4_STAGE REGISTER_CLASSES
+PS4_AUDIO_OPEN driver=dummy rate=48000 channels=2 format=0x8120 period=1024
+Audio: SDL2 PS4 audio, 48000 Hz, 2 x 1024 frames
+PS4_AUDIO_ENGINE_INIT available=1
+PS4_ENGINE_MAIN_GAME
+PS4_STAGE MAIN_GAME
+Init Game
+Init Encryption Keys.
+Init_Keys - declarations
+Init_Keys - Load
+Init_Keys - Init fast key
+Bootstrap.....[MIX] registered PATCH.MIX count=4 size=887530 data=58
+ PATCH.MIX[MIX] registered EXPAND01.MIX count=49 size=35603549 data=684
+ EXPAND01.MIX[MIX] registered ECACHE01.MIX count=47 size=2228544 data=16031616
+ ECACHE01.MIX[MIX] registered TIBSUN.MIX count=17 size=75094416 data=300
+ TIBSUN.MIX (android early cache) TIBSUN.MIX cached CACHE.MIX[MIX] registered CACHE.MIX count=26 size=168752 data=404
+ CACHE.MIX[MIX] registered LOCAL.MIX count=317 size=18040816 data=3900
+ LOCAL.MIXWWFontClass: 219 glyphs, 16x16 cell, code page 437 order
+WWFontClass: 255 glyphs, 6x9 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x10 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 8x8 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x11 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 16x16 cell, Windows-1252 order
+ WAYPOINT.PAL done
+ Bootstrap complete
+ ...OK
+Init Mouse
+Init Secondary Mixfiles.....[MIX] registered CONQUER.MIX count=307 size=5696288 data=3780
+ CONQUER.MIX MAPS01.MIX[MIX] registered MAPS01.MIX count=21 size=3667888 data=348
+ MAPS01.MIX[MIX] registered MAPS01.MIX count=21 size=3667888 data=348
+ MAPS02.MIX[MIX] registered MAPS02.MIX count=20 size=3503408 data=332
+ MAPS02.MIX[MIX] registered MAPS02.MIX count=20 size=3503408 data=332
+ MAPS03.MIX[MIX] registered MAPS03.MIX count=18 size=3713824 data=308
+ MAPS03.MIX[MIX] registered MAPS03.MIX count=18 size=3713824 data=308
+[MIX] registered MULTI.MIX count=40 size=12165835 data=490
+ MULTI.MIX[MIX] registered SOUNDS01.MIX count=72 size=989120 data=26861528
+ SOUNDS01.MIX[MIX] registered SOUNDS.MIX count=275 size=3220720 data=3396
+ SOUNDS.MIX[MIX] registered SCORES.MIX count=34 size=75388959 data=418
+ SCORES.MIX SCORES01.MIXMOVIES*.MIX not found; continuing without optional movies
+ ...OK
+Init Campaigns
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Init Heaps
+Init Threads
+Reading Game Settings
+--------- Loading SUN.INI settings ---------------
+GameSpeed = 3
+Difficulty = 1
+ScrollMethod = 0
+ScrollRate = 3
+AutoScroll is ON
+DetailLevel = 2
+SideBar on RIGHT
+Sidebar Text is ON
+Sidebar Sorting is ON
+ActionLines are ON
+ToolTips are ON
+TextBackgroundColor = 12
+AutoSaveInterval = 10800
+Resolution = 640 X 480
+StretchMovies is OFF
+ScaleMode is 2, IntegerScaling is OFF
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+Emulated sound card latency default = 9
+--------- Complete -------------------------------
+Init Anim System
+Playing startup movies.
+[MIX] registered GMENU.MIX count=53 size=3915431 data=646
+Init Color Remap Tables
+Creating TacticalMap
+Init Bulk Data
+RadarClass::One_Time()
+Set_View_Dimensions(0,16,472,464)
+Deleting ZBuffer
+Allocating ZBuffer (472x464)
+Deleting ABuffer
+Allocating ABuffer (472x464)
+MessageListClass::Init(Width: 464)
+MessageListClass::Set_Width(464)
+Set_View_Dimensions(exit)
+Checking available disk space
+GetDiskFreeSpaceEx failed with error code 0 - Success
+Session one time init. UniqueID is 51f26f78
+Reading UI.INI
+UI.INI not found, using the defaults.
+Reading SOUND.INI
+ Loaded SOUND.INI
+ Loaded SOUND01.INI
+Init Rules
+Capture_Mouse()
+Theater 0: TEMPERATE
+Theater 1: SNOW
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Reading THEME.INI
+ Loaded THEME.INI
+ Loaded THEME01.INI
+Init random number
+Seed is 02ab25af
+Init Commands
+Game Init Completed.
+Theme::PlaySong(30) - Repeating
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=0,0 640x480 game=640x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_CLICK menu=Artwork main menu serial=1 x=256 y=384
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+VQA TS_Title.VQA: opened 640x400, 91 frames at 15 fps with audio.
+PortMaster presentation: mode=3 source=0,40 640x400 game=640x480.
+INFO: PS4_VIDEO_TIMING fps=3.8 compose_ms=0.41 update_ms=0.00 frames=19 output=1024x768
+INFO: PS4_VIDEO_TIMING fps=15.7 compose_ms=0.39 update_ms=0.00 frames=79 output=1024x768
+VQA TS_Title.VQA: playback ended at frame 91/91 (status -2).
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=0,0 640x480 game=640x480.
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_CLICK menu=Artwork main menu serial=2 x=512 y=416
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+PS4_NET_COMPAT protocol=13 android143=1
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Multiplayer
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_CLICK menu=Internet Multiplayer serial=3 x=512 y=392
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_NET_INIT module=0x0 ctlmodule=0x0 net=0x0 ctl=0x0
+PS4_MENU_ENTERED Public Rooms
+PS4_MENU_FRAME_PRESENTED
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+Relay send: local=1 channel=0 peer=0 length=12
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Lobby
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Internet Lobby serial=5
+Relay receive: local=1 channel=0 peer=0 length=12
+Relay send: local=1 channel=0 peer=0 length=218
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Lobby
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Internet Lobby serial=6
+Relay receive: local=1 channel=0 peer=0 length=900
+Relay send: local=1 channel=0 peer=0 length=218
+WinsockInterface constructed
+WinsockInterface init.
+About to open a UDP socket
+UDP Socket init complete
+IPX Manager: RetryDelta = 60
+MaxAhead is 9
+Relay receive: local=1 channel=1 peer=0 length=25
+Relay send: local=1 channel=1 peer=0 length=25
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+Relay receive: local=1 channel=0 peer=0 length=900
+Relay send: local=1 channel=0 peer=0 length=218
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Lobby
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Internet Lobby serial=7
+Relay receive: local=1 channel=0 peer=0 length=900
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Lobby
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Internet Lobby serial=8
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Lobby
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Internet Lobby serial=9
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Lobby
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Internet Lobby serial=10
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+PortMaster presentation: mode=2 source=0,0 640x480 game=640x480.
+PS4_MENU_ENTERED Internet Lobby
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Internet Lobby serial=11
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+Relay receive: local=1 channel=1 peer=0 length=25
+Relay send: local=1 channel=1 peer=0 length=25
+Android LAN launch: map=coop:scg01ea seed=123456 local=2: Guest remote=1: Host endpoint=192.0.2.1:49154
+Init random number
+Seed is 0001e240
+About to load a 2 player game.
+
+----- Starting scnenario: GDI1A.MAP -----
+Player Count: 2
+Reading scenario: GDI1A.MAP
+Scen->IsRandom = false
+Loading screen LOAD480C.PCX
+Read_Scenario_INI - Filename is GDI1A.MAP
+Load_Scenario_File - GDI1A.MAP read from the file (87356 bytes)
+Clearing old scenario
+Map.Init_Clear()
+Logic.Init()
+CurrentObjects.Clear()
+Scen->Clear_All_Waypoints()
+Init_Campaigns()
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Crossplay scenario seed reset: 0001e240
+Relay send: local=1 channel=1 peer=0 length=1072
+Creating new tactical map
+Initializing Theater
+Init theater TEMPERATE
+Relay send: local=1 channel=1 peer=0 length=1072
+[MIX] registered TEMPERAT.MIX count=254 size=2071024 data=11872094
+[MIX] registered TEM.MIX count=3 size=7680 data=46
+Relay receive: local=1 channel=1 peer=0 length=1072
+Relay receive: local=1 channel=1 peer=0 length=1072
+Received progress message - 3% from 1: Host
+Received progress message - 8% from 1: Host
+[MIX] registered ISOTEMP.MIX count=1221 size=9133088 data=2735922
+Received progress message - 8% from 1: Host
+ Android theater palette ready; color schemes=100
+Received progress message - 12% from 1: Host
+ Android theater color schemes complete
+ Android reloading sidebar
+ Android theater initialization complete
+Received progress message - 13% from 1: Host
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Calling Prep_For_Side()
+Preparing Mixfiles for Side 00.
+     Initializing SIDEC01.MIX
+[MIX] registered SIDEC01.MIX count=24 size=998096 data=380
+Received progress message - 14% from 1: Host
+Received progress message - 15% from 1: Host
+Received progress message - 16% from 1: Host
+Received progress message - 17% from 1: Host
+Received progress message - 18% from 1: Host
+Received progress message - 19% from 1: Host
+Received progress message - 20% from 1: Host
+Received progress message - 21% from 1: Host
+Received progress message - 22% from 1: Host
+Received progress message - 23% from 1: Host
+     Initializing SIDENC01.MIX
+[MIX] registered SIDENC01.MIX count=85 size=6934048 data=1116
+RadarClass::Init_For_House()
+Initializeing Rules
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+INFO: PS4_VIDEO_TIMING fps=8.2 compose_ms=0.50 update_ms=0.00 frames=47 output=1024x768
+Received progress message - 24% from 1: Host
+Received progress message - 25% from 1: Host
+Received progress message - 25% from 1: Host
+Received progress message - 28% from 1: Host
+Received progress message - 30% from 1: Host
+Calling Prep_Speech_For_Side()
+     Initializing SPEECH01.MIX
+[MIX] registered SPEECH01.MIX count=209 size=6025632 data=2604
+Calling Scen->Read_Global_INI(*RuleINI);
+Received progress message - 35% from 1: Host
+Calling Rule->Addition() with scenario overrides
+Processing sides.
+Finished Rule->Addition() with scenario overrides
+Reading in scenario house types
+Received progress message - 45% from 1: Host
+ANDROID SCENARIO TRACE: BEFORE Map.Read_INI
+Received progress message - 50% from 1: Host
+Received progress message - 55% from 1: Host
+Received progress message - 57% from 1: Host
+Received progress message - 60% from 1: Host
+Received progress message - 60% from 1: Host
+Received progress message - 60% from 1: Host
+Received progress message - 63% from 1: Host
+INFO: PS4_VIDEO_TIMING fps=0.2 compose_ms=0.61 update_ms=0.00 frames=5 output=1024x768
+Received progress message - 65% from 1: Host
+Received progress message - 67% from 1: Host
+Received progress message - 68% from 1: Host
+Loaded 258 isometric tiles consuming 1200 Kb
+INFO: PS4_VIDEO_TIMING fps=0.4 compose_ms=0.50 update_ms=0.00 frames=3 output=1024x768
+ANDROID SCENARIO TRACE: AFTER Map.Read_INI
+ANDROID SCENARIO TRACE: BEFORE Post_Read_Tile_Fixup
+ANDROID SCENARIO TRACE: AFTER Post_Read_Tile_Fixup
+Received progress message - 69% from 1: Host
+Received progress message - 70% from 1: Host
+Demand loading image for WB04X
+Demand loading image for WB01X
+Demand loading image for WB02X
+Demand loading image for WB03X
+[RADAR-RAWBOUNDS] rect=(0,0,88,96)
+[RADAR-SOURCE] rect=(0,0,88,96) local=(2,10,44,47) play=(0,0,48,63) RadarX=43 RadarY=75
+[RADAR-NONE] count=791 bounds=(0,0)-(87,95)
+[RADAR-FILLED] count=8444 bounds=(0,0)-(87,95) source=88x96
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-GEOM] bg=140x108 radar=140x108 rect=(15,28,140,108) zoom=1.590909 rad=(0,16) off=(15,12)
+Received progress message - 72% from 1: Host
+Received progress message - 74% from 1: Host
+Received progress message - 76% from 1: Host
+Received progress message - 78% from 1: Host
+Received progress message - 82% from 1: Host
+MessageListClass::Init(Width: 464)
+Received progress message - 86% from 1: Host
+Received progress message - 90% from 1: Host
+Received progress message - 96% from 1: Host
+Received progress message - 98% from 1: Host
+Received progress message - 100% from 1: Host
+PortMaster mission load: 38650 ms (GDI1A.MAP)
+Campaign intro: player side=0, faction alias=INTR1.VQA
+Movie skip: movie c432f319/1 "INTRO.VQA" waits for every player.
+Movie skip: this machine votes to skip movie c432f319/1.
+Received progress message - 100% from 1: Host
+Movie skip: player 0 votes to skip movie c432f319/1.
+Movie skip: movie c432f319/1 is over.
+Theme::QueueSong(-2)
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+IsTGrowth = 0
+IsTSpread = 1
+Entering Create_Connections
+Player 0, Name: 2: Guest, ID 1
+House[1] IP = 0  Clan=0
+Player 1, Name: 1: Host, ID 0
+House[0] IP = C0000201  Clan=0
+Leaving Create_Connections
+Removed 1000 multiplayer saves of a previous match
+Removed the launch-file copy of a previous match
+IPX Manager: RetryDelta = 15
+MaxAhead is 6
+Theme::AI(Next song = 1)
+Theme::PlaySong(1) - Playing
+Radar: TacticalMap availability is on
+Radar: ACTIVATING
+NET_STATE frame=0 crc=f3960861 infantry=17 units=3 buildings=36 logic=168 rng=145/248
+PS4_GAMEPLAY_START scenario=GDI1A.MAP type=3 units=3 buildings=36
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+NET_STATE frame=1 crc=6e32b03b infantry=17 units=3 buildings=36 logic=168 rng=162/15
+NET_STATE frame=2 crc=7e257437 infantry=17 units=3 buildings=36 logic=168 rng=175/28
+NET_STATE frame=3 crc=e98ffef2 infantry=17 units=3 buildings=36 logic=168 rng=190/43
+NET_STATE frame=4 crc=bda54378 infantry=17 units=3 buildings=36 logic=168 rng=203/56
+NET_STATE frame=5 crc=8899184a infantry=17 units=3 buildings=36 logic=168 rng=226/79
+NET_STATE frame=6 crc=295be2dd infantry=17 units=3 buildings=36 logic=168 rng=239/92
+NET_STATE frame=7 crc=48a816b6 infantry=17 units=3 buildings=36 logic=168 rng=12/115
+NET_STATE frame=8 crc=1deea56d infantry=17 units=3 buildings=36 logic=168 rng=25/128
+NET_STATE frame=9 crc=43e0bef1 infantry=17 units=3 buildings=36 logic=168 rng=44/147
+NET_STATE frame=10 crc=bc5ba2b8 infantry=17 units=3 buildings=36 logic=168 rng=65/168
+NET_STATE frame=11 crc=07210edd infantry=17 units=3 buildings=36 logic=168 rng=88/191
+NET_STATE frame=12 crc=abe33bdb infantry=17 units=3 buildings=36 logic=168 rng=101/204
+NET_STATE frame=13 crc=9324b623 infantry=17 units=3 buildings=36 logic=168 rng=122/225
+NET_STATE frame=14 crc=450ecf21 infantry=17 units=3 buildings=36 logic=168 rng=136/239
+NET_STATE frame=15 crc=22ec5758 infantry=17 units=3 buildings=36 logic=168 rng=165/18
+NET_STATE frame=32 crc=24b96a6a infantry=17 units=3 buildings=36 logic=172 rng=127/230
+Network report at frame 38 from player 0: process 22 ms, RTT 54 ms, longest wait 0 ms
+Network report at frame 38 from player 1: process 21 ms, RTT 55 ms, longest wait 0 ms
+NET_STATE frame=64 crc=437e6107 infantry=17 units=3 buildings=36 logic=174 rng=178/31
+Network report at frame 70 from player 0: process 0 ms, RTT 49 ms, longest wait 0 ms
+Network timing event at frame 70 from player 0: 1/4 at 30 fps staged
+Network report at frame 70 from player 1: process 0 ms, RTT 51 ms, longest wait 0 ms
+INFO: PS4_VIDEO_TIMING fps=34.7 compose_ms=0.51 update_ms=0.00 frames=174 output=1024x768
+NET_STATE frame=96 crc=18dd065d infantry=18 units=3 buildings=36 logic=175 rng=120/223
+PS4_GAMEPLAY_TICK frame=100 units=3 buildings=36
+NET_STATE frame=128 crc=ca8a747a infantry=18 units=3 buildings=36 logic=177 rng=195/48
+Network report at frame 132 from player 0: process 0 ms, RTT 44 ms, longest wait 0 ms
+Network report at frame 132 from player 1: process 0 ms, RTT 46 ms, longest wait 0 ms
+NET_STATE frame=160 crc=91c9997e infantry=19 units=3 buildings=36 logic=180 rng=48/151
+NET_STATE frame=192 crc=63b5164d infantry=19 units=3 buildings=36 logic=182 rng=112/215
+PS4_GAMEPLAY_TICK frame=200 units=3 buildings=36
+NET_STATE frame=224 crc=151873f6 infantry=19 units=3 buildings=36 logic=181 rng=179/32
+INFO: PS4_VIDEO_TIMING fps=62.1 compose_ms=0.47 update_ms=0.00 frames=311 output=1024x768
+NET_STATE frame=256 crc=7b20735d infantry=19 units=3 buildings=36 logic=183 rng=226/79
+Network report at frame 260 from player 0: process 0 ms, RTT 43 ms, longest wait 0 ms
+Network report at frame 260 from player 1: process 0 ms, RTT 45 ms, longest wait 0 ms
+NET_STATE frame=288 crc=05925d66 infantry=19 units=3 buildings=36 logic=185 rng=39/142
+PS4_GAMEPLAY_TICK frame=300 units=3 buildings=36
+NET_STATE frame=320 crc=f10d17e6 infantry=19 units=3 buildings=36 logic=186 rng=141/244
+Create_One_Of...
+Creating a new team named 'Run Away'.
+Create_One_Of...
+Creating a new team named 'Halt'.
+NET_STATE frame=352 crc=0486c6e1 infantry=19 units=3 buildings=36 logic=188 rng=25/128
+NET_STATE frame=384 crc=42f51154 infantry=19 units=3 buildings=36 logic=188 rng=76/179
+Network report at frame 388 from player 0: process 0 ms, RTT 39 ms, longest wait 0 ms
+Network report at frame 388 from player 1: process 0 ms, RTT 41 ms, longest wait 0 ms
+PS4_GAMEPLAY_TICK frame=400 units=3 buildings=36
+INFO: PS4_VIDEO_TIMING fps=62.0 compose_ms=0.50 update_ms=0.00 frames=310 output=1024x768
+NET_STATE frame=416 crc=313b34fb infantry=19 units=3 buildings=36 logic=188 rng=149/2
+NET_STATE frame=448 crc=b00ba3c8 infantry=19 units=3 buildings=36 logic=185 rng=149/2
+NET_STATE frame=480 crc=0a453443 infantry=19 units=3 buildings=36 logic=181 rng=92/195
+PS4_GAMEPLAY_TICK frame=500 units=3 buildings=36
+NET_STATE frame=512 crc=b816459a infantry=19 units=3 buildings=36 logic=180 rng=35/138
+Network report at frame 516 from player 0: process 0 ms, RTT 35 ms, longest wait 0 ms
+Network report at frame 516 from player 1: process 0 ms, RTT 37 ms, longest wait 0 ms
+NET_STATE frame=544 crc=273f59b9 infantry=19 units=3 buildings=36 logic=176 rng=181/34
+INFO: PS4_VIDEO_TIMING fps=61.5 compose_ms=0.51 update_ms=0.00 frames=308 output=1024x768
+NET_STATE frame=576 crc=808955d8 infantry=19 units=3 buildings=36 logic=173 rng=86/189
+PS4_GAMEPLAY_TICK frame=600 units=3 buildings=36
+NET_STATE frame=608 crc=b4496b69 infantry=19 units=3 buildings=36 logic=172 rng=173/26
+NET_STATE frame=640 crc=8c23bffa infantry=19 units=3 buildings=36 logic=172 rng=85/188
+Network report at frame 644 from player 0: process 0 ms, RTT 33 ms, longest wait 0 ms
+Network report at frame 644 from player 1: process 0 ms, RTT 37 ms, longest wait 0 ms
+NET_STATE frame=672 crc=f6f353ac infantry=19 units=3 buildings=36 logic=172 rng=49/152
+PS4_GAMEPLAY_TICK frame=700 units=3 buildings=36
+NET_STATE frame=704 crc=5566d748 infantry=19 units=3 buildings=36 logic=171 rng=207/60
+INFO: PS4_VIDEO_TIMING fps=62.4 compose_ms=0.47 update_ms=0.00 frames=313 output=1024x768
+NET_STATE frame=736 crc=6ddf1486 infantry=19 units=3 buildings=36 logic=169 rng=96/199
+NET_STATE frame=768 crc=c1d731c5 infantry=19 units=3 buildings=36 logic=169 rng=243/96
+Network report at frame 772 from player 0: process 0 ms, RTT 30 ms, longest wait 0 ms
+Network report at frame 772 from player 1: process 0 ms, RTT 36 ms, longest wait 0 ms
+PS4_GAMEPLAY_TICK frame=800 units=3 buildings=36
+NET_STATE frame=800 crc=e8382eaf infantry=19 units=3 buildings=36 logic=169 rng=109/212
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+NET_STATE frame=832 crc=5027ba9d infantry=21 units=3 buildings=36 logic=192 rng=71/174
+Create_One_Of...
+Creating a new team named 'Safe Now'.
+NET_STATE frame=864 crc=f67889ff infantry=24 units=3 buildings=36 logic=197 rng=215/68
+PS4_SYNC_ACTION frame=880 action=80 waypoint=36 cell=0,0
+PS4_SYNC_ACTION frame=880 action=80 waypoint=37 cell=0,0
+PS4_SYNC_STAGES frame=880 infantry=7b8b57f3 units=fe16f24b buildings=313f3924 layers=e2649d14 logic=d69ef84f final=48080da1 rng=177/30
+PS4_SYNC_STAGES frame=881 infantry=7e8b52c4 units=1616c8d0 buildings=b13ca16d layers=34bef9a2 logic=873e25bd final=16aab5c2 rng=244/97
+PS4_SYNC_STAGES frame=882 infantry=800b4a50 units=22168534 buildings=713867ae layers=9b418619 logic=cd1ce0f7 final=10bfb4b7 rng=25/128
+PS4_SYNC_STAGES frame=883 infantry=830b46fa units=3a166a84 buildings=f136bcaf layers=042fc8da logic=897bd4d0 final=9ec43d15 rng=102/205
+PS4_SYNC_STAGES frame=884 infantry=868d4228 units=562643f4 buildings=b43453a1 layers=3521b47b logic=dfd100b5 final=124f8b5e rng=119/222
+PS4_SYNC_STAGES frame=885 infantry=888d3ff5 units=6626325c buildings=b43339f2 layers=a28dcc0d logic=c6f5587c final=0d5fc857 rng=189/42
+PS4_SYNC_STAGES frame=886 infantry=8c0d3b5f units=82260dac buildings=7430ee34 layers=50fa5430 logic=c6c94c41 final=5b31ee57 rng=202/55
+PS4_SYNC_STAGES frame=887 infantry=8d0d36e7 units=8a25e9ec buildings=f42eb234 layers=d30706f2 logic=288b8519 final=126fe253 rng=12/115
+PS4_SYNC_STAGES frame=888 infantry=905d2ff1 units=a4a5b23c buildings=9b2b3736 layers=0410f0c7 logic=f7af81a0 final=236fae42 rng=48/151
+PS4_SYNC_STAGES frame=889 infantry=935d2b7d units=bca58e9c buildings=1b28fdb4 layers=fd524220 logic=ea8e0135 final=a3f3a49b rng=115/218
+PS4_SYNC_STAGES frame=890 infantry=94dd2736 units=c8a56c64 buildings=db26dab8 layers=7659df7a logic=0c86e0cd final=f85644c2 rng=141/244
+PS4_SYNC_STAGES frame=891 infantry=97ed22ec units=e1254a14 buildings=43a4b5ba layers=639d840e logic=3e883b61 final=104a36dd rng=213/66
+PS4_SYNC_STAGES frame=892 infantry=996d1cab units=ed25180c buildings=039f953a layers=d83d4ee8 logic=d4176a01 final=e217359b rng=228/81
+PS4_SYNC_STAGES frame=893 infantry=9c6d1afb units=05250a8c buildings=83e0bd2c layers=4d4f4f7b logic=be28437b final=e73ca98b rng=42/145
+PS4_SYNC_STAGES frame=894 infantry=9fed16c8 units=2124e8f5 buildings=43fea3be layers=a15ba908 logic=69cf28fd final=1d46f62a rng=70/173
+PS4_SYNC_STAGES frame=895 infantry=a2ed2aab units=3925880d buildings=c328953f layers=a92a15f7 logic=e39cfdb3 final=e5dde292 rng=124/227
+INFO: PS4_VIDEO_TIMING fps=60.7 compose_ms=0.45 update_ms=0.00 frames=304 output=1024x768
+NET_STATE frame=896 crc=36a8146b infantry=28 units=3 buildings=36 logic=220 rng=145/248
+PS4_SYNC_STAGES frame=896 infantry=a66d268c units=55256715 buildings=832585b1 layers=4960b914 logic=e31a43f1 final=36a8146b rng=145/248
+PS4_SYNC_STAGES frame=897 infantry=a86d2368 units=65254df5 buildings=83a4f3c2 layers=2a4f649e logic=dbbf583f final=4a1ee9b0 rng=225/78
+PS4_SYNC_STAGES frame=898 infantry=abed21bb units=8125408d buildings=43a41d44 layers=0527b3e1 logic=76c20a9a final=4ee5a00e rng=242/95
+PS4_SYNC_STAGES frame=899 infantry=af6d1d9c units=9d251f95 buildings=03a20dc5 layers=f3d5adbc logic=71ff9564 final=df7a9bea rng=57/160
+PS4_GAMEPLAY_TICK frame=900 units=3 buildings=36
+PS4_SYNC_STAGES frame=900 infantry=b26d1a88 units=b52506f5 buildings=83e003c7 layers=f1ca05be logic=b80b95c8 final=c6b46855 rng=77/180
+Network report at frame 900 from player 0: process 1 ms, RTT 27 ms, longest wait 0 ms
+Network report at frame 900 from player 1: process 1 ms, RTT 33 ms, longest wait 0 ms
+PS4_SYNC_STAGES frame=901 infantry=b3ed1664 units=c124e5d5 buildings=43fe71c8 layers=433d9da4 logic=3eb51387 final=e527cf80 rng=143/246
+PS4_SYNC_STAGES frame=902 infantry=b6fd12b9 units=d9a4c87d buildings=ec1c9c49 layers=550c4f66 logic=b53360bc final=6cb07542 rng=156/9
+PS4_SYNC_STAGES frame=903 infantry=bb3d1e18 units=fba52375 buildings=0ba24bc9 layers=f9ea038c logic=eb442fc8 final=06e91034 rng=238/91
+PS4_SYNC_STAGES frame=904 infantry=bcbd19fc units=07a50295 buildings=cbe03dbc layers=d8f4f78a logic=2d862660 final=3a3560dc rng=5/108
+PS4_SYNC_STAGES frame=905 infantry=bf6d1649 units=1d24e4fe buildings=03fe644d layers=8a5fb268 logic=e628e866 final=d2a77133 rng=66/169
+PS4_SYNC_STAGES frame=906 infantry=bfed60a8 units=212737f6 buildings=444193ce layers=07e7bff2 logic=625c1141 final=e66df1ad rng=93/196
+PS4_SYNC_STAGES frame=907 infantry=c0d55be5 units=286711de buildings=d8412e4e layers=06f108c9 logic=92a096b8 final=14078772 rng=165/18
+PS4_SYNC_STAGES frame=908 infantry=c1e150a7 units=30c6b7ee buildings=5e39934f layers=47694dd9 logic=d3055c1e final=2b181569 rng=180/33
+PS4_SYNC_STAGES frame=909 infantry=c22146ef units=32c66a2e buildings=7e36b74f layers=72a4c8e8 logic=c7554dfd final=5bc90c1c rng=246/99
+PS4_SYNC_STAGES frame=910 infantry=c31d446d units=3aa6561e buildings=fc35724f layers=657f4d18 logic=ddde7ddf final=b97d02d3 rng=17/120
+PS4_SYNC_STAGES frame=911 infantry=c49f4161 units=46b63dbe buildings=bb33f050 layers=84960239 logic=db930163 final=d8a7819c rng=91/194
+PS4_SYNC_STAGES frame=912 infantry=c59c3de6 units=4e9e21e6 buildings=3bb232c9 layers=a95ea464 logic=1572c0aa final=b02693d4 rng=108/211
+PS4_SYNC_STAGES frame=913 infantry=c71939ea units=5a860206 buildings=fa3034b1 layers=ed469d71 logic=6d2b35c6 final=dc9a65f1 rng=181/34
+PS4_SYNC_STAGES frame=914 infantry=c7963473 units=5e6dd64e buildings=38ad7932 layers=ad1d5fa6 logic=ed7c3a83 final=67899292 rng=195/48
+PS4_SYNC_STAGES frame=915 infantry=c8923108 units=664dbaf6 buildings=b6abc3d2 layers=3b6daa87 logic=3e72e675 final=c5a93622 rng=15/118
+PS4_SYNC_STAGES frame=916 infantry=ca0f2d89 units=72359efe buildings=74298453 layers=f5fc9b8b logic=6a230e4b final=eb477b4e rng=29/132
+PS4_SYNC_STAGES frame=917 infantry=cb102a8d units=7a3d871e buildings=f5a77e53 layers=3f958f75 logic=7a463a4b final=d3fa7a07 rng=105/208
+PS4_SYNC_STAGES frame=918 infantry=d48d2691 units=c625673e buildings=b3258858 layers=13084919 logic=6d5143de final=763ce6c6 rng=132/235
+PS4_SYNC_STAGES frame=919 infantry=d50a1f96 units=ca0d2f66 buildings=f2230ad8 layers=ffa074bd logic=050aa9ab final=9d115a43 rng=192/45
+PS4_SYNC_STAGES frame=920 infantry=d68a1d17 units=d60d1b6e buildings=b221cb59 layers=2c6605a1 logic=5de14a65 final=58fbd0dc rng=208/61
+NET_STATE frame=928 crc=bbee7f3b infantry=28 units=3 buildings=36 logic=189 rng=34/137
+PS4_HOST_GAME_SNAPSHOT result=0
+PS4_HOST_GAME_CHECK frame=960 scenario=GDI1A.MAP type=3
+NET_STATE frame=960 crc=163640e9 infantry=28 units=3 buildings=36 logic=189 rng=116/219
+Game loop finished. Average FPS = 28
+Theme::Stop(1)
+Theme::PlaySong(30) - Repeating
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+WinsockInterface constructed
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=0,0 640x480 game=640x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_AUTOPLAY_UNEXPECTED menu=Artwork main menu serial=12
+PortMaster presentation: mode=0 source=0,0 640x480 game=640x480.
+Theme::Stop(0) - Fading
+Release_Mouse()
+PS4_AUDIO_SUMMARY callbacks=4053 frames=4150272 nonzero=3896828 peak=0.994232 invalid=0
+PS4_AUDIO_GAMEPLAY frames=1531904 nonzero=3055587
+MessageListClass::Init(Width: 632)

@@ -41,6 +41,9 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
+#ifdef OPENTS_PS4
+#include "dbgprint.h"
+#endif
 
 #ifdef __ANDROID__
 #include <android/log.h>
@@ -533,6 +536,9 @@ void TActionClass::Read_INI(void)
  *=============================================================================================*/
 bool TActionClass::operator() (HouseClass * house, ObjectClass * object, TriggerClass * trig, Cell const & cell)
 {
+#ifdef OPENTS_PS4
+ if(Frame>=880&&Frame<=920)DebugString("PS4_SYNC_ACTION frame=%d action=%d waypoint=%d cell=%d,%d\n",Frame,int(Action),int(EffectLocation),int(cell.X),int(cell.Y));
+#endif
 	Cell waypoint;
 	Coord coord;
 

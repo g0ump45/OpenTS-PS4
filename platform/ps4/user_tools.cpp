@@ -12,6 +12,10 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <ctime>
+#include <cerrno>
+#include <cstring>
+#include <dirent.h>
+#include <algorithm>
 namespace {
 namespace fs=std::filesystem;
 std::mutex mutex;std::string last;
@@ -68,19 +72,72 @@ std::string PS4_Export_Public_Text(std::string const &name,std::string const &te
     std::fprintf(stderr,"PS4_EXPORT path=%s\n",last.c_str());return last;
 }
 std::string PS4_Last_Export(){std::lock_guard lock(mutex);return last;}
+namespace {
+// OpenOrbis libc++ filesystem status uses fstatat, which returns ENOSYS on the
+// tested console. Keep report recovery on the working C file/directory APIs.
+bool Report_Name(std::string const &name){
+ return name.rfind("SYNC_H",0)==0&&name.size()<=120&&name.size()>4&&name.substr(name.size()-4)==".LOG"&&
+  name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-")==std::string::npos;
+}
+void Report_Directory(std::string const &path){
+ int fd=::open(path.c_str(),O_RDONLY|O_NOFOLLOW);
+ if(fd<0&&errno==ENOENT){if(::mkdir(path.c_str(),0777)&&errno!=EEXIST)throw std::runtime_error("Cannot create report folder");fd=::open(path.c_str(),O_RDONLY|O_NOFOLLOW);}
+ if(fd<0)throw std::runtime_error("Cannot open plain report folder");
+ struct stat info{};bool ok=::fstat(fd,&info)==0&&S_ISDIR(info.st_mode);::close(fd);
+ if(!ok)throw std::runtime_error("Report path is not a plain folder");
+}
+std::string Report_USB(){
+ for(auto const &root:Roots()){
+  // Opening the existing mount never creates a fake /mnt/usbN directory.
+  DIR *dir=::opendir(root.c_str());if(!dir)continue;::closedir(dir);
+  auto folder=(root/"opents-ps4").string();Report_Directory(folder);
+  folder+="/exports";Report_Directory(folder);folder+="/desync";Report_Directory(folder);return folder;
+ }
+ throw std::runtime_error("No USB drive is visible");
+}
+struct Report_File {int fd=-1;~Report_File(){if(fd>=0)::close(fd);}};
+void Report_To_Main_Log(int input,std::string const &path){
+ if(::lseek(input,0,SEEK_SET)<0)return;
+ std::fprintf(stderr,"\nPS4_DESYNC_REPORT_CONTENT_BEGIN source=%s limit=2097152\n",path.c_str());
+ char bytes[8192];size_t total=0;
+ while(total<2*1024*1024){auto n=::read(input,bytes,std::min(sizeof(bytes),size_t(2*1024*1024-total)));if(n<=0)break;std::fwrite(bytes,1,size_t(n),stderr);total+=size_t(n);}
+ std::fprintf(stderr,"\nPS4_DESYNC_REPORT_CONTENT_END bytes=%zu\n",total);std::fflush(stderr);
+}
+}
 void PS4_Export_Sync_Report(std::string const &path) noexcept {
-    try {
-        std::lock_guard lock(mutex);fs::path source(path);auto name=source.filename().string();
-        if(name.rfind("SYNC_H",0)!=0||source.extension()!=".LOG"||name.size()>120||
-           name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_.-")!=std::string::npos||
-           source.lexically_normal()!=fs::path(User_File_Write_Name(name.c_str())).lexically_normal())
-            throw std::runtime_error("Invalid desync report path");
-        auto folder=USB()/"desync";Directory(folder);auto target=folder/name;uint64_t total=0;
-        Copy(source,target,total);last=target.string();
-        std::fprintf(stderr,"PS4_DESYNC_REPORT usb=%s bytes=%llu\n",last.c_str(),static_cast<unsigned long long>(total));
-    }catch(std::exception const &e){
-        std::fprintf(stderr,"PS4_DESYNC_REPORT USB export unavailable: %s; internal report=%s\n",e.what(),path.c_str());
-    }catch(...){std::fprintf(stderr,"PS4_DESYNC_REPORT USB export failed; internal report retained\n");}
+ try {
+  std::lock_guard lock(mutex);auto name=fs::path(path).filename().string();
+  if(!Report_Name(name)||fs::path(path).lexically_normal()!=fs::path(User_File_Write_Name(name.c_str())).lexically_normal())
+   throw std::runtime_error("Invalid desync report path");
+  Report_File input;input.fd=::open(path.c_str(),O_RDONLY|O_NOFOLLOW);
+  struct stat info{};if(input.fd<0||::fstat(input.fd,&info)||!S_ISREG(info.st_mode)||info.st_size<0||info.st_size>64*1024*1024)
+   throw std::runtime_error("Desync report is not a bounded plain file");
+  // The user's main log must remain useful even if USB export fails again.
+  Report_To_Main_Log(input.fd,path);
+  try {
+   auto target=Report_USB()+"/"+name;Report_File output;output.fd=::open(target.c_str(),O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0600);
+   if(output.fd<0){if(errno==EEXIST){std::fprintf(stderr,"PS4_DESYNC_REPORT USB file already exists; internal retained: %s\n",target.c_str());return;}throw std::runtime_error("Cannot create USB report");}
+   bool ok=::lseek(input.fd,0,SEEK_SET)>=0;uint64_t total=0;char bytes[65536];
+   while(ok){auto n=::read(input.fd,bytes,sizeof(bytes));if(n<0){ok=false;break;}if(!n)break;size_t offset=0;
+    while(offset<size_t(n)){auto written=::write(output.fd,bytes+offset,size_t(n)-offset);if(written<=0){ok=false;break;}offset+=size_t(written);}total+=size_t(n);
+   }
+   ok=ok&&total==uint64_t(info.st_size)&&::fsync(output.fd)==0;
+   if(::close(output.fd))ok=false;output.fd=-1;
+   if(!ok){::unlink(target.c_str());throw std::runtime_error("USB report copy interrupted");}
+   last=target;std::fprintf(stderr,"PS4_DESYNC_REPORT usb=%s bytes=%llu transport=posix\n",target.c_str(),static_cast<unsigned long long>(total));
+  }catch(std::exception const &e){std::fprintf(stderr,"PS4_DESYNC_REPORT USB export unavailable: %s; internal report=%s\n",e.what(),path.c_str());}
+ }catch(std::exception const &e){std::fprintf(stderr,"PS4_DESYNC_REPORT failed: %s; internal report=%s\n",e.what(),path.c_str());}
+ catch(...){std::fprintf(stderr,"PS4_DESYNC_REPORT failed; internal report retained\n");}
+}
+void PS4_Recover_Sync_Reports() noexcept {
+ try {
+  auto folder=User_File_Write_Name("");DIR *dir=::opendir(folder.c_str());if(!dir)return;
+  std::vector<std::pair<time_t,std::string>> names;
+  while(auto *entry=::readdir(dir)){if(Report_Name(entry->d_name)&&names.size()<256){struct stat info{};auto path=User_File_Write_Name(entry->d_name);if(!::stat(path.c_str(),&info))names.emplace_back(info.st_mtime,entry->d_name);}}
+  ::closedir(dir);std::sort(names.rbegin(),names.rend());
+  std::fprintf(stderr,"PS4_DESYNC_RECOVERY found=%zu exporting_latest_limit=3\n",names.size());
+  for(size_t i=0;i<std::min(size_t(3),names.size());++i)PS4_Export_Sync_Report(User_File_Write_Name(names[i].second.c_str()));
+ }catch(...){std::fprintf(stderr,"PS4_DESYNC_RECOVERY failed; internal reports retained\n");}
 }
 std::string PS4_Import_Room_Code(){
     std::lock_guard lock(mutex);std::vector<fs::path> paths;

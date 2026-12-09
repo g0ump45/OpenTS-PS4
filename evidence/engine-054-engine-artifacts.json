@@ -1,0 +1,27 @@
+{
+  "titleId": "OTPS40024",
+  "contentId": "IV0000-OTPS40024_00-OPENTSPS4ENGN054",
+  "consoleTested": false,
+  "files": [
+    {
+      "path": "build/engine-054/engine.elf",
+      "bytes": 73932360,
+      "sha256": "cb28a98880c4e1e0da2267f0d5959336abf0fccf54cf627a4c9fc95bed361c56"
+    },
+    {
+      "path": "build/engine-054/engine/engine.oelf",
+      "bytes": 74396888,
+      "sha256": "f681ce37907959b6ba3b4b29d14c4801c41062c95461e44ea9584e8cf8c16fe8"
+    },
+    {
+      "path": "build/engine-054/engine/eboot.bin",
+      "bytes": 10388656,
+      "sha256": "e0f67b91cbc7d3c9eaf9c76a0b9f0741d55138cd4bdb47e9e7950f73c17f0879"
+    },
+    {
+      "path": "build/engine-054/engine/IV0000-OTPS40024_00-OPENTSPS4ENGN054.pkg",
+      "bytes": 13303808,
+      "sha256": "08bf501b17e787b37c04df0bead04e72e27a12c326d257e8a2339bb0e727e2cf"
+    }
+  ]
+}

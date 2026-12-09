@@ -1,0 +1,23 @@
+[  1%] Built target p256m
+[  1%] Built target everest
+[  3%] Built target zlibstatic
+[  3%] Built target libgnu
+[  5%] Built target zlib
+[ 15%] Built target liblzma
+[ 25%] Built target mbedcrypto
+[ 26%] Built target mbedx509
+[ 28%] Built target mbedtls
+[ 43%] Built target archive_static
+[ 43%] Built target opents-setup
+[ 43%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/taction.cpp.o
+In file included from /tmp/opents-controls-clean/source/engine/code/taction.cpp:52:
+/tmp/opents-controls-clean/source/engine/code/taction.h:159:71: warning: first operand of this 'memcmp' call is a pointer to dynamic class 'TActionClass'; vtable pointer will be compared [-Wdynamic-class-memaccess]
+  159 |                 bool operator == (TActionClass const & rvalue) const {return(memcmp(this, &rvalue, sizeof(*this)) == 0);}
+      |                                                                              ~~~~~~ ^
+/tmp/opents-controls-clean/source/engine/code/taction.h:159:71: note: explicitly cast the pointer to silence this warning
+  159 |                 bool operator == (TActionClass const & rvalue) const {return(memcmp(this, &rvalue, sizeof(*this)) == 0);}
+      |                                                                                     ^
+      |                                                                                     (void*)
+1 warning generated.
+[ 43%] Linking CXX executable opents-ps4-menu
+[100%] Built target opents-ps4-menu

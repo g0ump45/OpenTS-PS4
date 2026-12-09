@@ -3966,6 +3966,9 @@ static void Compute_Game_CRC(void)
 	BuildingClass *bldgp;
 	ObjectClass *objp;
 
+#ifdef OPENTS_PS4
+ unsigned stage[5]{};
+#endif
 	GameCRC = 0;
 	//------------------------------------------------------------------------
 	// Infantry
@@ -3975,6 +3978,9 @@ static void Compute_Game_CRC(void)
 		Add_CRC (&GameCRC, (int)infp->PositionCoord.As_Int() + (int)infp->PrimaryFacing.Current().As_Dir256());
 	}
 
+#ifdef OPENTS_PS4
+ stage[0] = GameCRC;
+#endif
 	//------------------------------------------------------------------------
 	// Units
 	//------------------------------------------------------------------------
@@ -3984,6 +3990,9 @@ static void Compute_Game_CRC(void)
 			(int)unitp->SecondaryFacing.Current().As_Dir256());
 	}
 
+#ifdef OPENTS_PS4
+ stage[1] = GameCRC;
+#endif
 	//------------------------------------------------------------------------
 	// Buildings
 	//------------------------------------------------------------------------
@@ -3992,6 +4001,9 @@ static void Compute_Game_CRC(void)
 		Add_CRC (&GameCRC, (int)bldgp->PositionCoord.As_Int() + (int)bldgp->PrimaryFacing.Current().As_Dir256());
 	}
 
+#ifdef OPENTS_PS4
+ stage[2] = GameCRC;
+#endif
 	//------------------------------------------------------------------------
 	// Map Layers
 	//------------------------------------------------------------------------
@@ -4005,6 +4017,9 @@ static void Compute_Game_CRC(void)
 		}
 	}
 
+#ifdef OPENTS_PS4
+ stage[3] = GameCRC;
+#endif
 	//------------------------------------------------------------------------
 	// Logic Layers
 	//------------------------------------------------------------------------
@@ -4016,6 +4031,9 @@ static void Compute_Game_CRC(void)
 		Add_CRC (&GameCRC, (int)objp->PositionCoord.As_Int() + (int)objp->RTTI);
 	}
 
+#ifdef OPENTS_PS4
+ stage[4] = GameCRC;
+#endif
 	//------------------------------------------------------------------------
 	//	A random #
 	//------------------------------------------------------------------------
@@ -4027,6 +4045,10 @@ static void Compute_Game_CRC(void)
 	}
 
 
+#ifdef OPENTS_PS4
+ if((Session.Type==GAME_IPX||Session.Type==GAME_INTERNET)&&Frame>=880&&Frame<=920)
+  DebugString("PS4_SYNC_STAGES frame=%d infantry=%08x units=%08x buildings=%08x layers=%08x logic=%08x final=%08x rng=%d/%d\n",Frame,stage[0],stage[1],stage[2],stage[3],stage[4],GameCRC,Scen->RandomNumber.Index_1(),Scen->RandomNumber.Index_2());
+#endif
 }	/* end of Compute_Game_CRC */
 
 

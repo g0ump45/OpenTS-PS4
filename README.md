@@ -1,4 +1,8 @@
-# Current build: Android-reference Sync Test 0.5.3
+# Current build: Desync Report Recovery 0.5.4
+
+Repairs the console-confirmed unsupported filesystem operation that prevented detailed desync reports reaching USB. At startup, recovers up to three existing internal reports to USB and embeds their contents in the main log. Install `OpenTS-PS4-0.5.4-recovery-test.pkg`, keep USB inserted, open to the menu, then close and collect the logs; no new match is needed just to retrieve the existing frame-905 report. The Android/PS4 desync remains under investigation. Android is unchanged. [Evidence, recovery steps and limits](docs/DESYNC-054-RELEASE-NOTES.md).
+
+# Earlier build: Android-reference Sync Test 0.5.3
 
 PS4-only compatibility changes align simulation math and the protocol-13 free-unit rule with the unchanged normal Android reference. Adds bounded desync histories and automatic USB reports, radar notification alignment, explanatory download errors, and the requested **OpenTS-PS4 (C&C TS & FS)** name/cover icon. Install `OpenTS-PS4-0.5.3-sync-test.pkg`. The reported physical crossplay desync is not yet confirmed resolved. [Findings, installation and next test](docs/DESYNC-053-RELEASE-NOTES.md). No Android source, APK or release was changed.
 

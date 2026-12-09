@@ -1,0 +1,36 @@
+
+/tmp/opents-stat-audit.bJVxVa/fstat.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.fstat:
+
+0000000000000000 <fstat>:
+   0:	e9 00 00 00 00       	jmp    5 <fstat+0x5>
+			1: R_X86_64_PLT32	_fstat-0x4
+
+/tmp/opents-stat-audit.bJVxVa/lstat.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.lstat:
+
+0000000000000000 <lstat>:
+   0:	48 89 f2             	mov    %rsi,%rdx
+   3:	48 89 fe             	mov    %rdi,%rsi
+   6:	bf 9c ff ff ff       	mov    $0xffffff9c,%edi
+   b:	b9 00 01 00 00       	mov    $0x100,%ecx
+  10:	e9 00 00 00 00       	jmp    15 <lstat+0x15>
+			11: R_X86_64_PLT32	fstatat-0x4
+
+/tmp/opents-stat-audit.bJVxVa/fstatat.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.fstatat:
+
+0000000000000000 <fstatat>:
+   0:	50                   	push   %rax
+   1:	e8 00 00 00 00       	call   6 <fstatat+0x6>
+			2: R_X86_64_PLT32	___errno_location-0x4
+   6:	c7 00 4e 00 00 00    	movl   $0x4e,(%rax)
+   c:	b8 ff ff ff ff       	mov    $0xffffffff,%eax
+  11:	59                   	pop    %rcx
+  12:	c3                   	ret

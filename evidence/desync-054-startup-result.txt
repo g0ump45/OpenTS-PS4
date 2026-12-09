@@ -1,0 +1,1 @@
+PASS final hosted engine startup recovered the existing internal report to USB and embedded it in the main log before displaying/exiting the menu

@@ -64,7 +64,7 @@ int main(int argc,char **argv) {
     mkdir(user,0777);
     ot_log_init();
     ot_log_stage("ENGINE_MAIN_ENTERED");
-    fprintf(stderr,"PS4_ENGINE_START 0.5.3 Android-reference sync test: float math, free-unit rule, USB desync reports\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.5.4 desync recovery: POSIX USB export, embedded reports, Android unchanged\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
@@ -89,6 +89,7 @@ int main(int argc,char **argv) {
     char *engineargs[]={argv[0],dataarg.data(),userarg.data()};
     ot_log_stage("GAME_DIRECTORIES");
     if(!Parse_Command_Line(3,engineargs)||!Apply_Game_Directories()) return EXIT_FAILURE;
+    PS4_Recover_Sync_Reports();
     // Resource fallbacks in the inherited engine also use relative file names.
     if(chdir(data)) {fprintf(stderr,"PS4_DATA_CHDIR_FAILED\n");return EXIT_FAILURE;}
     Android_Init_Language();
