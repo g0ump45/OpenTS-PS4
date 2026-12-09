@@ -17,6 +17,12 @@
 #include "mschoice.h"
 #include "android_options.h"
 #include <random>
+#ifdef OPENTS_PS4
+#include "../../platform/ps4/random.h"
+using NetworkRandomDevice=PS4RandomDevice;
+#else
+using NetworkRandomDevice=std::random_device;
+#endif
 #include "building.h"
 #include "builtype.h"
 #include "factory.h"
@@ -369,7 +375,7 @@ void Android_LAN_Advance_Campaign()
 		});
 		if (mission.empty()) return;
 	}
-	if (!lobby.Begin_Campaign_Continuation(mission, std::random_device{}(), routes)) return;
+	if (!lobby.Begin_Campaign_Continuation(mission, NetworkRandomDevice{}(), routes)) return;
 	std::array<unsigned char, 20> digest{};
 
 	Session.NetOpen = true;

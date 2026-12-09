@@ -30,6 +30,13 @@
 #include "android_lan_game.h"
 #include <chrono>
 #include <random>
+#ifdef OPENTS_PS4
+#include "../../platform/ps4/random.h"
+#include "../../platform/ps4/net_status.h"
+using NetworkRandomDevice=PS4RandomDevice;
+#else
+using NetworkRandomDevice=std::random_device;
+#endif
 #ifdef OPENTS_PORTMASTER
 #include <arpa/inet.h>
 #include <ifaddrs.h>
@@ -290,6 +297,9 @@ void Host_Address(Menu & menu, std::function<bool()> poll = {})
 {
 #ifdef __ANDROID__
 	if (!Android_Open_Host_Address()) menu.Message("Host IP", "Could not open address details.");
+#elif defined(OPENTS_PS4)
+    menu.Show("Host IP", {{1,"Back",220,390,200}}, {PS4_Host_Address(),
+        "LAN uses Wi-Fi or Ethernet on the same network.","Use matching protocol 13 builds and game data."},false,poll);
 #else
 	std::vector<std::string> addresses;
 	ifaddrs * interfaces = nullptr;
@@ -448,7 +458,7 @@ void Lobby_Chat(Menu & menu, AndroidLanProbe & probe, std::function<void()> tick
 
 std::string Room_Token(size_t length)
 {
-	std::random_device random;
+	NetworkRandomDevice random;
 	std::string token;
 	for (size_t i = 0; i < length; ++i) token += "0123456789abcdef"[random() & 15];
 	return token;
@@ -743,7 +753,7 @@ void Lobby_Game_Rules(Menu & menu, AndroidLanProbe & lobby, std::function<void()
 	}
 }
 
-bool Local_Network(Menu & menu, bool internet = false)
+bool Local_Network_Impl(Menu & menu, bool internet)
 {
 	Prepare_Side_Roster();
 	RulesClass::Load_Art_INI();
@@ -778,7 +788,13 @@ bool Local_Network(Menu & menu, bool internet = false)
 		}
 		int mode = menu.Show(internet ? "Internet Multiplayer" : "Local Wi-Fi", networkChoices,
 			internet ? std::vector<std::string>{"Public rooms use the relay. No port forwarding needed.", "Join by IP requires direct network access.", "Use matching builds and game data."} :
-			std::vector<std::string>{"LAN Match", "Android v1.4.2 compatible; use matching game data.", "Up to eight players, depending on the map."});
+			std::vector<std::string>{"LAN Match",
+#ifdef OPENTS_PS4
+                "Use matching protocol 13 builds and game data.",
+#else
+                "Android v1.4.2 compatible; use matching game data.",
+#endif
+                "Up to eight players, depending on the map."});
 		if (mode == 6 && internet) { Public_Profile_Menu(menu); continue; }
 		if ((mode == 5 || mode == 6) && !internet) continue;
 		if (mode == 4) {
@@ -823,7 +839,7 @@ bool Local_Network(Menu & menu, bool internet = false)
 		else socket = Socket_Create_Platform_Socket();
 		auto ownedProbe = std::make_unique<AndroidLanProbe>(std::move(socket));
 		auto & probe = *ownedProbe;
-		if (!probe.Open(mode == 1, std::random_device{}(), !internet)) { menu.Message("Local Wi-Fi", probe.Status.c_str()); continue; }
+		if (!probe.Open(mode == 1, NetworkRandomDevice{}(), !internet)) { menu.Message("Local Wi-Fi", probe.Status.c_str()); continue; }
 		if (relayGuest) {
 			probe.Join_Peer(Relay_Address(0, AndroidLanProbe::PORT));
 		} else if (!publicAddress.empty()) {
@@ -859,7 +875,14 @@ bool Local_Network(Menu & menu, bool internet = false)
 			profile.clear();
 			probe.Set_Player(player, sides[side]);
 		}
-		if (mode == 1) probe.Set_Map(maps[selected], std::random_device{}(), capacities[selected]);
+		if (mode == 1) probe.Set_Map(maps[selected], NetworkRandomDevice{}(), capacities[selected]);
+#ifdef OPENTS_PS4_HOST_TEST
+        const char *pairTest=SDL_getenv("OPENTS_PS4_LAN_PAIR");
+        if(pairTest){
+            if(mode==1)probe.Set_Map(AndroidLanProbe::CO_COMMANDERS_MAP,123456,2);
+            else {uint32_t loop=0;inet_pton(AF_INET,"127.0.0.1",&loop);probe.Join_Peer(IPXAddressClass(loop,Socket_Network_Port(AndroidLanProbe::PORT)));}
+        }
+#endif
 		bool editing = false, wired = false, wireFailed = false, wireReady = false;
 		std::vector<std::pair<std::string, std::string>> profileChoices;
 		size_t profileOffset = 0;
@@ -927,6 +950,9 @@ bool Local_Network(Menu & menu, bool internet = false)
 				return seat.Info.Spawn < 0 || preview.Waypoints[seat.Info.Spawn] != 0;
 			});
 			probe.Set_Available(mapFound && sideFound && validSpawns && wireReady);
+#ifdef OPENTS_PS4_HOST_TEST
+            if(pairTest){probe.Set_Ready(true);if(mode==1&&probe.Both_Ready())probe.Request_Start();}
+#endif
 		};
 		auto state = [&]() {
 			std::string value = listingStatus + probe.Status + probe.Map + probe.Remote.Name + probe.Remote.Side + std::to_string(probe.ChatRevision);
@@ -1113,10 +1139,10 @@ bool Local_Network(Menu & menu, bool internet = false)
 					{coCommanders ? "Current mode: Co-Commander" : "Current mode: Classic VS",
 						mode == 1 ? "Co-Commander: campaign missions for two." : "The host chooses the mode."},
 					false, [&]() { tick(); return probe.Starting(); });
-				if (chosen == 2 && !coCommanders && !probe.Set_Map(gdiAvailable ? AndroidLanProbe::CO_COMMANDERS_MAP : AndroidLanProbe::CO_COMMANDERS_NOD_MAP, std::random_device{}(), 2)) {
+				if (chosen == 2 && !coCommanders && !probe.Set_Map(gdiAvailable ? AndroidLanProbe::CO_COMMANDERS_MAP : AndroidLanProbe::CO_COMMANDERS_NOD_MAP, NetworkRandomDevice{}(), 2)) {
 					menu.Message("Co-Commander", "Co-Commander supports two players and no spectators.");
 				} else if (chosen == 1 && coCommanders) {
-					probe.Set_Map(maps[selected], std::random_device{}(), capacities[selected]);
+					probe.Set_Map(maps[selected], NetworkRandomDevice{}(), capacities[selected]);
 				}
 			}
 			else if (result == 4 && mode == 1 && coCommanders) {
@@ -1138,7 +1164,7 @@ bool Local_Network(Menu & menu, bool internet = false)
 					std::string const title = std::string(firestorm ? "Firestorm - " : "Tiberian Sun - ") + (nod ? "Nod" : "GDI");
 					auto const mission = Select_Campaign_Mission(menu, title.c_str(), missions, probe.Map, starting);
 					if (mission.empty()) continue;
-					if (probe.Map != mission) probe.Set_Map(mission, std::random_device{}(), 2);
+					if (probe.Map != mission) probe.Set_Map(mission, NetworkRandomDevice{}(), 2);
 					break;
 				}
 			}
@@ -1163,7 +1189,7 @@ bool Local_Network(Menu & menu, bool internet = false)
 					if (choice >= firstMapChoice) {
 						size_t const index = choice - firstMapChoice;
 						if (index < maps.size() && index != selected
-							&& probe.Set_Map(maps[index], std::random_device{}(), capacities[index])) selected = index;
+							&& probe.Set_Map(maps[index], NetworkRandomDevice{}(), capacities[index])) selected = index;
 					}
 					break;
 				}
@@ -1176,6 +1202,16 @@ bool Local_Network(Menu & menu, bool internet = false)
 	}
 }
 
+
+bool Local_Network(Menu & menu, bool internet = false)
+{
+    try { return Local_Network_Impl(menu, internet); }
+    catch (std::exception const & error) {
+        Android_LAN_Reset();
+        menu.Message("Network unavailable", error.what());
+        return false;
+    }
+}
 
 std::vector<std::string> Wrap(std::string text, size_t width = 49)
 {
@@ -2054,7 +2090,7 @@ int Android_Shell_Menu(char const * section, DynamicVectorClass<int> const & dis
 	}
 	for (auto & choice : choices) {
 #ifdef OPENTS_PS4
-		if(choice.ID==NSEL_LAN||choice.ID==NSEL_INTERNET) choice.Enabled=false;
+		if(choice.ID==NSEL_INTERNET) choice.Enabled=false;
 #endif
 		for (int id : disabled) if (choice.ID == id) choice.Enabled = false;
 	}

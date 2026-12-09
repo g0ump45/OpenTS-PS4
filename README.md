@@ -1,3 +1,7 @@
+# Current build: LAN Test 0.5.0
+
+Adds native nonblocking UDP, enables LAN menus and connects the inherited multiplayer/Co-Commanders paths. Install `OpenTS-PS4-0.5.0-lan-test.pkg` and launch **OpenTS LAN Test 0.5.0**. Existing game files, saves and the fast scaler are retained. [LAN instructions and compatibility limits](docs/NETWORK-050-RELEASE-NOTES.md). This protocol-13 build is not claimed compatible with the public protocol-12 Android APK; Internet relay/profile features remain disabled. Console networking acceptance is pending.
+
 # Current build: Fast Scale Test 0.4.13
 
 [Android feature coverage and remaining gaps](docs/ANDROID-PARITY.md): full parity is not yet complete; LAN/public multiplayer are disabled by platform stubs.

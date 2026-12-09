@@ -1,0 +1,9 @@
+PASS final Orbis socket adapter with actual SDK declarations and real host UDP: payload/reply, would-block, directed broadcast calculation, bind/reopen, truncation, nonblocking-option failure cleanup, network error translation and secure random failure.
+The negative entropy/option log lines in the unit test are deliberate injected failures, not observed console errors.
+PASS real menu hosted lobby: PS4_HOST_LAN_MENU_CHECK and snapshot result=0; native LAN entries enabled in artwork and fallback menus.
+PASS two full engine processes using separate 127.0.0.1/127.0.0.2 loopback binds: GDI1A.MAP network game type 3, both PS4_HOST_GAME_CHECK frame=180, both exit=0, both battlefield snapshots saved. The only synchronization added is a host-only checkpoint before test shutdown; lobby readiness, game-data fingerprint, launch and simulation were not bypassed.
+Post-quit PS4_AUTOPLAY_UNEXPECTED markers refer to returning to the shell menu after the successful game checkpoint.
+Initial full-menu test found and fixed retained offline UI disable flags. Earlier pair test attempts used an obsolete host executable because a running process blocked its replacement, and the initial loopback address fixture used a user validator that rejects 127/8. Test orchestration was corrected and final tests were run sequentially. No networking success is claimed from those failed attempts.
+Native PS4 ELF, OELF, eboot and PKG built; layout, extracted packaged bytes, early logger, UDP/entropy imports and exclusion of host automation are checked.
+Android public APK 1.4.3 hash verified. Its protocol=12 and Co-Commander content marker=8; this inherited engine uses protocol=13 and content marker=10. Cross-play is not certified and version-byte coercion is not enabled.
+Physical PS4 LAN discovery, packet I/O, module initialization, long-session stability, input/HID and complete campaign progression remain to be tested. Public relay/directory/profiles remain unavailable.

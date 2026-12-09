@@ -1,6 +1,6 @@
-# Android feature coverage — 0.4.13 audit
+# Android feature coverage — 0.5.0 update
 
-Full Android feature parity is a requirement, not a completed claim. The PS4 build does **not** currently include every working Android feature. In particular, multiplayer is disabled by platform stubs. Inherited source and visible menu entries do not establish a working feature. This audit is separate from the scaler update.
+Full Android feature parity is a requirement, not a completed claim. The PS4 build does **not** currently include every working Android feature. LAN now has a native UDP backend; Internet relay/directory/profile operations remain disabled. Inherited source and visible menu entries do not establish a working feature. This audit is separate from the scaler update.
 
 ## Reference
 
@@ -26,20 +26,20 @@ The PS4 engine was imported from the newer local PortMaster tree described in PR
 | Touchpad swipes / Share button | Not implemented | Touchpad click opens groups; swipe gestures and Share are unassigned |
 | Physical mouse/keyboard | Not established | No separate PS4 USB/Bluetooth HID adapter has been implemented or validated. Android mouse/keyboard support cannot be assumed from SDL key definitions |
 | Display presets, custom logical resolution, cursor speed/remapping | Platform equivalents included | Software framebuffer output, logical display config and DS4-CONTROLS.cfg; Android GLES/bgfx is not the PS4 renderer |
-| LAN host/discovery/join and multiplayer skirmish | Missing platform transport | Socket_Create_Platform_Socket returns an empty pointer in platform/ps4/offline.cpp |
+| LAN host/discovery/join and multiplayer skirmish | Native UDP backend implemented in 0.5.0 | Actual Orbis ABI, real host UDP tests and full hosted-lobby check; physical PS4 peer/discovery acceptance still needed |
 | Internet rooms, room codes and relay | Disabled | Android_Has_Relay returns false; Android_Open_Relay returns empty; Android_Room_Request returns an unavailable message |
 | Lobby/in-game chat, public profiles and match history | UI/protocol source exists; not functional parity | Public directory/profile operations depend on the disabled request bridge. Real peer sessions and controller text-entry flows need porting/testing |
-| Co-Commanders shared faction/camera/selections/production | Engine source exists; not playable over PS4 network | Both local and remote peer transports are disabled. Requires matching protocol/data and real multi-client acceptance |
+| Co-Commanders shared faction/camera/selections/production | LAN path now connected to native UDP; relay remains disabled | Two full host engines launched GDI1A.MAP and reached frame 180 over real loopback UDP through the Orbis ABI adapter. Requires matching protocol-13 builds/data and physical multi-client acceptance. Public Android 1.4.3 APK is protocol 12 and content format 8, versus this engine format 10 |
 | Android app updater, provider/file picker and share/export activities | No direct PS4 implementation | PKG updates are installed privately through the existing console installer; game imports use the PS4 browser. No APK installer or Android activities can run on PS4 |
 | Support/project links and credits | Adapted | Non-Android About displays URLs for a phone/PC; it does not open an Android browser activity |
 | Mods, custom missions and save compatibility | Generic data loader retained; not certified | Validate actual packages/mission rules/save formats individually; data presence alone does not prove compatibility |
 
 ## Work needed for full parity
 
-1. Integrate a nonblocking OpenOrbis UDP backend with network initialization, interface/broadcast enumeration, errors and connection lifecycle. Existing POSIX/Android sockets are not linked into PS4.
+1. Native nonblocking UDP, service initialization, error/cleanup handling and interface/broadcast enumeration are implemented. Complete physical peer/discovery acceptance and align the Android/PS4 multiplayer protocol and content baseline.
 2. Port the public-directory/profile HTTPS bridge and authenticated WebSocket relay with certificate and hostname validation. The existing PortMaster adapter depends on OpenSSL/POSIX networking; the PS4 setup downloader only implements bounded HTTPS file transfers and is not a relay implementation. Never embed private GitHub credentials in a console updater.
 3. Validate peer discovery, lobby settings/chat, content/protocol mismatch handling, join/leave, disconnect/reconnect, multiplayer start and deterministic simulation before enabling Co-Commanders and public matches.
 4. Add/validate platform equivalents for remaining native activities/HID/text input; retain controller-only access to all supported menu actions.
 5. Complete independent save/load/autosave, production, Firestorm, campaign progression, languages and movie acceptance. Retained source must not be substituted for these results.
 
-The 0.4.13 fast-scaler PKG does not resolve these networking or platform-activity gaps. It remains a private performance-test build. Full feature parity is not yet complete.
+The 0.5.0 LAN PKG implements the UDP transport and enables LAN menus, while public relay/profile and platform-activity gaps remain. It remains a private performance-test build. Full feature parity is not yet complete.

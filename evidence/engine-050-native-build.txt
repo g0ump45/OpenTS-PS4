@@ -1,0 +1,16 @@
+[  2%] Built target zlib
+[  2%] Built target libgnu
+[  5%] Built target zlibstatic
+[ 16%] Built target liblzma
+[ 33%] Built target archive_static
+[ 34%] Built target opents-setup
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/android_options.cpp.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/android_lan_game.cpp.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/newmenu.cpp.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/main.cpp.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/menu_probe.cpp.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/net_socket.cpp.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/random.cpp.obj
+[ 34%] Building CXX object CMakeFiles/opents-ps4-menu.dir/gameplay_probe.cpp.obj
+[ 34%] Linking CXX executable opents-ps4-menu.elf
+[100%] Built target opents-ps4-menu

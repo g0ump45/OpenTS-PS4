@@ -1,0 +1,13 @@
+{
+  "reference_apk": "OpenTS-A 1.4.3 Co-Commanders Preview",
+  "apk_sha256": "7640288cd6b81d1c1f755d99ec1affabfd491d874b34f0759a2bfa77a15d658d",
+  "library_sha256": "a19becbd6ec5895066f19e408d68432006cf63c6d9ec58793853ab3461003e4f",
+  "symbol": "AndroidLanProbe::Send(unsigned char, unsigned int, IPXAddressClass const&)",
+  "aarch64_address": "0x29f788",
+  "observation": "MOV w9,#12 at 0x29f79c followed by STRB w9 to packet header offset 4 at 0x29f7b0. Send_Lobby also emits protocol 12 and allocates a 900-byte snapshot.",
+  "android_packet_protocol": 12,
+  "ps4_source_protocol": 13,
+  "crossplay_verified": false,
+  "android_co_commander_content_marker": 8,
+  "ps4_co_commander_content_marker": 10
+}

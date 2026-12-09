@@ -214,8 +214,7 @@ int NewMenuClass::Display_Game_Select_Menu(char const * section)
 int NewMenuClass::Display_Menu(char const * section, DynamicVectorClass<int> & options)
 {
 #ifdef OPENTS_PS4
-	// This milestone is offline; disable the buttons in the original artwork too.
-	options.Add(NSEL_LAN);
+	// LAN now has a native socket backend; the public relay remains unavailable.
 	options.Add(NSEL_INTERNET);
 #endif
 	GraphicMenu * menu = Do_Graphic_Menu("NewMenu.INI", section);

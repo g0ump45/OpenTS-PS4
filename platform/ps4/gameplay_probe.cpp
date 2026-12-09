@@ -28,6 +28,11 @@ void PS4_Game_Frame_Presented(SDL_Window *window) {
 #ifdef OPENTS_PS4_HOST_TEST
     const char *text=SDL_getenv("OPENTS_PS4_GAME_TEST_FRAMES");
     if(text&&Frame>=std::atoi(text)&&PS4_Controller_Test_Ready()) {
+        if(const char *ack=SDL_getenv("OPENTS_PS4_LAN_PAIR_ACK")){
+            if(FILE *f=std::fopen(ack,"wb")){std::fputs("ready",f);std::fclose(f);}
+            const char *peer=SDL_getenv("OPENTS_PS4_LAN_PAIR_PEER_ACK");
+            FILE *f=peer?std::fopen(peer,"rb"):nullptr;if(!f)return;std::fclose(f);
+        }
         const char *path=SDL_getenv("OPENTS_PS4_GAME_SNAPSHOT");
         SDL_Surface *surface=SDL_GetWindowSurface(window);
         if(path&&surface) std::fprintf(stderr,"PS4_HOST_GAME_SNAPSHOT result=%d\n",SDL_SaveBMP(surface,path));
