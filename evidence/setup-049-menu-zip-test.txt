@@ -1,0 +1,4 @@
+PS4_PAD_INIT transport=host-raw-fixture physical=0
+PS4_SETUP_BEGIN operation=import language=es movies=1 source=/tmp/opents-setup-check/menu-zip-source/game.zip destination=/tmp/opents-setup-check/menu-zip-dest
+PS4_SETUP_COMPLETE
+PASS first-run menu: download confirmation/back, ZIP browser/import, completion and Start Game

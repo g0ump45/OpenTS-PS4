@@ -19,3 +19,5 @@ Version 0.4.7 retains the same GoldHEN MIT declarations/license. Its adapted ind
 ## First-run setup libraries
 
 See [SETUP-DEPENDENCIES.md](SETUP-DEPENDENCIES.md) for pinned libarchive, XZ/liblzma and zlib source archives, licenses, manifests and native API notes.
+
+The 0.4.9 embedded Mozilla CA bundle is MPL-2.0. Its original bytes, SHA256/count provenance, generator and full license are retained under platform/setup/trust; the license is also included in package notices.

@@ -1,0 +1,3 @@
+PASS native API contract: complete CRLF CA list, verified options, keepalive, full download
+PASS native resume, ignored Range restart and HTTPS redirect
+PASS invalid Range/downgrade/HTTP/CA failures; exact trust error remains available for the screen

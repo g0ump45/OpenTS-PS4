@@ -1,0 +1,12 @@
+OpenTS-PS4 0.4.9 validation
+Hardware evidence supplied by user: 0.4.8 reaches menu, DS4 connected, early USB logging works, native send fails 0x8095F00C (unknown CA).
+New certificate loading and double buffering have NOT been physically tested by the agent.
+Desktop HTTPS: all six original English freeware installers downloaded and matched pinned SHA256 and length.
+Native HTTP API fixture (not TLS emulation): 113 complete CRLF/NUL CA records and retained lifetime, verification flags, keepalive, redirect/resume/restart, error-code preservation and trust failures passed.
+Native VideoOut API fixture (not scanout emulation): two buffers, vsync submission, pending/front buffer protection, unchanged-screen suppression, no visible-buffer writes.
+Actual production installer through the menu with real package bytes and API-fixture transport: 15 core files installed at the selected destination, all CRC/length verified, pending marker cleared, English recorded, Start Game accepted.
+Full installer with all six real packages: 18 files including three movie MIXs verified by CRC/length. A core reinstall preserved existing English movies.
+Host engine using only the fresh core installation: artwork main menu presented, music output nonzero, invalid audio samples 0, clean exit. This is not PS4 engine/audio confirmation.
+Native build: ELF/converted interpreter layout and packaged executable/runtime/docs byte comparisons passed. Source SHA256 snapshot retained.
+Certificate/TV behavior, native install, audio and actual gameplay require user console acceptance.
+No original game files are bundled in the PKG or uploaded to the private source/work archives.

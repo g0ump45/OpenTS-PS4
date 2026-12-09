@@ -106,13 +106,17 @@ template<class Read>static void copy(Read read,const std::string& target,uint64_
  }catch(...){out.reset();unlink(temp.c_str());throw;}
 }
 static void record(const std::string& path,const std::string& value){auto temp=path+".part";auto f=open(temp,"wb");if(fwrite(value.data(),1,value.size(),f.get())!=value.size()||fflush(f.get())||fsync(fileno(f.get())))throw std::runtime_error("Cannot save setup state");f.reset();if(rename(temp.c_str(),path.c_str()))throw std::runtime_error("Cannot save setup state");}
-static void commit(const std::string& stage,const std::string& dest,const std::string& language,Progress& p,bool managed){
+static void commit(const std::string& stage,const std::string& dest,const std::string& language,Progress& p,bool managed,bool preserve_english_movies=false){
  if(!ready(stage))throw std::runtime_error("Installation is incomplete: TIBSUN.MIX is required");
  record(dest+"/.opents-setup-pending","Setup incomplete. Retry installation.\n");
  DIR*d=opendir(stage.c_str());if(!d)throw std::runtime_error("Cannot read setup storage");std::set<std::string> names;
  while(auto*e=readdir(d)){std::string n=e->d_name;if(n[0]!='.'&&destination_name(n)==n)names.insert(n);}closedir(d);
  for(auto&n:names){checkpoint(p,"Finishing "+n+"...");if(rename((stage+"/"+n).c_str(),(dest+"/"+n).c_str()))throw std::runtime_error("Cannot finish install; retry setup");}
- if(managed){auto f=File(fopen((dest+"/.opents-language-managed").c_str(),"rb"),fclose);if(f){char line[512];while(fgets(line,sizeof(line),f.get())){std::string n=line;n.erase(n.find_last_not_of("\r\n")+1);if(!n.empty()&&destination_name(n)==n&&!names.count(n))unlink((dest+"/"+n).c_str());}}
+ bool keep_movies=false;if(preserve_english_movies){auto f=File(fopen((dest+"/.opents-game-language").c_str(),"rb"),fclose);if(f){char code[8]{};fgets(code,sizeof(code),f.get());keep_movies=std::string(code)=="en\n";}}
+ if(managed){auto f=File(fopen((dest+"/.opents-language-managed").c_str(),"rb"),fclose);if(f){char line[512];while(fgets(line,sizeof(line),f.get())){std::string n=line;n.erase(n.find_last_not_of("\r\n")+1);if(!n.empty()&&destination_name(n)==n&&!names.count(n)){
+   if(keep_movies&&(n=="MOVIES01.MIX"||n=="MOVIES02.MIX"||n=="MOVIES03.MIX")&&exists(dest+"/"+n))names.insert(n);
+   else if(unlink((dest+"/"+n).c_str())&&errno!=ENOENT)throw std::runtime_error("Cannot replace previous language file: "+n);
+  }}}
   std::string list;for(auto&n:names)list+=n+"\n";record(dest+"/.opents-language-managed",list);
  }
  record(dest+"/.opents-game-language",language+"\n");if(unlink((dest+"/.opents-setup-pending").c_str()))throw std::runtime_error("Cannot complete setup; retry");
@@ -172,17 +176,17 @@ static std::string spanish(Progress& p,const std::string& page){
   if(url.rfind("https://www.mediafire.com/",0)!=0)throw std::runtime_error("Unexpected Spanish download host");
  }throw std::runtime_error("Spanish download unavailable; retry later");
 }
-void install(const std::string& dest,const std::string& lang,Progress p){
+void install(const std::string& dest,const std::string& lang,Progress p,bool include_movies){
  if(lang!="en"&&lang!="es"&&lang!="de"&&lang!="fr")throw std::runtime_error("Unsupported language");mkdir_checked(dest);
  auto work=dest+"/.opents-downloads-"+lang,stage=work+"/stage";mkdir_checked(work);mkdir_checked(stage);
- for(auto&pack:packages){bool use=lang==pack.language||((lang=="es"||lang=="de")&&std::string(pack.language)=="en"&& &pack<packages+3);if(!use)continue;
+ for(auto&pack:packages){bool use=lang==pack.language||((lang=="es"||lang=="de")&&std::string(pack.language)=="en"&& &pack<packages+3);if(lang=="en"&&!include_movies&& &pack>=packages+3)use=false;if(!use)continue;
   auto marker=work+"/"+pack.hash+".complete";bool done=exists(marker);if(done){for(size_t i=0;i<pack.count;i++)if(!exists(stage+"/"+pack.entries[i].name)||size(stage+"/"+pack.entries[i].name)!=pack.entries[i].bytes){done=false;break;}}if(done)continue;
   auto path=work+"/"+pack.name+".part";auto url=std::string(pack.url);if(std::string(pack.language)=="es"&&(!exists(path)||size(path)!=pack.bytes))url=spanish(p,url);
   download(url,path,pack.bytes,p);if(size(path)!=pack.bytes||sha256(path,p)!=pack.hash){unlink(path.c_str());throw std::runtime_error("Download checksum failed; retry downloads");}
   if(pack.packed)extract_raw(path,pack,stage,p);else extract_archive(path,pack,stage,p);
   record(marker,"Verified and extracted\n");unlink(path.c_str());
  }
- commit(stage,dest,lang,p,true);
+ commit(stage,dest,lang,p,true,lang=="en"&&!include_movies);
  for(auto&pack:packages)unlink((work+"/"+pack.hash+".complete").c_str());rmdir(stage.c_str());rmdir(work.c_str());
 }
 }

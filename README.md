@@ -1,3 +1,15 @@
+# OpenTS-PS4 — Game Files Fix 0.4.9
+
+Fixes the reported setup-text flicker by drawing into a back buffer and flipping at vertical sync, with no redraw of unchanged screens. The user's 0.4.8 log identifies the download failure as `0x8095F00C` (unknown certificate authority). This build embeds and loads current Mozilla trusted roots, retains them for the native HTTP context, enables certificate/hostname/date verification, and uses keepalive connections. Exact errors remain visible and are logged to USB.
+
+For English setup choose **Download freeware game files → Game + campaigns + music — 147 MB**. This installs all playable mission data and music to **`/data/opents-ps4/data`**, then offers Start game. The larger 1.24 GB choice also downloads campaign movies. Folder/ZIP import and Spanish/German/French choices remain available. Settings/saves stay at `/data/opents-ps4/user`. [Full game-data, USB and setup guide](docs/GAME-DATA.md).
+
+The new PKG is **`OpenTS-PS4-0.4.9-game-files-fix.pkg`**, a separate title **OTPS40017**, app version **00.49**. Source and work are retained privately; all previous builds are preserved. [Release notes](docs/SETUP-049-RELEASE-NOTES.md).
+
+Local validation includes real English package checksums/extraction/install, installed-file CRC/length checks, the native HTTPS API-contract fixture, and double-buffer ownership checks. These are not a claim of console TLS or physical flicker testing. The user's console has confirmed 0.4.8 reaches setup, detects the DS4 and writes USB logs; the new changes still need console acceptance.
+
+---
+
 # OpenTS-PS4 - Game Files Test 0.4.8
 
 The first-run **Install game files** menu follows Android: choose English/Spanish/German/French, download the freeware packages, import a folder, or import a ZIP. It uses the controller and needs no game assets to draw. Downloads/imports install to **`/data/opents-ps4/data`** internally; complete existing USB data also works from **`USB/opents-ps4/data`**. Settings and saves remain separate. See [game-data and setup instructions](docs/GAME-DATA.md).

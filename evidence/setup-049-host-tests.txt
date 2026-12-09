@@ -1,0 +1,9 @@
+/opt/opents-tools/usr/lib/python3.10/zipfile.py:1541: UserWarning: Duplicate name: 'TIBSUN.MIX'
+  return self._open_to_write(zinfo, force_zip64=force_zip64)
+PASS streaming SHA256 including padding and multi-block boundaries
+PASS raw-LZMA installer offsets, bounded output and CRC rejection
+PASS folder import: MIX root, direct-file precedence, settings/saves/executable filtering
+PASS nested deflated ZIP import
+PASS Android-compatible detection without a separate loose LOCAL.MIX
+PASS unsafe/duplicate/ambiguous/incomplete ZIPs rejected; existing data unchanged
+PASS link rejection, cancellation cleanup, incomplete-install startup gate

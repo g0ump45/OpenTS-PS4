@@ -1,0 +1,55 @@
+[  8%] Built target zlibstatic
+[ 42%] Built target liblzma
+[ 98%] Built target archive_static
+[ 98%] Building CXX object setup/CMakeFiles/opents-setup.dir/setup.cpp.o
+[ 98%] Building CXX object setup/CMakeFiles/opents-setup.dir/download.cpp.o
+[100%] Building CXX object setup/CMakeFiles/opents-setup.dir/sha256.cpp.o
+[100%] Linking CXX static library libopents-setup.a
+[100%] Built target opents-setup
+[100%] Building CXX object CMakeFiles/setup-test.dir/setup_test.cpp.o
+[100%] Linking CXX executable setup-test
+[100%] Built target setup-test
+[  8%] Built target zlibstatic
+[ 41%] Built target liblzma
+[ 96%] Built target archive_static
+[ 97%] Built target opents-setup
+[ 97%] Building CXX object CMakeFiles/setup-menu-test.dir/setup_menu_test.cpp.o
+[ 98%] Building CXX object CMakeFiles/setup-menu-test.dir/setup/menu.cpp.o
+[ 98%] Building CXX object CMakeFiles/setup-menu-test.dir/pad_input.cpp.o
+[100%] Linking CXX executable setup-menu-test
+[100%] Built target setup-menu-test
+[ 50%] Building CXX object CMakeFiles/language-test.dir/language_resources_test.cpp.o
+[ 50%] Building CXX object CMakeFiles/language-test.dir/engine/code/language_resources.cpp.o
+[100%] Linking CXX executable language-test
+[100%] Built target language-test
+[  8%] Built target zlibstatic
+[ 41%] Built target liblzma
+[ 96%] Built target archive_static
+[ 96%] Building CXX object CMakeFiles/native-http.dir/setup/setup.cpp.o
+[ 97%] Building CXX object CMakeFiles/native-http.dir/setup/download.cpp.o
+[ 97%] Building CXX object CMakeFiles/native-http.dir/setup/sha256.cpp.o
+[ 97%] Linking CXX static library libnative-http.a
+[ 97%] Built target native-http
+[ 98%] Building CXX object CMakeFiles/native-http-test.dir/setup_native_stubs.cpp.o
+[100%] Linking CXX executable native-http-test
+[100%] Built target native-http-test
+[  8%] Built target zlibstatic
+[ 41%] Built target liblzma
+[ 96%] Built target archive_static
+[ 97%] Built target opents-setup
+[ 97%] Building CXX object CMakeFiles/native-video-test.dir/setup_menu_test.cpp.o
+[ 97%] Building CXX object CMakeFiles/native-video-test.dir/setup/menu.cpp.o
+[ 98%] Building CXX object CMakeFiles/native-video-test.dir/pad_input.cpp.o
+[ 98%] Building CXX object CMakeFiles/native-video-test.dir/setup_native_stubs.cpp.o
+[100%] Linking CXX executable native-video-test
+[100%] Built target native-video-test
+[  8%] Built target zlibstatic
+[ 41%] Built target liblzma
+[ 96%] Built target archive_static
+[ 97%] Built target native-http
+[ 98%] Building CXX object CMakeFiles/native-core-menu-test.dir/pad_input.cpp.o
+[ 98%] Building CXX object CMakeFiles/native-core-menu-test.dir/setup/menu.cpp.o
+[ 98%] Building CXX object CMakeFiles/native-core-menu-test.dir/setup_menu_test.cpp.o
+[100%] Building CXX object CMakeFiles/native-core-menu-test.dir/setup_native_stubs.cpp.o
+[100%] Linking CXX executable native-core-menu-test
+[100%] Built target native-core-menu-test

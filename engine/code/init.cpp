@@ -3665,13 +3665,13 @@ static bool Init_Secondary_Mixfiles(void)
 #endif
         }
 
-#ifndef __ANDROID__
+#if !defined(__ANDROID__) && !defined(OPENTS_PS4)
         if (MoviesMix == NULL) {
                 return(false);
         }
 #else
         if (MoviesMix == NULL) {
-                DebugString("MOVIES*.MIX not found on Android, continuing without movies\n");
+                DebugString("MOVIES*.MIX not found; continuing without optional movies\n");
         }
 #endif
 

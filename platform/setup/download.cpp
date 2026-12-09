@@ -4,7 +4,10 @@
 #include <memory>
 #include <stdexcept>
 #include <unistd.h>
-#ifndef OPENTS_PS4_HOST_TEST
+#include <vector>
+#ifdef OPENTS_PS4_HTTP_TEST
+#include "../../tests/setup_native_stubs.h"
+#elif !defined(OPENTS_PS4_HOST_TEST)
 #include <orbis/Net.h>
 #include <orbis/Ssl.h>
 #define sceHttpSetAutoRedirect ot_sdk_untyped_auto_redirect
@@ -17,34 +20,61 @@ extern "C" int32_t sceHttpSetRecvTimeOut(int32_t,uint32_t);
 #include <orbis/Sysmodule.h>
 #endif
 namespace otsetup {
-#ifndef OPENTS_PS4_HOST_TEST
+#if !defined(OPENTS_PS4_HOST_TEST) || defined(OPENTS_PS4_HTTP_TEST)
+#include "trust/bundle.inc"
 static int http=-1,pool=-1,ssl=-1;
+[[noreturn]] static void failure(const char*operation,int result){
+ char code[16];snprintf(code,sizeof(code),"0x%08X",unsigned(result));
+ fprintf(stderr,"PS4_SETUP_NATIVE_ERROR %s code=%s\n",operation,code);
+ std::string message=std::string(operation)+": "+code;
+ if(uint32_t(result)==0x8095f00c)message+=" - certificate authority not trusted";
+ throw std::runtime_error(message);
+}
+static void load_trust(int context){
+ static std::vector<std::string> pems;static std::vector<SslPem> records;static std::vector<SslPem*> pointers;
+ if(pems.empty()){
+  pems.reserve(setup_ca_count);const std::string bundle=setup_ca_bundle;size_t start=0;
+  while((start=bundle.find("-----BEGIN CERTIFICATE-----",start))!=std::string::npos){auto end=bundle.find("-----END CERTIFICATE-----",start);if(end==std::string::npos)throw std::runtime_error("Invalid bundled CA certificate");end+=25;pems.push_back(bundle.substr(start,end-start)+"\r\n");start=end;}
+  if(pems.size()!=setup_ca_count)throw std::runtime_error("Incomplete bundled CA certificates");
+  records.reserve(pems.size());pointers.reserve(pems.size());
+  for(auto&pem:pems)records.push_back({pem.data(),pem.size()+1});
+  for(auto&record:records)pointers.push_back(&record);
+ }
+ int rc=sceHttpsLoadCert(context,int(pointers.size()),pointers.data(),nullptr,nullptr);
+ fprintf(stderr,"PS4_SETUP_TRUST certificates=%zu load=0x%08x\n",pointers.size(),unsigned(rc));
+ if(rc<0)failure("Load trusted certificates",rc);
+}
 static void init(){
  if(http>=0)return;
  sceSysmoduleLoadModuleInternal(ORBIS_SYSMODULE_INTERNAL_NET);
  sceSysmoduleLoadModuleInternal(ORBIS_SYSMODULE_INTERNAL_SSL);
  sceSysmoduleLoadModuleInternal(ORBIS_SYSMODULE_INTERNAL_HTTP);
  sceNetInit();if(pool<0)pool=sceNetPoolCreate("OpenTS setup",4*1024*1024,0);
- if(pool<0)throw std::runtime_error("Network pool failed. Check USB log");
- if(ssl<0)ssl=sceSslInit(4*1024*1024);if(ssl<0)throw std::runtime_error("TLS initialization failed");
- http=sceHttpInit(pool,ssl,4*1024*1024);if(http<0)throw std::runtime_error("HTTP initialization failed");
+ if(pool<0)failure("Network pool initialization",pool);
+ if(ssl<0)ssl=sceSslInit(4*1024*1024);if(ssl<0)failure("TLS initialization",ssl);
+ int context=sceHttpInit(pool,ssl,4*1024*1024);if(context<0)failure("HTTP initialization",context);
+ try{load_trust(context);}catch(...){sceHttpTerm(context);throw;}
+ http=context;
 }
 struct Request {
  int t=-1,c=-1,r=-1,status=0;
  ~Request(){if(r>=0)sceHttpDeleteRequest(r);if(c>=0)sceHttpDeleteConnection(c);if(t>=0)sceHttpDeleteTemplate(t);}
  void open(const std::string& url,uint64_t offset){
   if(url.rfind("https://",0)!=0)throw std::runtime_error("HTTPS download required");
-  init();t=sceHttpCreateTemplate(http,"OpenTS-PS4/0.4.8",ORBIS_HTTP_VERSION_1_1,0);
-  if(t<0)throw std::runtime_error("Cannot create HTTP template");
+  init();t=sceHttpCreateTemplate(http,"OpenTS-PS4/0.4.9",ORBIS_HTTP_VERSION_1_1,0);
+  if(t<0)failure("Create HTTP template",t);
+  // Retain custom certificate trust on firmware paths that lose it for a
+  // non-keepalive connection. Ownership still ends after each request/hop.
+  int rc=sceHttpsEnableOption(t,0xbd);if(rc<0)failure("Enable verified HTTPS",rc);
   sceHttpSetConnectTimeOut(t,30000000);sceHttpSetResolveTimeOut(t,30000000);
   sceHttpSetRecvTimeOut(t,30000000);sceHttpSetSendTimeOut(t,30000000);
   if(sceHttpSetAutoRedirect(t,0)<0)throw std::runtime_error("Cannot configure HTTPS redirect handling");
   // Follow redirects explicitly below so HTTPS cannot silently downgrade.
-  c=sceHttpCreateConnectionWithURL(t,url.c_str(),false);if(c<0)throw std::runtime_error("Cannot connect to download server");
-  r=sceHttpCreateRequestWithURL(c,ORBIS_METHOD_GET,url.c_str(),0);if(r<0)throw std::runtime_error("Cannot create download request");
+  c=sceHttpCreateConnectionWithURL(t,url.c_str(),true);if(c<0)failure("Connect to download server",c);
+  r=sceHttpCreateRequestWithURL(c,ORBIS_METHOD_GET,url.c_str(),0);if(r<0)failure("Create download request",r);
   if(offset){auto range="bytes="+std::to_string(offset)+"-";sceHttpAddRequestHeader(r,"Range",range.c_str(),0);}
   int result=sceHttpSendRequest(r,nullptr,0);fprintf(stderr,"PS4_SETUP_HTTP result=0x%x url=%s\n",result,url.c_str());
-  if(result<0)throw std::runtime_error("HTTPS request failed. Check network and USB log");
+  if(result<0)failure("HTTPS request failed",result);
  }
 };
 static std::string header(Request& q,const std::string& key){
@@ -62,7 +92,7 @@ static std::unique_ptr<Request> request(std::string url,uint64_t offset){
 }
 #endif
 void download(const std::string& url,const std::string& path,uint64_t expected,Progress progress){
-#ifdef OPENTS_PS4_HOST_TEST
+#if defined(OPENTS_PS4_HOST_TEST) && !defined(OPENTS_PS4_HTTP_TEST)
  (void)url;(void)path;(void)expected;(void)progress;
  throw std::runtime_error("Native HTTPS transport must be tested on PS4");
 #else
@@ -80,7 +110,7 @@ void download(const std::string& url,const std::string& path,uint64_t expected,P
 #endif
 }
 std::string download_page(const std::string& url,Progress progress){
-#ifdef OPENTS_PS4_HOST_TEST
+#if defined(OPENTS_PS4_HOST_TEST) && !defined(OPENTS_PS4_HTTP_TEST)
  (void)url;(void)progress;throw std::runtime_error("Native HTTPS transport must be tested on PS4");
 #else
  auto q=request(url,0);std::string result;char buffer[8192];for(;;){if(!progress("Finding Spanish download..."))throw std::runtime_error("Cancelled");int n=sceHttpReadData(q->r,buffer,sizeof(buffer));if(n<0)throw std::runtime_error("Spanish page unavailable");if(!n)break;if(result.size()+n>2*1024*1024)throw std::runtime_error("Spanish download page changed");result.append(buffer,n);}return result;

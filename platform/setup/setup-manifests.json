@@ -65,7 +65,7 @@
     {
       "name": "campaign.exe",
       "label": "Campaign and mission speech",
-      "url": "https://tore29.com/tsins/campaign.exe",
+      "url": "https://downloads.cnc-comm.com/tiberian-sun/tsins/campaign.exe",
       "bytes": 18675702,
       "sha256": "24be98c809ec22ac83dc40ae6fdc736cd9e95ca274d1a7cfe7de8a050c2fe0e4",
       "offset": 113299,
@@ -115,12 +115,13 @@
           "bytes": 11141636,
           "crc": 4278753378
         }
-      ]
+      ],
+      "previous_url": "https://tore29.com/tsins/campaign.exe"
     },
     {
       "name": "scores.exe",
       "label": "Music",
-      "url": "https://tore29.com/tsins/scores.exe",
+      "url": "https://downloads.cnc-comm.com/tiberian-sun/tsins/scores.exe",
       "bytes": 62194276,
       "sha256": "856ad2bc16362f378b917a03d615facc24c64ae354f48da52833f802d3cb9313",
       "offset": 113299,
@@ -134,7 +135,8 @@
           "bytes": 75389377,
           "crc": 3103875242
         }
-      ]
+      ],
+      "previous_url": "https://tore29.com/tsins/scores.exe"
     },
     {
       "name": "movies01.exe",

@@ -13,3 +13,16 @@ Only archive reads and direct file copies are exposed by setup. Executable insta
 Native HTTPS uses the OpenOrbis declarations for SceNet, SceSsl and SceHttp. TLS verification is not disabled. HTTPS redirects are followed explicitly, partial transfers are retained and resumed, and every completed package must match its pinned length and SHA256 before extraction. The Spanish MediaFire link is resolved from the original Android manifest page and restricted to its expected HTTPS download host.
 
 Archive-library configuration and runtime networking are new native paths and need console validation. No PS4 runtime success is inferred from host tests.
+
+## Native HTTPS trust in 0.4.9
+
+The user's 0.4.8 console log reports send result `0x8095F00C` (unknown CA): https://www.psdevwiki.com/ps4/Template%3ACE . The app now loads the retained Mozilla/curl root bundle before creating any request, using the SDK `SslPem` pointer-array ABI, complete CRLF PEM records including a NUL byte, and storage retained for the HTTP context's lifetime. It enables server, hostname, validity-date and known-CA checks plus SNI, and never uses a certificate-verification bypass. Connections request keepalive and remain owned/closed per hop.
+
+Certificate source: https://curl.se/ca/cacert.pem , retained exactly in `platform/setup/trust/cacert.pem`; retrieval date, SHA256 and count are in `trust/provenance.json`. The generated `bundle.inc` is reproduced by `scripts/generate-setup-trust.py`. The 113-certificate bundle is Mozilla data under MPL-2.0; the full license is retained in `trust/LICENSE.txt` and package notices. Certificates are updated with the app, never downloaded or trusted dynamically by the PS4.
+
+Native ABI/PEM/keepalive research references (no implementation code copied):
+- https://github.com/Xyhlo/SSPI/blob/dc6cb98ee0b1c68d67bfee581fcbcb241246f456/app/NativeHttp.cs
+- https://github.com/e1z0/PS4-Games-Installer/blob/main/DEVELOPMENT.md
+- https://github.com/OpenOrbis/OpenOrbis-PS4-Toolchain/blob/master/include/orbis/Ssl.h
+
+Host API fixtures check CA lifetime/size/CRLF, verified flags, keepalive, redirects/resume/errors and visible-buffer ownership. They model API contracts, not PS4 TLS cryptography or physical scanout. Actual freeware downloads use desktop HTTPS; the production native transfer code is tested against the fixture with those same real installer bytes, then the installed data is loaded by the host engine. Console TLS and flicker acceptance still require the user's test.

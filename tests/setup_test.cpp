@@ -12,6 +12,9 @@ int main(int argc,char**argv){
   if(operation=="hash")printf("%s\n",otsetup::sha256(argv[2],progress).c_str());
   else if(operation=="name")printf("%s\n",otsetup::destination_name(argv[2]).c_str());
   else if(operation=="ready")printf("%d\n",otsetup::ready(argv[2]));
+  else if(operation=="download"&&argc==5)otsetup::download(argv[2],argv[3],std::stoull(argv[4]),progress);
+  else if(operation=="install"&&argc==4)otsetup::install(argv[2],argv[3],progress);
+  else if(operation=="install-core"&&argc==4)otsetup::install(argv[2],argv[3],progress,false);
   else if(operation=="raw"&&argc==6)otsetup::test_raw(argv[2],argv[3],std::stoull(argv[4]),std::stoul(argv[5]));
   else if(operation=="import"&&argc==4)otsetup::import_data(argv[2],argv[3],"en",progress);
   else if(operation=="cancel"&&argc==4)otsetup::import_data(argv[2],argv[3],"en",[](const std::string&){return false;});

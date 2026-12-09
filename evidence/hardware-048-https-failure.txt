@@ -1,0 +1,21 @@
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.8 engine USB test: direct DS4, SDL audio enabled, networking disabled
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=0
+PS4_DATA /mnt/usb0/opents-ps4/data mask=0
+PS4_DATA /mnt/usb1/opents-ps4/data mask=0
+PS4_DATA /app0/data mask=0
+PS4_DATA_MISSING: data belongs at USB/opents-ps4/data or /data/opents-ps4/data
+PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=481013703 handle=50923264 owned=1
+PS4_PAD_CONNECTION connected=1
+PS4_SETUP_BEGIN operation=download language=en source= destination=/data/opents-ps4/data
+PS4_SETUP_HTTP result=0x8095f00c url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_ERROR HTTPS request failed. Check network and USB log

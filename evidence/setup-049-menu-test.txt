@@ -1,0 +1,4 @@
+PS4_PAD_INIT transport=host-raw-fixture physical=0
+PS4_SETUP_BEGIN operation=import language=es movies=1 source=/tmp/opents-setup-check/menu-source destination=/tmp/opents-setup-check/menu-dest
+PS4_SETUP_COMPLETE
+PASS first-run menu: language, folder browser, import, completion and Start Game

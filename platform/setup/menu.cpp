@@ -7,7 +7,9 @@
 #include <cstdio>
 #include <stdexcept>
 #include <dirent.h>
-#ifndef OPENTS_PS4_HOST_TEST
+#ifdef OPENTS_PS4_VIDEO_TEST
+#include "../../tests/setup_native_stubs.h"
+#elif !defined(OPENTS_PS4_HOST_TEST)
 #include <orbis/VideoOut.h>
 #include <orbis/libkernel.h>
 #endif
@@ -34,22 +36,39 @@ void draw_menu(uint32_t*p,int w,int h,const MenuView&v){
 class Display {
 public:
  uint32_t*p=nullptr;
-#ifdef OPENTS_PS4_HOST_TEST
+#if defined(OPENTS_PS4_HOST_TEST) && !defined(OPENTS_PS4_VIDEO_TEST)
  SDL_Window*window=nullptr;SDL_Surface*surface=nullptr;
  Display(){if(SDL_Init(SDL_INIT_VIDEO|SDL_INIT_GAMECONTROLLER))throw std::runtime_error(SDL_GetError());window=SDL_CreateWindow("OpenTS PS4 game files",SDL_WINDOWPOS_CENTERED,SDL_WINDOWPOS_CENTERED,width,height,SDL_WINDOW_SHOWN);if(!window)throw std::runtime_error(SDL_GetError());surface=SDL_CreateRGBSurfaceWithFormat(0,width,height,32,SDL_PIXELFORMAT_ARGB8888);if(!surface)throw std::runtime_error(SDL_GetError());p=(uint32_t*)surface->pixels;}
  void update(){SDL_BlitScaled(surface,nullptr,SDL_GetWindowSurface(window),nullptr);SDL_UpdateWindowSurface(window);}
  ~Display(){if(surface)SDL_FreeSurface(surface);if(window)SDL_DestroyWindow(window);SDL_QuitSubSystem(SDL_INIT_VIDEO|SDL_INIT_GAMECONTROLLER);}
 #else
- int video=-1;off_t offset=0;bool allocated=false,mapped=false,registered=false;static constexpr size_t allocation=0x800000;
+ int video=-1,back=0;int64_t serial=0;off_t offset=0;void*memory=nullptr;
+ bool allocated=false,mapped=false,registered=false;
+ static constexpr size_t stride=0x800000,allocation=2*stride;
  Display(){
   video=sceVideoOutOpen(ORBIS_VIDEO_USER_MAIN,ORBIS_VIDEO_OUT_BUS_MAIN,0,nullptr);if(video<0)throw std::runtime_error("Setup VideoOut open failed");
-  int rc=sceKernelAllocateDirectMemory(0,sceKernelGetDirectMemorySize(),allocation,0x200000,3,&offset);if(rc>=0){allocated=true;rc=sceKernelMapDirectMemory((void**)&p,allocation,0x33,0,offset,0x200000);}
-  if(rc>=0){mapped=true;std::fill(p,p+size_t(width)*height,0xff101a12);OrbisVideoOutBufferAttribute attr;sceVideoOutSetBufferAttribute(&attr,0x80000000,1,0,width,height,width);void*buffers[]={p};rc=sceVideoOutRegisterBuffers(video,0,buffers,1,&attr);}
-  if(rc>=0){registered=true;rc=sceVideoOutSubmitFlip(video,0,ORBIS_VIDEO_OUT_FLIP_VSYNC,0);}
+  int rc=sceKernelAllocateDirectMemory(0,sceKernelGetDirectMemorySize(),allocation,0x200000,3,&offset);if(rc>=0){allocated=true;rc=sceKernelMapDirectMemory(&memory,allocation,0x33,0,offset,0x200000);}
+  if(rc>=0){mapped=true;p=(uint32_t*)memory;OrbisVideoOutBufferAttribute attr;sceVideoOutSetBufferAttribute(&attr,0x80000000,1,0,width,height,width);void*buffers[]={memory,(char*)memory+stride};rc=sceVideoOutRegisterBuffers(video,0,buffers,2,&attr);}
+  if(rc>=0)registered=true;
   if(rc<0){fprintf(stderr,"PS4_SETUP_VIDEO error=0x%x\n",unsigned(rc));cleanup();throw std::runtime_error("Setup display initialization failed");}
  }
- void update(){} // Retained linear scanout, same layout as hardware-confirmed USB screen.
- void cleanup(){if(video>=0){if(registered)sceVideoOutUnregisterBuffers(video,0);sceVideoOutClose(video);video=-1;}if(mapped){sceKernelMunmap(p,allocation);mapped=false;}if(allocated){sceKernelReleaseDirectMemory(offset,allocation);allocated=false;}}
+ void update(){
+  // Finish CPU writes before the display reads this buffer. Never clear or
+  // redraw a buffer while it is being scanned out by VideoOut.
+  __asm__ volatile("sfence" ::: "memory");
+  int rc=sceVideoOutSubmitFlip(video,back,ORBIS_VIDEO_OUT_FLIP_VSYNC,++serial);
+  if(rc<0)throw std::runtime_error("Setup display flip failed: "+std::to_string(rc));
+  bool complete=false;
+  for(int attempt=0;attempt<2000;attempt++){
+   OrbisVideoOutFlipStatus status{};rc=sceVideoOutGetFlipStatus(video,&status);
+   if(rc<0)break;
+   if(status.flipArg==serial&&status.numFlipPending==0&&status.currentBuffer==back){complete=true;break;}
+   sceKernelUsleep(1000);
+  }
+  if(!complete)throw std::runtime_error("Setup display flip timed out");
+  back^=1;p=(uint32_t*)((char*)memory+back*stride);
+ }
+ void cleanup(){if(video>=0){if(registered)sceVideoOutUnregisterBuffers(video,0);sceVideoOutClose(video);video=-1;}if(mapped){sceKernelMunmap(memory,allocation);mapped=false;}if(allocated){sceKernelReleaseDirectMemory(offset,allocation);allocated=false;}}
  ~Display(){cleanup();}
 #endif
 };
@@ -73,21 +92,26 @@ bool run_menu(const std::string& dest,const std::string& log){
  if(const char*testroot=SDL_getenv("OPENTS_PS4_SETUP_ROOT")){roots.clear();roots.push_back({"Test USB",testroot});}
 #endif
  auto refresh=[&]{entries=browse(path,zip);v.selected=0;};
+ MenuView shown;bool have_shown=false;
+ auto present=[&]{
+  if(have_shown&&shown.title==v.title&&shown.path==v.path&&shown.status==v.status&&shown.rows==v.rows&&shown.selected==v.selected)return;
+  draw_menu(display.p,width,height,v);display.update();shown=v;have_shown=true;
+ };
  auto render=[&]{
   v.rows.clear();v.path=screen==Main||screen==Complete?"Install to: "+dest:path;
   if(screen==Main){v.title="Install game files";v.rows={std::string("Game language: ")+labels[language],"Download freeware game files","Choose folder","Choose ZIP","Back"};}
   if(screen==Roots){v.title=zip?"Choose ZIP - storage":"Choose folder - storage";v.path="Select USB storage or internal storage";for(auto&r:roots)v.rows.push_back(r.first);}
   if(screen==Browser){v.title=zip?"Choose ZIP":"Choose folder";if(!zip)v.rows.push_back("Use this installation folder");v.rows.push_back("Parent folder");for(auto&e:entries)v.rows.push_back((e.directory?"Folder: ":"ZIP: ")+e.name);}
-  if(screen==Confirm){v.title=std::string("Download ")+labels[language]+" game data";v.path="Use a network connection and keep this screen open.";v.rows={"Download and install","Back"};v.status=language==0?"About 1.24 GB download. Allow 3 GB free. Circle cancels; retry resumes.":language==1?"About 1.69 GB download. Allow 4 GB free. Spanish community translation.":language==2?"About 1.90 GB download. Allow 4.5 GB free.":"About 1.68 GB download. Allow 3.5 GB free.";}
+  if(screen==Confirm){v.title=std::string("Download ")+labels[language]+" game data";v.path="Use a network connection and keep this screen open.";v.rows=language==0?std::vector<std::string>{"Game + campaigns + music - 147 MB","Also include campaign movies - 1.24 GB","Back"}:std::vector<std::string>{"Download and install","Back"};v.status=language==0?"All mission maps and music are included. Movies are optional. Allow 1 GB free for game files, or 3 GB with movies. Circle cancels; retry resumes.":language==1?"About 1.69 GB download. Allow 4 GB free. Spanish community translation.":language==2?"About 2.05 GB download. Allow 4.5 GB free.":"About 1.68 GB download. Allow 3.5 GB free.";}
   if(screen==Complete){v.title="Game files installed";v.rows={"Start game","Close using the PS menu"};v.status="Setup complete. Cross starts the game. Settings and saves were kept.";}
-  if(!v.rows.empty())v.selected=std::clamp(v.selected,0,int(v.rows.size()-1));draw_menu(display.p,width,height,v);display.update();
-#ifdef OPENTS_PS4_HOST_TEST
+  if(!v.rows.empty())v.selected=std::clamp(v.selected,0,int(v.rows.size()-1));present();
+#if defined(OPENTS_PS4_HOST_TEST) && !defined(OPENTS_PS4_VIDEO_TEST)
   static bool snapshot=false;if(!snapshot&&screen==Main)if(const char*path=SDL_getenv("OPENTS_PS4_SETUP_SNAPSHOT")){SDL_SaveBMP(display.surface,path);snapshot=true;}
 #endif
  };
- auto job=[&](const std::string& source,bool downloading){
-  Uint32 last=0;auto progress=[&](const std::string& s){int button=input.poll();if(button==SDL_CONTROLLER_BUTTON_B||button==SDL_CONTROLLER_BUTTON_BACK)return false;if(SDL_GetTicks()-last>150){last=SDL_GetTicks();v.title="Installing game files";v.rows={"Please keep this screen open"};v.selected=0;v.status=s;draw_menu(display.p,width,height,v);display.update();}return true;};
-  try{fprintf(stderr,"PS4_SETUP_BEGIN operation=%s language=%s source=%s destination=%s\n",downloading?"download":"import",codes[language],source.c_str(),dest.c_str());if(downloading)install(dest,codes[language],progress);else import_data(source,dest,codes[language],progress);screen=Complete;v.selected=0;fprintf(stderr,"PS4_SETUP_COMPLETE\n");}
+ auto job=[&](const std::string& source,bool downloading,bool include_movies=true){
+  Uint32 last=0;auto progress=[&](const std::string& s){int button=input.poll();if(button==SDL_CONTROLLER_BUTTON_B||button==SDL_CONTROLLER_BUTTON_BACK)return false;if(SDL_GetTicks()-last>150){last=SDL_GetTicks();v.title="Installing game files";v.path="Install to: "+dest;v.rows={"Please keep this screen open"};v.selected=0;v.status=s;present();}return true;};
+  try{fprintf(stderr,"PS4_SETUP_BEGIN operation=%s language=%s movies=%d source=%s destination=%s\n",downloading?"download":"import",codes[language],include_movies,source.c_str(),dest.c_str());if(downloading)install(dest,codes[language],progress,include_movies);else import_data(source,dest,codes[language],progress);screen=Complete;v.selected=0;fprintf(stderr,"PS4_SETUP_COMPLETE\n");}
   catch(const std::exception&e){screen=Main;v.selected=0;v.status=e.what();fprintf(stderr,"PS4_SETUP_ERROR %s\n",e.what());}
  };
  v.status="Logs: "+log;
@@ -100,7 +124,7 @@ bool run_menu(const std::string& dest,const std::string& log){
    int selected=v.selected;
    if(screen==Complete){if(selected==0){PS4_Pad_Close();return true;}}
    else if(screen==Main){if(selected==0)language=(language+1)%4;else if(selected==1){screen=Confirm;v.selected=0;}else if(selected==2||selected==3){zip=selected==3;screen=Roots;v.selected=0;v.status="Choose an installed copy. Executables and saves are excluded.";}else{PS4_Pad_Close();return false;}}
-   else if(screen==Confirm){if(selected==0)job("",true);else{screen=Main;v.selected=0;v.status="Download cancelled";}}
+   else if(screen==Confirm){if(selected==0)job("",true,language!=0);else if(language==0&&selected==1)job("",true,true);else{screen=Main;v.selected=0;v.status="Download cancelled";}}
    else if(screen==Roots){if(selected<int(roots.size())){root=path=roots[selected].second;refresh();screen=Browser;}}
    else if(screen==Browser){int parent=zip?0:1;if(!zip&&selected==0)job(path,false);else if(selected==parent){if(path==root){screen=Roots;v.selected=0;}else{path=path.substr(0,path.rfind('/'));refresh();}}else{auto e=entries.at(selected-parent-1);auto choice=path+"/"+e.name;if(e.directory){path=choice;refresh();}else job(choice,false);}}
   }catch(const std::exception&e){v.status=e.what();fprintf(stderr,"PS4_SETUP_BROWSER_ERROR %s\n",e.what());}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "TSinstaller.exe",
+    "bytes": 65595640,
+    "sha256": "3e32c97d098ca161438d2d8dd3a6daf0c1ea510fbec481ba3b1cb2a2c09d6a3c",
+    "verified_on": "Windows desktop HTTPS download; not PS4 TLS"
+  },
+  {
+    "name": "campaign.exe",
+    "bytes": 18675702,
+    "sha256": "24be98c809ec22ac83dc40ae6fdc736cd9e95ca274d1a7cfe7de8a050c2fe0e4",
+    "verified_on": "Windows desktop HTTPS download; not PS4 TLS"
+  },
+  {
+    "name": "scores.exe",
+    "bytes": 62194276,
+    "sha256": "856ad2bc16362f378b917a03d615facc24c64ae354f48da52833f802d3cb9313",
+    "verified_on": "Windows desktop HTTPS download; not PS4 TLS"
+  },
+  {
+    "name": "movies01.exe",
+    "bytes": 407068678,
+    "sha256": "f4c1a0800a06f7445bf1f3cc6aefc53dc4abd33d7ebbf100e73dd4a825d7e67a",
+    "verified_on": "Windows desktop HTTPS download; not PS4 TLS"
+  },
+  {
+    "name": "movies02.exe",
+    "bytes": 407904370,
+    "sha256": "11080939b0b76e3645e6828450fbae3e5755d081ce04120d86597c567797ea1e",
+    "verified_on": "Windows desktop HTTPS download; not PS4 TLS"
+  },
+  {
+    "name": "movies03.exe",
+    "bytes": 274570881,
+    "sha256": "91fd4db00877b1340f4f7fa3e76fba5bf51de756a9e5269d4892e10c8f268bc1",
+    "verified_on": "Windows desktop HTTPS download; not PS4 TLS"
+  }
+]

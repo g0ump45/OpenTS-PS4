@@ -1,0 +1,11 @@
+PS4_SETUP_TRUST certificates=113 load=0x00000000
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/campaign.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/scores.exe
+PS4_SETUP_HTTP result=0x0 url=https://tore29.com/tsins/movies01.exe
+PS4_SETUP_HTTP result=0x0 url=https://tore29.com/tsins/movies02.exe
+PS4_SETUP_HTTP result=0x0 url=https://tore29.com/tsins/movies03.exe
+PS4_SETUP_TRUST certificates=113 load=0x00000000
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/campaign.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/scores.exe

@@ -1,0 +1,16 @@
+[  0%] Built target libgnu
+[  3%] Built target zlibstatic
+[  5%] Built target zlib
+[ 16%] Built target liblzma
+[ 34%] Built target archive_static
+[ 35%] Built target opents-setup
+[ 36%] Building CXX object CMakeFiles/opents-ps4-menu.dir/tmp/opents-controls-clean/source/engine/code/init.cpp.o
+/tmp/opents-controls-clean/source/engine/code/init.cpp:1862:57: warning: 5 enumeration values not handled in switch: 'GAME_MODEM', 'GAME_NULL_MODEM', 'GAME_IPX'... [-Wswitch]
+ 1862 |                                                 switch (Session.Type) {
+      |                                                         ^~~~~~~~~~~~
+/tmp/opents-controls-clean/source/engine/code/init.cpp:1897:49: warning: 4 enumeration values not handled in switch: 'GAME_NORMAL', 'GAME_MODEM', 'GAME_NULL_MODEM'... [-Wswitch]
+ 1897 |                                         switch (Session.Type) {
+      |                                                 ^~~~~~~~~~~~
+2 warnings generated.
+[ 36%] Linking CXX executable opents-ps4-menu
+[100%] Built target opents-ps4-menu

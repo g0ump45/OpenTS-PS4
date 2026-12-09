@@ -11,7 +11,7 @@ std::vector<Item> browse(const std::string& directory,bool zip);
 std::string destination_name(std::string path);
 bool ready(const std::string& directory);
 void import_data(const std::string& source,const std::string& destination,const std::string& language,Progress progress);
-void install(const std::string& destination,const std::string& language,Progress progress);
+void install(const std::string& destination,const std::string& language,Progress progress,bool include_movies=true);
 void download(const std::string& url,const std::string& path,uint64_t expected,Progress progress);
 std::string download_page(const std::string& url,Progress progress);
 std::string sha256(const std::string& file,Progress progress);

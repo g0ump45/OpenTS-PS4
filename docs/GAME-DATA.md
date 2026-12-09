@@ -1,16 +1,18 @@
 # Game data, first-run setup, saves and logs
 
-## First-run setup in Game Files Test 0.4.8
+## First-run setup in Game Files Test 0.4.9
 
 If no usable game data is found, the app opens **Install game files**, following the Android first-run flow. You can select English, Spanish, German or French, download the freeware packages, choose an installed game folder, or choose a ZIP containing one installation. The screen is drawn without game assets, so setup works before TIBSUN.MIX is installed.
 
-Use the DualShock 4 D-pad to select a row, Cross to confirm, and Circle to go back or cancel a running installation. Select the language row to cycle languages; Left/Right also change it. Download opens a size/storage confirmation. Keep the screen open and the network connected. Cancelled downloads retain their partial files; choosing Download again resumes them. Every completed archive is checked against its pinned length and SHA256 before extraction. A failed check appears on screen and in the log.
+Use the DualShock 4 D-pad to select a row, Cross to confirm, and Circle to go back or cancel a running installation. Select the language row to cycle languages; Left/Right also change it. Download opens a size/storage confirmation. For English, choose **Game + campaigns + music — 147 MB** to install all playable mission data and music, or **Also include campaign movies — 1.24 GB** for the larger download. Movies are optional; allow 1 GB free for the smaller install or 3 GB with movies. Keep the screen open and the network connected. Cancelled downloads retain their partial files; choosing Download again resumes them. Every completed archive is checked against its pinned length and SHA256 before extraction. A failed check appears on screen and in the log.
 
 Choose folder and Choose ZIP open a browser for USB0, USB1 or `/data/opents-ps4`. For a folder, navigate to the installed game's root and select **Use this installation folder**. ZIP selection imports directly. Nested INI, MIX and MOVIES layouts are supported. Choose one installation, not a disc image or an executable installer. Copies preserve settings and saves and exclude executable files. Only data files are imported; LANGUAGE.DLL is parsed as text-resource data and is never executed.
 
 **Downloads and imports install to `/data/opents-ps4/data` on the PS4 internal drive.** You do not have to prepare a data folder when using Download. The app creates its own storage. After completion select **Start game**, or close and relaunch from the PS menu. If installation was interrupted while committing files, the pending marker returns you to setup until a retry succeeds.
 
-The menu and installer have local test coverage. Native display, HTTPS/TLS, archive extraction, language rendering and the full engine still require testing on the console. A successful host test is not a claim that the PS4 game starts.
+The setup screen now uses two buffers and waits for the vertical-sync flip before reusing the previous display buffer. It redraws only when the displayed information changes. HTTPS loads a bundled Mozilla CA list into the native HTTP context with certificate/hostname/date checks enabled, and uses keepalive connections to retain the custom trust on affected firmware paths. The certificate bundle is compiled into the app, so the current-process filesystem access change cannot hide it. Errors include their hexadecimal code on screen and in the USB log.
+
+The menu and installer have local test coverage, including actual English freeware package extraction/install and installed-file CRC checks. Native display, HTTPS/TLS, archive extraction, language rendering and the full engine still require testing on the console. A successful host test is not a claim that the PS4 game starts.
 
 ## Manual data placement
 

@@ -1,0 +1,9 @@
+PS4_PAD_INIT transport=host-raw-fixture physical=0
+PS4_SETUP_BEGIN operation=download language=en movies=0 source= destination=/tmp/opents-setup-check/real-game-data
+PS4_SETUP_TRUST certificates=113 load=0x00000000
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/campaign.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/scores.exe
+PS4_SETUP_COMPLETE
+PASS native presentation fixture: 30 vsync flips, no visible-buffer writes
+PASS actual freeware core packages: download menu, native HTTP API contract, checksums, extraction, install destination and Start Game

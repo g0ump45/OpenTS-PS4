@@ -203,8 +203,8 @@ static const Entry entries8[]={
 // Generated from the retained Android-derived setup-manifests.json.
 static const Package packages[]={
 {"en","TSinstaller.exe","https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe",65595640ULL,"3e32c97d098ca161438d2d8dd3a6daf0c1ea510fbec481ba3b1cb2a2c09d6a3c",423433ULL,64745742ULL,93,33554432,entries0,8},
-{"en","campaign.exe","https://tore29.com/tsins/campaign.exe",18675702ULL,"24be98c809ec22ac83dc40ae6fdc736cd9e95ca274d1a7cfe7de8a050c2fe0e4",113299ULL,18562147ULL,93,16777216,entries1,7},
-{"en","scores.exe","https://tore29.com/tsins/scores.exe",62194276ULL,"856ad2bc16362f378b917a03d615facc24c64ae354f48da52833f802d3cb9313",113299ULL,62080887ULL,93,16777216,entries2,1},
+{"en","campaign.exe","https://downloads.cnc-comm.com/tiberian-sun/tsins/campaign.exe",18675702ULL,"24be98c809ec22ac83dc40ae6fdc736cd9e95ca274d1a7cfe7de8a050c2fe0e4",113299ULL,18562147ULL,93,16777216,entries1,7},
+{"en","scores.exe","https://downloads.cnc-comm.com/tiberian-sun/tsins/scores.exe",62194276ULL,"856ad2bc16362f378b917a03d615facc24c64ae354f48da52833f802d3cb9313",113299ULL,62080887ULL,93,16777216,entries2,1},
 {"en","movies01.exe","https://tore29.com/tsins/movies01.exe",407068678ULL,"f4c1a0800a06f7445bf1f3cc6aefc53dc4abd33d7ebbf100e73dd4a825d7e67a",110759ULL,406957821ULL,93,67108864,entries3,1},
 {"en","movies02.exe","https://tore29.com/tsins/movies02.exe",407904370ULL,"11080939b0b76e3645e6828450fbae3e5755d081ce04120d86597c567797ea1e",110759ULL,407793513ULL,93,67108864,entries4,1},
 {"en","movies03.exe","https://tore29.com/tsins/movies03.exe",274570881ULL,"91fd4db00877b1340f4f7fa3e76fba5bf51de756a9e5269d4892e10c8f268bc1",110759ULL,274460024ULL,93,67108864,entries5,1},
