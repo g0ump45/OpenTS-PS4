@@ -2,6 +2,7 @@
 #include <math.h>
 #ifdef OPENTS_PS4
 #include "menu_probe.h"
+#include "fast_scale.h"
 #endif
 
 static SDL_Rect Frame_Source(const PortMasterVideo *video)
@@ -91,7 +92,7 @@ int PortMaster_OpenVideo(PortMasterVideo *video, const char *title, int width, i
     if (!window_surface) goto failure;
     /* The SDK SDL fork's software-renderer queue asserts while establishing
        the viewport. Use surface blits and the window framebuffer directly. */
-    SDL_Log("PS4_VIDEO_BACKEND convert-then-stretch: no SDL renderer command queue");
+    SDL_Log("PS4_VIDEO_BACKEND cached-nearest-scaler: no SDL renderer command queue");
 #else
     video->window = SDL_CreateWindow(title, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
         width, height, SDL_WINDOW_FULLSCREEN_DESKTOP | SDL_WINDOW_ALLOW_HIGHDPI | SDL_WINDOW_RESIZABLE);
@@ -199,26 +200,32 @@ int PortMaster_PresentFrameWithCursor(PortMasterVideo *video, const void *pixels
     SDL_Surface *frame = video->frame_surface;
     if (!output) return -1;
     Uint64 const begin = SDL_GetPerformanceCounter();
-    if (frame->format->format != output->format->format) {
-        SDL_Surface *replacement = SDL_CreateRGBSurfaceWithFormat(0, video->width, video->height,
-            output->format->BitsPerPixel, output->format->format);
-        if (!replacement) return -1;
-        SDL_FreeSurface(frame); video->frame_surface = frame = replacement;
-    }
-    if (SDL_MUSTLOCK(frame) && SDL_LockSurface(frame) != 0) return -1;
-    /* Convert at logical resolution, then use SDL's matching-format stretch.
-       Scaling RGB565 directly to BGR888 otherwise takes the generic conversion path. */
-    int converted = SDL_ConvertPixels(video->width, video->height, SDL_PIXELFORMAT_RGB565,
-        pixels, pitch, frame->format->format, frame->pixels, frame->pitch);
-    if (SDL_MUSTLOCK(frame)) SDL_UnlockSurface(frame);
-    if (converted != 0) return -1;
-    if (SDL_FillRect(output, NULL, SDL_MapRGBA(output->format, 0, 0, 0, 255)) != 0) return -1;
     SDL_Rect source = Frame_Source(video), destination = video->destination;
-    if (SDL_BlitScaled(frame, &source, output, &destination) != 0) return -1;
     SDL_bool cropped = source.x != 0 || source.y != 0 || source.w != video->width || source.h != video->height;
-    if (!cropped && video->zoom_source.w > 0) {
-        SDL_Rect zoom_destination = video->zoom_destination;
-        if (SDL_BlitScaled(frame, &video->zoom_source, output, &zoom_destination) != 0) return -1;
+    /* Only clear borders: the main image overwrites every pixel of destination. */
+    SDL_Rect borders[] = {{0,0,output->w,destination.y},
+        {0,destination.y+destination.h,output->w,output->h-destination.y-destination.h},
+        {0,destination.y,destination.x,destination.h},
+        {destination.x+destination.w,destination.y,output->w-destination.x-destination.w,destination.h}};
+    Uint32 black = SDL_MapRGB(output->format,0,0,0);
+    for (unsigned i=0;i<4;i++) if (borders[i].w>0 && borders[i].h>0 && SDL_FillRect(output,&borders[i],black)) return -1;
+    if (output->format->BytesPerPixel == 4) {
+        if (PS4_FastScale(&video->fast_scaler,0,pixels,pitch,video->width,video->height,source,output,destination)) return -1;
+        if (!cropped && video->zoom_source.w>0 &&
+            PS4_FastScale(&video->fast_scaler,1,pixels,pitch,video->width,video->height,video->zoom_source,output,video->zoom_destination)) return -1;
+    } else {
+        /* Retain the surface path for an unexpected output format. */
+        if (frame->format->format != output->format->format) {
+            SDL_Surface *replacement = SDL_CreateRGBSurfaceWithFormat(0,video->width,video->height,
+                output->format->BitsPerPixel,output->format->format);
+            if (!replacement) return -1;
+            SDL_FreeSurface(frame);video->frame_surface=frame=replacement;
+        }
+        if (SDL_ConvertPixels(video->width,video->height,SDL_PIXELFORMAT_RGB565,pixels,pitch,
+            frame->format->format,frame->pixels,frame->pitch)) return -1;
+        if (SDL_BlitScaled(frame,&source,output,&destination)) return -1;
+        if (!cropped && video->zoom_source.w>0 &&
+            SDL_BlitScaled(frame,&video->zoom_source,output,&video->zoom_destination)) return -1;
     }
     if (cursor_rgba) {
         SDL_Surface *cursor = SDL_CreateRGBSurfaceWithFormatFrom((void *)cursor_rgba,
@@ -314,6 +321,7 @@ int PortMaster_PresentFrameWithCursor(PortMasterVideo *video, const void *pixels
 void PortMaster_CloseVideo(PortMasterVideo *video)
 {
 #ifdef OPENTS_PS4
+    PS4_FreeScaler(video->fast_scaler);
     if (video->frame_surface) SDL_FreeSurface(video->frame_surface);
 #endif
     if (video->cursor_texture) SDL_DestroyTexture(video->cursor_texture);

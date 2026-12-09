@@ -1,0 +1,11 @@
+{
+  "session": "0.4.12 latest supplied console session",
+  "timing_records": 65,
+  "median_presentation_fps": 25.8,
+  "median_compose_ms": 25.91,
+  "median_update_ms": 7.25,
+  "engine_reported_average_fps": [
+    "26"
+  ],
+  "note": "Aggregates include menus, movies, loading and mission; use raw records for phase-specific analysis."
+}

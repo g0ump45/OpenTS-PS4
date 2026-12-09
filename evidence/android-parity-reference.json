@@ -1,0 +1,12 @@
+{
+  "repository": "g0ump45/OpenTS-A",
+  "referenceCommit": "bbd5c60932f9cca40a2cc71f4fcd678cad497bbd",
+  "releaseTag": "1.4.3",
+  "releaseTitle": "OpenTS-A v1.4.3 – Co-Commanders Preview",
+  "releaseUrl": "https://github.com/g0ump45/OpenTS-A/releases/tag/1.4.3",
+  "publishedAt": "2026-12-08T15:31:09Z",
+  "readmeBlob": "8e3bcf15a94a859469eb92a74da94e6f1842d6a4",
+  "buildBlob": "d914c381320e95a6b2160f94d899ec37b7692d14",
+  "gameFilesGuideBlob": "138c5f4157207096164f8f1c6230e8234467348a",
+  "note": "Tag 1.4.3 and main resolve to the recorded commit. Code presence is not runtime parity."
+}

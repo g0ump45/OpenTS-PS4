@@ -12,6 +12,7 @@ typedef struct PortMasterVideo {
     SDL_Renderer *renderer;
 #ifdef OPENTS_PS4
     SDL_Surface *frame_surface;
+    struct PS4FastScaler *fast_scaler;
     Uint64 timing_start, compose_ticks, update_ticks;
     unsigned timing_frames;
 #endif

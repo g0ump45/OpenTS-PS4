@@ -1,3 +1,9 @@
+# Current build: Fast Scale Test 0.4.13
+
+[Android feature coverage and remaining gaps](docs/ANDROID-PARITY.md): full parity is not yet complete; LAN/public multiplayer are disabled by platform stubs.
+
+Targets the roughly 26 ms/frame composition bottleneck measured on PS4 in 0.4.12. A cached nearest-neighbour scaler replaces SDK scaled blits for the main image and zoom, and only borders are cleared. Install `OpenTS-PS4-0.4.13-fast-scale-test.pkg` and launch **OpenTS Fast Scale Test 0.4.13**. Existing data/saves are reused. [Release notes](docs/VIDEO-0413-RELEASE-NOTES.md). Console performance acceptance remains pending.
+
 # Current build: Frame Rate Test 0.4.12
 
 Converts pixels before scaling and removes the extra post-VSYNC pacing delay. Install `OpenTS-PS4-0.4.12-frame-rate-test.pkg` and launch **OpenTS Frame Rate Test 0.4.12**. Existing data/saves are reused. USB logs now include five-second presentation timings for menu and mission comparisons. [Release notes](docs/VIDEO-0412-RELEASE-NOTES.md). PS4 performance acceptance remains pending.

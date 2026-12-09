@@ -1,0 +1,1254 @@
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.8 engine USB test: direct DS4, SDL audio enabled, networking disabled
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=0
+PS4_DATA /mnt/usb0/opents-ps4/data mask=0
+PS4_DATA /mnt/usb1/opents-ps4/data mask=0
+PS4_DATA /app0/data mask=0
+PS4_DATA_MISSING: data belongs at USB/opents-ps4/data or /data/opents-ps4/data
+PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=481013703 handle=50923264 owned=1
+PS4_PAD_CONNECTION connected=1
+PS4_SETUP_BEGIN operation=download language=en source= destination=/data/opents-ps4/data
+PS4_SETUP_HTTP result=0x8095f00c url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_ERROR HTTPS request failed. Check network and USB log
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.9 setup fix: direct DS4, SDL audio, verified HTTPS setup
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=0
+PS4_DATA /mnt/usb0/opents-ps4/data mask=0
+PS4_DATA /mnt/usb1/opents-ps4/data mask=0
+PS4_DATA /app0/data mask=0
+PS4_DATA_MISSING: data belongs at USB/opents-ps4/data or /data/opents-ps4/data
+PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=481013703 handle=50791680 owned=1
+PS4_PAD_CONNECTION connected=1
+PS4_SETUP_BEGIN operation=download language=en movies=0 source= destination=/data/opents-ps4/data
+PS4_SETUP_TRUST certificates=113 load=0x00000000
+PS4_SETUP_HTTP result=0x8095f00e url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_NATIVE_ERROR HTTPS request failed code=0x8095F00E
+PS4_SETUP_ERROR HTTPS request failed: 0x8095F00E
+PS4_SETUP_BEGIN operation=download language=en movies=0 source= destination=/data/opents-ps4/data
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/TSinstaller.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/campaign.exe
+PS4_SETUP_HTTP result=0x0 url=https://downloads.cnc-comm.com/tiberian-sun/tsins/scores.exe
+PS4_SETUP_COMPLETE
+PS4_STAGE GAME_DIRECTORIES
+[GameDirs] User directory is /data/opents-ps4/user/.
+[GameDirs] Data directory is /data/opents-ps4/data/.
+[GameDirs] Searching /data/opents-ps4/data/INI/.
+[GameDirs] Searching /data/opents-ps4/data/MIX/.
+[GameDirs] Searching /data/opents-ps4/data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT
+PS4_STAGE SDL_AUDIO_INIT
+PS4_AUDIO_SYSTEM status=0 driver=ps4 error=none
+PS4_STAGE VIDEO_AND_SURFACES
+OpenTS display-test 20261205-mp2 SDL=2.0.9 driver=PS4 requested=640x480OpenTS renderer=software flags=0x9 display=0 bounds=0,0 1920x1080 initial drawable=1920x1080OpenTS requested layout=auto frame=640x480
+
+Assertion failure at SW_RunCommandQueue (../../../src/render/software/SDL_render_sw.c:596), triggered 1 time:
+  'viewport != ((void*)0)'
+ FFS - That operation is not supported 
+ FFS - No message system available 
+Abort/Break/Retry/Ignore/AlwaysIgnore? [abriA] : 
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.10 surface video fix: direct DS4, SDL audio, verified HTTPS setup
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=1
+PS4_STAGE GAME_DIRECTORIES
+[GameDirs] User directory is /data/opents-ps4/user/.
+[GameDirs] Data directory is /data/opents-ps4/data/.
+[GameDirs] Searching /data/opents-ps4/data/INI/.
+[GameDirs] Searching /data/opents-ps4/data/MIX/.
+[GameDirs] Searching /data/opents-ps4/data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT
+PS4_STAGE SDL_AUDIO_INIT
+PS4_AUDIO_SYSTEM status=0 driver=ps4 error=none
+PS4_STAGE VIDEO_AND_SURFACES
+OpenTS display-test 20261205-mp2 SDL=2.0.9 driver=PS4 requested=640x480PS4_VIDEO_BACKEND surface-blit: no SDL renderer command queueOpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1920x1080 initial drawable=1920x1080OpenTS requested layout=auto frame=640x480OpenTS display update: window=1920x1080 drawable=1920x1080 viewport=0,0 1920x1080 frame=853x480 dest=0,0 1919x1080 flags=0x4
+
+Assertion failure at SDL_GetRendererOutputSize (../../../src/render/SDL_render.c:1007), triggered 1 time:
+  'renderer && renderer->magic == &renderer_magic'
+ FFS - That operation is not supported 
+ FFS - No message system available 
+Abort/Break/Retry/Ignore/AlwaysIgnore? [abriA] : 
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.11 surface sizing fix: direct DS4, SDL audio, verified HTTPS setup
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=1
+PS4_STAGE GAME_DIRECTORIES
+[GameDirs] User directory is /data/opents-ps4/user/.
+[GameDirs] Data directory is /data/opents-ps4/data/.
+[GameDirs] Searching /data/opents-ps4/data/INI/.
+[GameDirs] Searching /data/opents-ps4/data/MIX/.
+[GameDirs] Searching /data/opents-ps4/data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT
+PS4_STAGE SDL_AUDIO_INIT
+PS4_AUDIO_SYSTEM status=0 driver=ps4 error=none
+PS4_STAGE VIDEO_AND_SURFACES
+OpenTS display-test 20261205-mp2 SDL=2.0.9 driver=PS4 requested=640x480PS4_VIDEO_BACKEND surface-blit: no SDL renderer command queueOpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1920x1080 initial drawable=1920x1080OpenTS requested layout=auto frame=640x480OpenTS display update: window=1920x1080 drawable=1920x1080 viewport=0,0 1920x1080 frame=853x480 dest=0,0 1919x1080 flags=0x4PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=481013703 handle=50792192 owned=1
+Allocating new surfaces
+CompositeSurface (685x480)
+TileSurface (685x480)
+SidebarSurface (168x480)
+HiddenSurface (853x480)
+AlternateSurface (853x480)
+PS4_SURFACES_READY 853x480
+Calc_Confining_Rect(0,0,640,480)
+PS4_STAGE REGISTER_CLASSES
+ FFS - sem_wait() failed 
+PS4_AUDIO_OPEN driver=ps4 rate=48000 channels=2 format=0x8120 period=1024
+Audio: SDL2 PS4 audio, 48000 Hz, 2 x 1024 frames
+PS4_AUDIO_ENGINE_INIT available=1
+PS4_ENGINE_MAIN_GAME
+PS4_STAGE MAIN_GAME
+Init Game
+Init Encryption Keys.
+Init_Keys - declarations
+Init_Keys - Load
+Init_Keys - Init fast key
+Bootstrap.....PS4_PAD_CONNECTION connected=1
+[MIX] registered /data/opents-ps4/data/PATCH.MIX count=4 size=887530 data=58
+ PATCH.MIX[MIX] registered /data/opents-ps4/data/EXPAND01.MIX count=49 size=35603549 data=684
+ EXPAND01.MIX[MIX] registered ECACHE01.MIX count=47 size=2228544 data=16031616
+ ECACHE01.MIX[MIX] registered /data/opents-ps4/data/TIBSUN.MIX count=17 size=75094416 data=300
+ TIBSUN.MIX (android early cache) TIBSUN.MIX cached CACHE.MIX[MIX] registered CACHE.MIX count=26 size=168752 data=404
+ CACHE.MIX[MIX] registered LOCAL.MIX count=317 size=18040816 data=3900
+ LOCAL.MIXWWFontClass: 219 glyphs, 16x16 cell, code page 437 order
+WWFontClass: 255 glyphs, 6x9 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x10 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 8x8 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x11 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 16x16 cell, Windows-1252 order
+ WAYPOINT.PAL done
+ Bootstrap complete
+ ...OK
+Init Mouse
+Init Secondary Mixfiles.....[MIX] registered CONQUER.MIX count=307 size=5696288 data=3780
+ CONQUER.MIX MAPS01.MIX[MIX] registered /data/opents-ps4/data/MAPS01.MIX count=21 size=3667888 data=348
+ MAPS02.MIX[MIX] registered /data/opents-ps4/data/MAPS02.MIX count=20 size=3503408 data=332
+ MAPS03.MIX[MIX] registered /data/opents-ps4/data/MAPS03.MIX count=18 size=3713824 data=308
+[MIX] registered /data/opents-ps4/data/MULTI.MIX count=40 size=12165835 data=490
+ MULTI.MIX[MIX] registered SOUNDS01.MIX count=72 size=989120 data=26861528
+ SOUNDS01.MIX[MIX] registered SOUNDS.MIX count=275 size=3220720 data=3396
+ SOUNDS.MIX[MIX] registered /data/opents-ps4/data/SCORES.MIX count=34 size=75388959 data=418
+ SCORES.MIX SCORES01.MIXMOVIES*.MIX not found; continuing without optional movies
+ ...OK
+Init Campaigns
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Init Heaps
+Init Threads
+Reading Game Settings
+--------- Loading SUN.INI settings ---------------
+GameSpeed = 3
+Difficulty = 1
+ScrollMethod = 0
+ScrollRate = 3
+AutoScroll is ON
+DetailLevel = 2
+SideBar on RIGHT
+Sidebar Text is ON
+Sidebar Sorting is ON
+ActionLines are ON
+ToolTips are ON
+TextBackgroundColor = 12
+AutoSaveInterval = 10800
+Resolution = 853 X 480
+StretchMovies is OFF
+ScaleMode is 2, IntegerScaling is OFF
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+Emulated sound card latency default = 9
+--------- Complete -------------------------------
+Init Anim System
+Playing startup movies.
+[MIX] registered /data/opents-ps4/data/GMENU.MIX count=53 size=3915431 data=646
+Init Color Remap Tables
+Creating TacticalMap
+Init Bulk Data
+RadarClass::One_Time()
+Set_View_Dimensions(0,16,685,464)
+Deleting ZBuffer
+Allocating ZBuffer (685x464)
+Deleting ABuffer
+Allocating ABuffer (685x464)
+MessageListClass::Init(Width: 677)
+MessageListClass::Set_Width(677)
+Set_View_Dimensions(exit)
+Checking available disk space
+GetDiskFreeSpaceEx failed with error code 0 - No error information
+Session one time init. UniqueID is 00000fc6
+Reading UI.INI
+UI.INI not found, using the defaults.
+Reading SOUND.INI
+ Loaded SOUND.INI
+ Loaded SOUND01.INI
+Init Rules
+Theater 0: TEMPERATE
+Theater 1: SNOW
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Reading THEME.INI
+ Loaded THEME.INI
+ Loaded THEME01.INI
+Init random number
+Seed is 000008f8
+Init Commands
+Game Init Completed.
+Theme::PlaySong(30) - Repeating
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+VQA TS_Title.VQA: opened 640x400, 91 frames at 15 fps with audio.
+PortMaster presentation: mode=3 source=106,40 640x400 game=853x480.
+VQA TS_Title.VQA: playback ended at frame 91/91 (status -2).
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_MENU_ENTERED New Campaign
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Difficulty
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Init random number
+Seed is 00005d88
+About to load a 0 player game.
+
+----- Starting scnenario: GDI1A.MAP -----
+Player Count: 0
+Reading scenario: GDI1A.MAP
+Scen->IsRandom = false
+Loading screen LOAD400D.PCX
+Read_Scenario_INI - Filename is GDI1A.MAP
+Load_Scenario_File - GDI1A.MAP read from the file (87356 bytes)
+Clearing old scenario
+Map.Init_Clear()
+Logic.Init()
+CurrentObjects.Clear()
+Scen->Clear_All_Waypoints()
+Init_Campaigns()
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Creating new tactical map
+Initializing Theater
+Init theater TEMPERATE
+[MIX] registered TEMPERAT.MIX count=254 size=2071024 data=11872094
+[MIX] registered TEM.MIX count=3 size=7680 data=46
+[MIX] registered ISOTEMP.MIX count=1221 size=9133088 data=2735922
+ Android theater palette ready; color schemes=100
+ Android theater color schemes complete
+ Android reloading sidebar
+ Android theater initialization complete
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Calling Prep_For_Side()
+Preparing Mixfiles for Side 00.
+     Initializing SIDEC01.MIX
+[MIX] registered SIDEC01.MIX count=24 size=998096 data=380
+     Initializing SIDENC01.MIX
+[MIX] registered SIDENC01.MIX count=85 size=6934048 data=1116
+     Initializing SIDECD01.MIX
+[MIX] registered /data/opents-ps4/data/SIDECD01.MIX count=38 size=12303664 data=548
+RadarClass::Init_For_House()
+Initializeing Rules
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Calling Prep_Speech_For_Side()
+     Initializing SPEECH01.MIX
+[MIX] registered SPEECH01.MIX count=209 size=6025632 data=2604
+Calling Scen->Read_Global_INI(*RuleINI);
+Calling Rule->Addition() with scenario overrides
+Processing sides.
+Finished Rule->Addition() with scenario overrides
+Reading in scenario house types
+ANDROID SCENARIO TRACE: BEFORE Map.Read_INI
+Loaded 258 isometric tiles consuming 1200 Kb
+ANDROID SCENARIO TRACE: AFTER Map.Read_INI
+ANDROID SCENARIO TRACE: BEFORE Post_Read_Tile_Fixup
+ANDROID SCENARIO TRACE: AFTER Post_Read_Tile_Fixup
+Demand loading image for WB04X
+Demand loading image for WB01X
+Demand loading image for WB02X
+Demand loading image for WB03X
+[RADAR-RAWBOUNDS] rect=(0,0,88,96)
+[RADAR-SOURCE] rect=(0,0,88,96) local=(2,10,44,47) play=(0,0,48,63) RadarX=43 RadarY=75
+[RADAR-NONE] count=791 bounds=(0,0)-(87,95)
+[RADAR-FILLED] count=8444 bounds=(0,0)-(87,95) source=88x96
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-GEOM] bg=140x108 radar=140x108 rect=(15,28,140,108) zoom=1.590909 rad=(0,16) off=(15,12)
+MessageListClass::Init(Width: 677)
+PortMaster mission load: 2028 ms ()
+Campaign intro: player side=0, faction alias=INTR1.VQA
+Theme::QueueSong(-2)
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+IsTGrowth = 0
+IsTSpread = 1
+Theme::AI(Next song = 1)
+Theme::PlaySong(1) - Playing
+PortMaster: opened GASPOT at (42,59), free unit none, price 0, base cost 0, captured 0.
+PortMaster: opened GAGATE_B at (43,62), free unit none, price 0, base cost 250, captured 0.
+PortMaster: opened GASPOT at (42,66), free unit none, price 0, base cost 0, captured 0.
+PortMaster: opened GAPOWR at (36,66), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GAPOWR at (40,68), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GAPOWR at (39,65), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GACTWR at (43,65), free unit none, price 0, base cost 200, captured 0.
+PortMaster: opened GACTWR at (43,61), free unit none, price 0, base cost 200, captured 0.
+PortMaster: opened INGRNLMP at (62,74), free unit none, price 0, base cost 0, captured 0.
+PS4_GAMEPLAY_START scenario=GDI1A.MAP type=0 units=3 buildings=36
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_GAMEPLAY_TICK frame=100 units=3 buildings=36
+PS4_GAMEPLAY_TICK frame=200 units=3 buildings=36
+PS4_GAMEPLAY_TICK frame=300 units=3 buildings=36
+Create_One_Of...
+Creating a new team named 'Run Away'.
+Create_One_Of...
+Creating a new team named 'Halt'.
+PortMaster: Options button received (6).
+Adding event OPTIONS
+Paused ElapsedTimer = 5087
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Options
+PS4_MENU_FRAME_PRESENTED
+
+=== OPENTS-PS4 LOG SESSION ===
+/mnt/usb0/opents-ps4/logs/opents-ps4.log
+PS4_ACCESS before=0x80020002 after=0x0000000d version=0x00000100 version_cf=1 requested=1 request=0x00000000 request_cf=0
+PS4_STAGE EARLY_BEFORE_ENGINE_CONSTRUCTORS
+MillisecondTimerClass low = 1000, high = 0
+PS4_STAGE MAIN_LOGGING_READY
+PS4_STAGE ENGINE_MAIN_ENTERED
+PS4_ENGINE_START 0.4.12 frame pacing fix: direct DS4, SDL audio, verified HTTPS setup
+PS4_STAGE DATA_DETECTION
+PS4_DATA /data/opents-ps4/data mask=1
+PS4_STAGE GAME_DIRECTORIES
+[GameDirs] User directory is /data/opents-ps4/user/.
+[GameDirs] Data directory is /data/opents-ps4/data/.
+[GameDirs] Searching /data/opents-ps4/data/INI/.
+[GameDirs] Searching /data/opents-ps4/data/MIX/.
+[GameDirs] Searching /data/opents-ps4/data/Maps/.
+PS4_STAGE SDL_VIDEO_INIT
+PS4_STAGE SDL_AUDIO_INIT
+PS4_AUDIO_SYSTEM status=0 driver=ps4 error=none
+PS4_STAGE VIDEO_AND_SURFACES
+OpenTS display-test 20261205-mp2 SDL=2.0.9 driver=PS4 requested=640x480PS4_VIDEO_BACKEND convert-then-stretch: no SDL renderer command queueOpenTS renderer=surface-blit flags=0x1 display=0 bounds=0,0 1920x1080 initial drawable=1920x1080OpenTS requested layout=auto frame=640x480OpenTS display update: window=1920x1080 drawable=1920x1080 viewport=0,0 1920x1080 frame=853x480 dest=0,0 1919x1080 flags=0x4PS4_PAD_INIT code=0x0 transport=direct-orbis
+PS4_PAD_OPEN user=481013703 handle=50792192 owned=1
+Allocating new surfaces
+CompositeSurface (685x480)
+TileSurface (685x480)
+SidebarSurface (168x480)
+HiddenSurface (853x480)
+AlternateSurface (853x480)
+PS4_SURFACES_READY 853x480
+Calc_Confining_Rect(0,0,640,480)
+PS4_STAGE REGISTER_CLASSES
+ FFS - sem_wait() failed 
+PS4_AUDIO_OPEN driver=ps4 rate=48000 channels=2 format=0x8120 period=1024
+Audio: SDL2 PS4 audio, 48000 Hz, 2 x 1024 frames
+PS4_AUDIO_ENGINE_INIT available=1
+PS4_ENGINE_MAIN_GAME
+PS4_STAGE MAIN_GAME
+Init Game
+Init Encryption Keys.
+Init_Keys - declarations
+Init_Keys - Load
+Init_Keys - Init fast key
+Bootstrap.....PS4_PAD_CONNECTION connected=1
+[MIX] registered /data/opents-ps4/data/PATCH.MIX count=4 size=887530 data=58
+ PATCH.MIX[MIX] registered /data/opents-ps4/data/EXPAND01.MIX count=49 size=35603549 data=684
+ EXPAND01.MIX[MIX] registered ECACHE01.MIX count=47 size=2228544 data=16031616
+ ECACHE01.MIX[MIX] registered /data/opents-ps4/data/TIBSUN.MIX count=17 size=75094416 data=300
+ TIBSUN.MIX (android early cache) TIBSUN.MIX cached CACHE.MIX[MIX] registered CACHE.MIX count=26 size=168752 data=404
+ CACHE.MIX[MIX] registered LOCAL.MIX count=317 size=18040816 data=3900
+ LOCAL.MIXWWFontClass: 219 glyphs, 16x16 cell, code page 437 order
+WWFontClass: 255 glyphs, 6x9 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x10 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 8x8 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 10x11 cell, Windows-1252 order
+WWFontClass: 255 glyphs, 16x16 cell, Windows-1252 order
+ WAYPOINT.PAL done
+ Bootstrap complete
+ ...OK
+Init Mouse
+Init Secondary Mixfiles.....[MIX] registered CONQUER.MIX count=307 size=5696288 data=3780
+ CONQUER.MIX MAPS01.MIX[MIX] registered /data/opents-ps4/data/MAPS01.MIX count=21 size=3667888 data=348
+ MAPS02.MIX[MIX] registered /data/opents-ps4/data/MAPS02.MIX count=20 size=3503408 data=332
+ MAPS03.MIX[MIX] registered /data/opents-ps4/data/MAPS03.MIX count=18 size=3713824 data=308
+[MIX] registered /data/opents-ps4/data/MULTI.MIX count=40 size=12165835 data=490
+ MULTI.MIX[MIX] registered SOUNDS01.MIX count=72 size=989120 data=26861528
+ SOUNDS01.MIX[MIX] registered SOUNDS.MIX count=275 size=3220720 data=3396
+ SOUNDS.MIX[MIX] registered /data/opents-ps4/data/SCORES.MIX count=34 size=75388959 data=418
+ SCORES.MIX SCORES01.MIXMOVIES*.MIX not found; continuing without optional movies
+ ...OK
+Init Campaigns
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Init Heaps
+Init Threads
+Reading Game Settings
+--------- Loading SUN.INI settings ---------------
+GameSpeed = 3
+Difficulty = 1
+ScrollMethod = 0
+ScrollRate = 3
+AutoScroll is ON
+DetailLevel = 2
+SideBar on RIGHT
+Sidebar Text is ON
+Sidebar Sorting is ON
+ActionLines are ON
+ToolTips are ON
+TextBackgroundColor = 12
+AutoSaveInterval = 10800
+Resolution = 853 X 480
+StretchMovies is OFF
+ScaleMode is 2, IntegerScaling is OFF
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+Emulated sound card latency default = 9
+--------- Complete -------------------------------
+Init Anim System
+Playing startup movies.
+[MIX] registered /data/opents-ps4/data/GMENU.MIX count=53 size=3915431 data=646
+Init Color Remap Tables
+Creating TacticalMap
+Init Bulk Data
+RadarClass::One_Time()
+Set_View_Dimensions(0,16,685,464)
+Deleting ZBuffer
+Allocating ZBuffer (685x464)
+Deleting ABuffer
+Allocating ABuffer (685x464)
+MessageListClass::Init(Width: 677)
+MessageListClass::Set_Width(677)
+Set_View_Dimensions(exit)
+Checking available disk space
+GetDiskFreeSpaceEx failed with error code 0 - No error information
+Session one time init. UniqueID is 00000cd2
+Reading UI.INI
+UI.INI not found, using the defaults.
+Reading SOUND.INI
+ Loaded SOUND.INI
+ Loaded SOUND01.INI
+Init Rules
+Theater 0: TEMPERATE
+Theater 1: SNOW
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Reading THEME.INI
+ Loaded THEME.INI
+ Loaded THEME01.INI
+Init random number
+Seed is 00000773
+Init Commands
+Game Init Completed.
+Theme::PlaySong(30) - Repeating
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+PS4_VIDEO_TIMING fps=0.6 compose_ms=24.33 update_ms=14.15 frames=3 output=1920x1080PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+VQA TS_Title.VQA: opened 640x400, 91 frames at 15 fps with audio.
+PortMaster presentation: mode=3 source=106,40 640x400 game=853x480.
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster: Options button received (6).
+VQA TS_Title.VQA: playback ended at frame 33/91 (status 32, skipped).
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+Theme::QueueSong(-3)
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_VIDEO_TIMING fps=18.9 compose_ms=22.99 update_ms=10.64 frames=95 output=1920x1080PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_MENU_ENTERED New Campaign
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Difficulty
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=0 scenario=0 game=1 dialog=0
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Init random number
+Seed is 0000190c
+About to load a 0 player game.
+
+----- Starting scnenario: GDI1A.MAP -----
+Player Count: 0
+Reading scenario: GDI1A.MAP
+Scen->IsRandom = false
+Loading screen LOAD400C.PCX
+Read_Scenario_INI - Filename is GDI1A.MAP
+Load_Scenario_File - GDI1A.MAP read from the file (87356 bytes)
+Clearing old scenario
+Map.Init_Clear()
+Logic.Init()
+CurrentObjects.Clear()
+Scen->Clear_All_Waypoints()
+Init_Campaigns()
+=== Init_Campaigns ===
+BattleFile: BATTLE.INI
+BattleExpansionFile: BATTLEFS.INI
+BATTLE.INI available: 1
+BATTLEFS.INI available: 1
+Battle default BATTLE.INI available=1 loaded=1 sections=2
+Battle expansion BATTLEFS.INI available=1 loaded=1 sections=2
+Campaign count after initialization: 4
+Creating new tactical map
+Initializing Theater
+Init theater TEMPERATE
+[MIX] registered TEMPERAT.MIX count=254 size=2071024 data=11872094
+[MIX] registered TEM.MIX count=3 size=7680 data=46
+[MIX] registered ISOTEMP.MIX count=1221 size=9133088 data=2735922
+ Android theater palette ready; color schemes=100
+ Android theater color schemes complete
+ Android reloading sidebar
+ Android theater initialization complete
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Calling Prep_For_Side()
+Preparing Mixfiles for Side 00.
+     Initializing SIDEC01.MIX
+[MIX] registered SIDEC01.MIX count=24 size=998096 data=380
+     Initializing SIDENC01.MIX
+[MIX] registered SIDENC01.MIX count=85 size=6934048 data=1116
+     Initializing SIDECD01.MIX
+[MIX] registered /data/opents-ps4/data/SIDECD01.MIX count=38 size=12303664 data=548
+RadarClass::Init_For_House()
+Initializeing Rules
+Processing sides.
+Side 0: GDI 
+  GDI
+Side 1: Nod 
+  Nod
+Side 2: Civilian 
+  Neutral
+Side 3: Mutant 
+  Special
+Nod: Side=GDI ignored; [Sides] places it under Nod.
+Calling Prep_Speech_For_Side()
+     Initializing SPEECH01.MIX
+[MIX] registered SPEECH01.MIX count=209 size=6025632 data=2604
+Calling Scen->Read_Global_INI(*RuleINI);
+Calling Rule->Addition() with scenario overrides
+Processing sides.
+Finished Rule->Addition() with scenario overrides
+Reading in scenario house types
+ANDROID SCENARIO TRACE: BEFORE Map.Read_INI
+Loaded 258 isometric tiles consuming 1200 Kb
+ANDROID SCENARIO TRACE: AFTER Map.Read_INI
+ANDROID SCENARIO TRACE: BEFORE Post_Read_Tile_Fixup
+ANDROID SCENARIO TRACE: AFTER Post_Read_Tile_Fixup
+PS4_VIDEO_TIMING fps=9.3 compose_ms=22.00 update_ms=11.60 frames=61 output=1920x1080Demand loading image for WB04X
+Demand loading image for WB01X
+Demand loading image for WB02X
+Demand loading image for WB03X
+[RADAR-RAWBOUNDS] rect=(0,0,88,96)
+[RADAR-SOURCE] rect=(0,0,88,96) local=(2,10,44,47) play=(0,0,48,63) RadarX=43 RadarY=75
+[RADAR-NONE] count=791 bounds=(0,0)-(87,95)
+[RADAR-FILLED] count=8444 bounds=(0,0)-(87,95) source=88x96
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-GEOM] bg=140x108 radar=140x108 rect=(15,28,140,108) zoom=1.590909 rad=(0,16) off=(15,12)
+MessageListClass::Init(Width: 677)
+PortMaster mission load: 854 ms ()
+Campaign intro: player side=0, faction alias=INTR1.VQA
+Theme::QueueSong(-2)
+SoundVolume = 0.700000
+VoiceVolume = 1.000000
+ScoreVolume = 0.500000
+ScoreRepeat is OFF
+ScoreShuffle is OFF
+IsTGrowth = 0
+IsTSpread = 1
+Theme::AI(Next song = 1)
+Theme::PlaySong(1) - Playing
+PortMaster: opened GASPOT at (42,59), free unit none, price 0, base cost 0, captured 0.
+PortMaster: opened GAGATE_B at (43,62), free unit none, price 0, base cost 250, captured 0.
+PortMaster: opened GASPOT at (42,66), free unit none, price 0, base cost 0, captured 0.
+PortMaster: opened GAPOWR at (36,66), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GAPOWR at (40,68), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GAPOWR at (39,65), free unit none, price 0, base cost 300, captured 0.
+PortMaster: opened GACTWR at (43,65), free unit none, price 0, base cost 200, captured 0.
+PortMaster: opened GACTWR at (43,61), free unit none, price 0, base cost 200, captured 0.
+PortMaster: opened INGRNLMP at (62,74), free unit none, price 0, base cost 0, captured 0.
+PS4_GAMEPLAY_START scenario=GDI1A.MAP type=0 units=3 buildings=36
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_VIDEO_TIMING fps=17.4 compose_ms=25.90 update_ms=7.32 frames=87 output=1920x1080PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+Adding event OPTIONS
+Paused ElapsedTimer = 409
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_MENU_ENTERED Options
+PS4_MENU_FRAME_PRESENTED
+PS4_VIDEO_TIMING fps=18.8 compose_ms=25.14 update_ms=8.02 frames=94 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Game Controls
+PS4_MENU_FRAME_PRESENTED
+PS4_VIDEO_TIMING fps=24.0 compose_ms=21.40 update_ms=11.36 frames=120 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_MENU_ENTERED Game Controls
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Game Controls
+PS4_MENU_FRAME_PRESENTED
+PortMaster: Options button received (6).
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Saving game settings
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Options
+PS4_MENU_FRAME_PRESENTED
+PortMaster: Options button received (6).
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Resume ElapsedTimer = 409
+PS4_VIDEO_TIMING fps=23.7 compose_ms=21.50 update_ms=11.10 frames=119 output=1920x1080PS4_GAMEPLAY_TICK frame=100 units=3 buildings=36
+PS4_VIDEO_TIMING fps=17.3 compose_ms=25.89 update_ms=5.66 frames=87 output=1920x1080PS4_GAMEPLAY_TICK frame=200 units=3 buildings=36
+PS4_VIDEO_TIMING fps=19.8 compose_ms=25.89 update_ms=5.56 frames=99 output=1920x1080PS4_GAMEPLAY_TICK frame=300 units=3 buildings=36
+Create_One_Of...
+Creating a new team named 'Run Away'.
+Create_One_Of...
+Creating a new team named 'Halt'.
+PS4_GAMEPLAY_TICK frame=400 units=3 buildings=36
+PS4_VIDEO_TIMING fps=24.0 compose_ms=25.89 update_ms=5.53 frames=120 output=1920x1080PS4_GAMEPLAY_TICK frame=500 units=3 buildings=36
+PS4_VIDEO_TIMING fps=29.6 compose_ms=25.89 update_ms=5.40 frames=148 output=1920x1080PS4_GAMEPLAY_TICK frame=600 units=3 buildings=36
+PS4_VIDEO_TIMING fps=29.8 compose_ms=25.90 update_ms=5.35 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=700 units=3 buildings=36
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=0
+PS4_GAMEPLAY_TICK frame=800 units=3 buildings=36
+PS4_VIDEO_TIMING fps=29.0 compose_ms=25.89 update_ms=6.14 frames=145 output=1920x1080[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+Create_One_Of...
+Creating a new team named 'Safe Now'.
+PS4_GAMEPLAY_TICK frame=900 units=3 buildings=36
+PS4_VIDEO_TIMING fps=20.6 compose_ms=25.90 update_ms=5.67 frames=104 output=1920x1080PS4_GAMEPLAY_TICK frame=1000 units=3 buildings=36
+PS4_VIDEO_TIMING fps=24.9 compose_ms=25.90 update_ms=5.28 frames=125 output=1920x1080PS4_GAMEPLAY_TICK frame=1100 units=3 buildings=36
+PS4_VIDEO_TIMING fps=29.7 compose_ms=25.89 update_ms=5.08 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=1200 units=3 buildings=36
+PS4_GAMEPLAY_TICK frame=1300 units=3 buildings=36
+PS4_VIDEO_TIMING fps=29.7 compose_ms=25.90 update_ms=5.15 frames=149 output=1920x1080PortMaster: opened GACNST at (28,59), free unit none, price 0, base cost 2500, captured 0.
+PortMaster: opened INBLULMP at (34,56), free unit none, price 0, base cost 0, captured 0.
+PortMaster: opened GARADR at (33,52), free unit none, price 0, base cost 1000, captured 0.
+Radar: TacticalMap availability is on
+Radar: ACTIVATING
+Create_One_Of...
+Creating a new team named 'Guard Cliff'.
+PS4_GAMEPLAY_TICK frame=1400 units=3 buildings=36
+PS4_VIDEO_TIMING fps=27.1 compose_ms=25.93 update_ms=6.66 frames=136 output=1920x1080PS4_GAMEPLAY_TICK frame=1500 units=5 buildings=36
+PS4_VIDEO_TIMING fps=21.0 compose_ms=25.91 update_ms=12.77 frames=106 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=0 action=0
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=1
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=2
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=3
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=4
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=5
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=6
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=7
+PS4_VIDEO_TIMING fps=16.9 compose_ms=25.95 update_ms=13.82 frames=85 output=1920x1080PS4_GAMEPLAY_TICK frame=1600 units=5 buildings=36
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PortMaster: starting production of GAPILE.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_VIDEO_TIMING fps=21.8 compose_ms=25.94 update_ms=12.71 frames=109 output=1920x1080PS4_GAMEPLAY_TICK frame=1700 units=5 buildings=37
+PS4_VIDEO_TIMING fps=19.9 compose_ms=26.03 update_ms=14.78 frames=100 output=1920x1080PS4_GAMEPLAY_TICK frame=1800 units=5 buildings=37
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PortMaster: GAPILE ready for manual placement.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_VIDEO_TIMING fps=24.5 compose_ms=25.98 update_ms=10.00 frames=123 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=0 action=0
+PortMaster placement: GAPILE at (37,59), proximity=1 shroud=1.
+Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: place GAPILE step 1: builder GACNST (0x209bd5780), tech 0x20a127d80.
+PortMaster: place step 2: send RADIO_HELLO.
+PortMaster: place step 3: RADIO_HELLO returned; call Unlimbo.
+PortMaster: place step 4: GAPILE entered the map.
+PortMaster: place step 5: complete factory.
+PortMaster: place step 6: notify new object.
+PortMaster: place step 7: abandon production.
+PortMaster: place step 9: placement body complete.
+PortMaster: place step 10: builder RADIO_OVER_OUT returned.
+PortMaster: place step 11: updating house production totals.
+PortMaster: placement event completed.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PortMaster: GAPILE starting construction animation.
+PortMaster: opened GAPILE at (37,59), free unit none, price 300, base cost 300, captured 0.
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PortMaster: starting production of GAPOWR.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PortMaster: starting production of E1.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_VIDEO_TIMING fps=19.3 compose_ms=25.92 update_ms=10.44 frames=97 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PS4_GAMEPLAY_TICK frame=1900 units=5 buildings=38
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+Request to Begin_Production of 'Light Infantry' was rejected. Factory was unable to create the requested object
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+Request to Begin_Production of 'Light Infantry' was rejected. Factory was unable to create the requested object
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: starting production of E1.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_VIDEO_TIMING fps=19.8 compose_ms=25.91 update_ms=10.61 frames=99 output=1920x1080Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: starting production of E1.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_GAMEPLAY_TICK frame=2000 units=5 buildings=38
+Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: starting production of E1.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_GAMEPLAY_TICK frame=2100 units=5 buildings=38
+Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: starting production of E1.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_VIDEO_TIMING fps=25.2 compose_ms=25.91 update_ms=8.72 frames=126 output=1920x1080Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_GAMEPLAY_TICK frame=2200 units=5 buildings=38
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+PS4_VIDEO_TIMING fps=25.8 compose_ms=25.90 update_ms=8.64 frames=129 output=1920x1080PS4_GAMEPLAY_TICK frame=2300 units=5 buildings=38
+PS4_VIDEO_TIMING fps=23.5 compose_ms=25.90 update_ms=7.74 frames=118 output=1920x1080PS4_GAMEPLAY_TICK frame=2400 units=5 buildings=38
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PortMaster: GAPOWR ready for manual placement.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=0 action=0
+PortMaster placement: GAPOWR at (38,57), proximity=1 shroud=1.
+Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: place GAPOWR step 1: builder GACNST (0x209bd5780), tech 0x20a184cc0.
+PortMaster: place step 2: send RADIO_HELLO.
+PortMaster: place step 3: RADIO_HELLO returned; call Unlimbo.
+PortMaster: place step 4: GAPOWR entered the map.
+PortMaster: place step 5: complete factory.
+PortMaster: place step 6: notify new object.
+PortMaster: place step 7: abandon production.
+PortMaster: place step 9: placement body complete.
+PortMaster: place step 10: builder RADIO_OVER_OUT returned.
+PortMaster: place step 11: updating house production totals.
+PortMaster: placement event completed.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PortMaster: GAPOWR starting construction animation.
+PS4_VIDEO_TIMING fps=26.4 compose_ms=25.91 update_ms=7.93 frames=132 output=1920x1080PortMaster: opened GAPOWR at (38,57), free unit none, price 300, base cost 300, captured 0.
+PS4_GAMEPLAY_TICK frame=2500 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=2600 units=5 buildings=38
+PS4_VIDEO_TIMING fps=26.7 compose_ms=25.91 update_ms=7.70 frames=134 output=1920x1080PS4_GAMEPLAY_TICK frame=2700 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.8 compose_ms=25.91 update_ms=5.28 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=2800 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=2900 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.7 compose_ms=25.90 update_ms=5.35 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=3000 units=5 buildings=38
+Create_One_Of...
+Creating a new team named 'Lemmings 3'.
+PS4_VIDEO_TIMING fps=29.4 compose_ms=25.90 update_ms=5.89 frames=148 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PortMaster: starting production of E1.
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PRODUCE
+PS4_POINTER_EDGE message=514 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: starting production of E1.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_GAMEPLAY_TICK frame=3100 units=5 buildings=38
+PS4_VIDEO_TIMING fps=23.5 compose_ms=25.90 update_ms=6.50 frames=118 output=1920x1080Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: starting production of E1.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_GAMEPLAY_TICK frame=3200 units=5 buildings=38
+Adding event PLACE
+PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: starting production of E1.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+Adding event PLACE
+PS4_VIDEO_TIMING fps=26.2 compose_ms=25.97 update_ms=7.69 frames=132 output=1920x1080PortMaster: PLACE event dispatching from DoList.
+PortMaster: PLACE event entered Execute.
+PortMaster: place step 11: updating house production totals.
+PortMaster: PLACE event returned from Place_Object.
+PortMaster: PLACE event leaving Execute.
+PortMaster: PLACE event returned to DoList.
+PortMaster: marking PLACE event executed.
+PortMaster: PLACE event marked executed.
+PS4_GAMEPLAY_TICK frame=3300 units=5 buildings=38
+PS4_VIDEO_TIMING fps=22.5 compose_ms=25.91 update_ms=7.86 frames=113 output=1920x1080PS4_GAMEPLAY_TICK frame=3400 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=3500 units=5 buildings=38
+PS4_VIDEO_TIMING fps=27.5 compose_ms=25.92 update_ms=7.12 frames=138 output=1920x1080PS4_GAMEPLAY_TICK frame=3600 units=5 buildings=38
+PS4_VIDEO_TIMING fps=26.4 compose_ms=25.94 update_ms=8.13 frames=133 output=1920x1080PS4_GAMEPLAY_TICK frame=3700 units=5 buildings=38
+PS4_VIDEO_TIMING fps=19.9 compose_ms=25.92 update_ms=16.41 frames=100 output=1920x1080PS4_GAMEPLAY_TICK frame=3800 units=5 buildings=38
+PS4_VIDEO_TIMING fps=20.0 compose_ms=25.91 update_ms=16.87 frames=100 output=1920x1080PS4_GAMEPLAY_TICK frame=3900 units=5 buildings=38
+PS4_VIDEO_TIMING fps=21.3 compose_ms=25.91 update_ms=14.66 frames=107 output=1920x1080PS4_GAMEPLAY_TICK frame=4000 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=4100 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.6 compose_ms=25.91 update_ms=5.27 frames=148 output=1920x1080PS4_GAMEPLAY_TICK frame=4200 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.1 compose_ms=25.91 update_ms=5.54 frames=146 output=1920x1080PS4_GAMEPLAY_TICK frame=4300 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.8 compose_ms=25.91 update_ms=5.36 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=4400 units=5 buildings=38
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+PS4_GAMEPLAY_TICK frame=4500 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.6 compose_ms=25.91 update_ms=5.49 frames=148 output=1920x1080PS4_GAMEPLAY_TICK frame=4600 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.7 compose_ms=25.92 update_ms=5.33 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=4700 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=4800 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.7 compose_ms=25.91 update_ms=5.39 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=4900 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.8 compose_ms=25.91 update_ms=5.34 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=5000 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=5100 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.7 compose_ms=25.91 update_ms=5.43 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=5200 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.8 compose_ms=25.91 update_ms=5.41 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=5300 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=5400 units=5 buildings=38
+Create_One_Of...
+Creating a new team named 'Lemmings 1'.
+PS4_VIDEO_TIMING fps=29.2 compose_ms=25.91 update_ms=5.84 frames=146 output=1920x1080PS4_GAMEPLAY_TICK frame=5500 units=5 buildings=38
+PS4_VIDEO_TIMING fps=27.5 compose_ms=25.92 update_ms=7.32 frames=138 output=1920x1080PS4_GAMEPLAY_TICK frame=5600 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=5700 units=5 buildings=38
+PS4_VIDEO_TIMING fps=27.5 compose_ms=25.92 update_ms=7.25 frames=138 output=1920x1080PS4_GAMEPLAY_TICK frame=5800 units=5 buildings=38
+PS4_VIDEO_TIMING fps=26.9 compose_ms=25.91 update_ms=7.86 frames=135 output=1920x1080PS4_GAMEPLAY_TICK frame=5900 units=5 buildings=38
+PS4_VIDEO_TIMING fps=26.8 compose_ms=25.91 update_ms=7.92 frames=134 output=1920x1080PS4_GAMEPLAY_TICK frame=6000 units=5 buildings=38
+Theme::AI(Next song = 2)
+Theme::PlaySong(2) - Playing
+PS4_GAMEPLAY_TICK frame=6100 units=5 buildings=38
+PS4_VIDEO_TIMING fps=27.2 compose_ms=25.91 update_ms=7.30 frames=136 output=1920x1080PS4_GAMEPLAY_TICK frame=6200 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.0 compose_ms=25.91 update_ms=5.99 frames=145 output=1920x1080PS4_GAMEPLAY_TICK frame=6300 units=5 buildings=38
+PS4_GAMEPLAY_TICK frame=6400 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.7 compose_ms=25.93 update_ms=5.37 frames=149 output=1920x1080PS4_GAMEPLAY_TICK frame=6500 units=5 buildings=38
+PS4_VIDEO_TIMING fps=29.8 compose_ms=25.92 update_ms=5.63 frames=149 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=0 action=0
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=7
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=1
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=2
+PS4_GAMEPLAY_TICK frame=6600 units=5 buildings=38
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+[RADAR-SURFACE-FILLED] count=15118 bounds=(0,0)-(139,107) surface=140x108
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=7
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=1
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=2
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=2
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=2
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=2
+PS4_VIDEO_TIMING fps=23.4 compose_ms=25.94 update_ms=6.70 frames=118 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=7
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=1
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=7
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=1
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=2
+PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=2
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=2
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=3
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=4
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=5
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=6
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=7
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=8
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=9
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=10
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=11
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=12
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=13
+PS4_GAMEPLAY_TICK frame=6700 units=5 buildings=38
+PS4_VIDEO_TIMING fps=23.4 compose_ms=26.02 update_ms=6.77 frames=117 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_EDGE message=514 down=1 ignore=0 tactical=1 scenario=1 game=1 dialog=0
+PS4_POINTER_RELEASE on_map=1 object=1 action=7
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=1
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=2
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=3
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=4
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=5
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=6
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=7
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=8
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=9
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=10
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=11
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=12
+PS4_SELECTION_TRY active=1 limbo=0 selected=0 pending=0
+PS4_SELECTION_ADDED count=13
+PS4_GAMEPLAY_TICK frame=6800 units=5 buildings=38
+PortMaster: Options button received (6).
+Adding event OPTIONS
+Paused ElapsedTimer = 15533
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Options
+PS4_MENU_FRAME_PRESENTED
+PS4_VIDEO_TIMING fps=22.5 compose_ms=25.90 update_ms=6.63 frames=113 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Abort Mission
+PS4_MENU_FRAME_PRESENTED
+PS4_VIDEO_TIMING fps=22.0 compose_ms=21.41 update_ms=11.28 frames=110 output=1920x1080PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+PortMaster presentation: mode=2 source=106,0 640x480 game=853x480.
+PS4_MENU_ENTERED Are you sure?
+PS4_MENU_FRAME_PRESENTED
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=513 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PS4_POINTER_EDGE message=514 down=0 ignore=1 tactical=1 scenario=1 game=1 dialog=1
+PortMaster presentation: mode=0 source=0,0 853x480 game=853x480.
+Adding event EXIT
+Resume ElapsedTimer = 15533
+Theme::QueueSong(-3)
+Game loop finished. Average FPS = 26
+PS4_VIDEO_TIMING fps=8.4 compose_ms=21.62 update_ms=11.94 frames=63 output=1920x1080Theme::PlaySong(30) - Repeating
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+MSSfxEntry: AllocLoaded CHOICE1.AUD
+PS4_MENU_LOADING artwork
+PortMaster presentation: mode=1 source=106,0 640x480 game=853x480.
+Theme::Stop(30)
+Theme::PlaySong(0) - Repeating
+PS4_MENU_ENTERED Artwork main menu
+PS4_MENU_FRAME_PRESENTED
+PS4_VIDEO_TIMING fps=8.8 compose_ms=21.40 update_ms=11.63 frames=44 output=1920x1080

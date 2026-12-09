@@ -1,0 +1,8 @@
+Hardware evidence is the supplied 0.4.12 log, not a physical test of 0.4.13. It reports average gameplay FPS 26 and typical composition 25.9 ms versus update 5-8 ms.
+PASS cached-scaler host pixel/geometry test including clipped/negative rectangles, upscale/downscale, RGB/BGR/ARGB format transitions, padded pitch and bounds rejection.
+PASS full surface test: colours, resize, letterbox/input, cursor transparency, crop, zoom and cleanup; renderer queue forbidden.
+PASS host full core-data menu: PS4_MENU_FRAME_PRESENTED, snapshot=0.
+PASS host first campaign: PS4_GAMEPLAY_START GDI1A.MAP, PS4_HOST_GAME_CHECK frame=180, snapshot=0. Autoplay's final unexpected-menu marker is after the successful gameplay check while quitting.
+PASS native logger, no IFUNC, engine/presenter renderer import audits, ELF/package layout and package byte comparisons.
+Host benchmark is not PS4 FPS. Console performance acceptance of 0.4.13 remains pending.
+Android parity was audited separately: full parity is not complete. See docs/ANDROID-PARITY.md for networking stubs, platform gaps and unverified gameplay features. No new multiplayer functionality is claimed.
