@@ -1,8 +1,8 @@
 # Game data, first-run setup, saves and logs
 
-## Current startup fix: Surface Menu Test 0.4.10
+## Current startup fix: Surface Size Test 0.4.11
 
-If game files are already installed, launch **OpenTS Surface Menu Test 0.4.10**. It detects `/data/opents-ps4/data` and opens the engine directly. You do not need to download or import again, and movie archives remain optional. This build replaces the PS4 engine presentation path that triggered the reported SDL software-renderer viewport assertion. It writes RGB565 frames and the cursor to the SDL window framebuffer using surface blits, without creating an SDL renderer or using its command queue. Setup, saves/settings, installed data, HTTPS trust and USB logging are retained.
+If game files are already installed, launch **OpenTS Surface Size Test 0.4.11**. It detects `/data/opents-ps4/data` and opens the engine directly. You do not need to download or import again, and movie archives remain optional. This build replaces the PS4 engine presentation path that triggered the reported SDL software-renderer viewport assertion. It writes RGB565 frames and the cursor to the SDL window framebuffer using surface blits, without creating an SDL renderer or using its command queue. Engine initialization and resize detection use the surface dimensions rather than querying an absent renderer. Setup, saves/settings, installed data, HTTPS trust and USB logging are retained.
 
 ## First-run setup
 

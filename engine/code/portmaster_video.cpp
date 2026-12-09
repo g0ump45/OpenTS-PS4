@@ -126,7 +126,8 @@ bool Video_Init(NativeWindow const &, int, int, int refreshrate)
 	VideoModeHeight = FrameHeight;
 	int width = FrameWidth;
 	int height = FrameHeight;
-	SDL_GetRendererOutputSize(Presenter.renderer, &width, &height);
+	width = Presenter.output_width;
+	height = Presenter.output_height;
 	Video_On_Resize(width, height);
 	Video_Set_Refresh_Rate(refreshrate);
 	PortMaster_Open_Input();
@@ -294,11 +295,9 @@ void Video_Present()
 
 void Video_Present_If_Dirty()
 {
-	if (Presenter.renderer) {
-		int width = 0, height = 0;
-		if (SDL_GetRendererOutputSize(Presenter.renderer, &width, &height) == 0 &&
-			(width != ScaleInfo.DrawableWidth || height != ScaleInfo.DrawableHeight)) Video_On_Resize(width, height);
-	}
+	if (Presenter_Ready() && PortMaster_RefreshVideo(&Presenter) == 0 &&
+		(Presenter.output_width != ScaleInfo.DrawableWidth || Presenter.output_height != ScaleInfo.DrawableHeight))
+		Video_On_Resize(Presenter.output_width, Presenter.output_height);
 	if (FrameDirty && SDL_GetTicks() - LastPresent >= PresentInterval) {
 		Video_Present();
 	}

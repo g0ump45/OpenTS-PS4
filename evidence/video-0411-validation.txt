@@ -1,0 +1,4 @@
+PASS full host game menu with core installation and no movies: PS4_MENU_FRAME_PRESENTED and snapshot result=0.
+Host executable links fatal SDL_GetRendererOutputSize guard via --wrap.
+PASS native presenter and engine video bridge have no SDL renderer API imports; early logger and ELF/package layout checks pass.
+PS4 0.4.10 hardware log retained separately; physical acceptance of 0.4.11 pending.

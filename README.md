@@ -1,3 +1,7 @@
+# Current build: Surface Size Test 0.4.11
+
+Removes the remaining engine renderer-size queries that asserted on PS4 after the surface backend opened. Install `OpenTS-PS4-0.4.11-surface-size-test.pkg` and launch **OpenTS Surface Size Test 0.4.11**. Existing installed data is reused; no download or movies are needed. [Release notes](docs/VIDEO-0411-RELEASE-NOTES.md). Console acceptance remains pending.
+
 # Current build: Surface Menu Test 0.4.10
 
 Fixes the SDL viewport assertion after Start game with surface blits and corrected engine readiness checks. Install `OpenTS-PS4-0.4.10-surface-menu-test.pkg` and launch **OpenTS Surface Menu Test 0.4.10**. Existing data is reused; movies and another download are unnecessary. [Release notes](docs/VIDEO-0410-RELEASE-NOTES.md). PS4 acceptance remains pending.
