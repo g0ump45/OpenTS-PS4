@@ -193,6 +193,8 @@ bool InMainLoop = false;
  * HISTORY:                                                                                    *
  *   10/01/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
+#include "tactical_process.inc"
+
 bool Main_Loop(void)
 {
 	KeyNumType	input;					// Player input.
@@ -295,6 +297,7 @@ bool Main_Loop(void)
 	if (!Session.Play) {
 		if (SpecialDialog == SDLG_NONE && GameInFocus) {
 			Map.Input(input, x, y);
+			touch_shortcuts::Process_Tactical_Controls();
 			if (input) {
 				Keyboard_Process(input);
 			}
@@ -446,6 +449,9 @@ bool Main_Loop(void)
 		Sync_Delay();
 		Process_Deferred_Deletion();
 		SaveManager.Service();
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+        Android_Commander_Write_Pending();
+#endif
 	}
 
 	BEnd(BENCH_GAME_FRAME);

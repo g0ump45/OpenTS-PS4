@@ -12,6 +12,14 @@
  ******************************************************************************/
 
 #include "always.h"
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+#include "route_toolbar.h"
+#endif
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+#include "techno.h"
+#include "_keyboar.h"
+#include "keyboard.h"
+#endif
 #include "android_lan_game.h"
 
 #include "tactical.h"
@@ -554,7 +562,7 @@ void Tactical::Wipe_Depth(bool fullredraw, int xoff, int yoff, Rect const & clip
 		for (int i = DirtyAreas.Count() - 1; i >= 0; i--) {
 			Rect redraw = DirtyAreas[i].Area;
 			redraw += Point2D(xoff, yoff);
-			redraw = Intersect(TacticalRect - TacticalRect.TopLeft, redraw);
+			redraw = Intersect(TacticalRect - TacticalRect.Top_Left(), redraw);
 			DirtyAreas[i].Area = redraw;
 
 			if (!redraw.Is_Valid()) {
@@ -572,7 +580,7 @@ void Tactical::Wipe_Depth(bool fullredraw, int xoff, int yoff, Rect const & clip
 			Point2D pixel;
 			Coord_To_Pixel(coord, pixel);
 			pixel += Point2D(ISO_TILE_PIXEL_W, ISO_TILE_PIXEL_H) / -2;
-			pixel += TacticalRect.TopLeft;
+			pixel += TacticalRect.Top_Left();
 
 			if (Has_Tactical_Display()) {
 				CellRedraw[i]->Wipe_Depth(pixel, cliprect);
@@ -859,7 +867,7 @@ void Tactical::Render_Shroud(Rect const & xpanrect, Rect const & ypanrect, Rect 
 			Point2D pixel;
 			Coord_To_Pixel(coord, pixel);
 			pixel += Point2D(ISO_TILE_PIXEL_W, ISO_TILE_PIXEL_H) / -2;
-			pixel += TacticalRect.TopLeft;
+			pixel += TacticalRect.Top_Left();
 
 			if (Has_Tactical_Display()) {
 				CellRedraw[i]->Draw_Shroud_And_Fog(pixel, cliprect);
@@ -884,7 +892,7 @@ void Tactical::Render_Shroud(Rect const & xpanrect, Rect const & ypanrect, Rect 
 	 * The areas that were registered as dirty.
 	 */
 	for (int i = 0; i < DirtyAreas.Count(); i++) {
-		Rect redraw = DirtyAreas[i].Area + TacticalRect.TopLeft;
+		Rect redraw = DirtyAreas[i].Area + TacticalRect.Top_Left();
 		Rect inter = Intersect(redraw, cliprect);
 
 		if (DirtyAreas[i].IsToRefreshShroud) {
@@ -3125,13 +3133,16 @@ void Tactical::Draw_Rubber_Band(void)
 {
 #if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
 	if (Android_LAN_Co_Commanders()) {
-		AndroidLanProbe::DragBox local{}, peer{};
+		Android_Commander_Draw(TacPixelX,TacPixelY);
+        AndroidLanProbe::DragBox local{}, peer{};
 		if (RubberBandStart != Point2D(0, 0)) {
 			local = {TacPixelX + RubberBandStart.X, TacPixelY + RubberBandStart.Y,
 				TacPixelX + RubberBandEnd.X, TacPixelY + RubberBandEnd.Y};
 		}
-		int colour = 0;
-		if (Android_LAN_Update_Commander_Drag(local, peer, colour)) {
+		Android_LAN_Update_Commander_Drag(local);
+		for (size_t slot = 0; slot < AndroidLanProbe::MAX_SEATS; ++slot) {
+			int colour;
+			if (!Android_LAN_Peer_Drag(slot, peer, colour)) continue;
 			Rect const box(std::min(peer[0], peer[2]) - TacPixelX, std::min(peer[1], peer[3]) - TacPixelY,
 				std::abs(peer[2] - peer[0]) + 1, std::abs(peer[3] - peer[1]) + 1);
 			LogicalSurface->Draw_Rect(TacticalRect, box, colour);
@@ -3576,8 +3587,26 @@ static bool Draw_WaypointPoint_Line_Style[8] = {
 /// <param name="inshroud">Draw the waypoints under shroud rather than the visible ones?</param>
 void Tactical::Draw_Waypoints(bool inshroud)
 {
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+    if(route_ui::hidden)return;
+#endif
 	int phase = (0x7FFFFFFF - Frame) % TICKS_PER_SECOND;
 	int frame = Map.Get_Mouse_Start_Frame(MOUSE_WAYPOINT);
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+    bool guide = false;
+    if (Keyboard &&
+#ifdef __ANDROID__
+        !Keyboard->AndroidMousePresent.load() &&
+#endif
+ !Map.IsWaypointMode &&
+        !Map.PendingObjectPtr && !Map.IsSellMode && !Map.IsRepairMode && !Map.IsPowerMode &&
+        Map.IsTargettingMode == SUPER_NONE && !Scen->IsInputLocked) {
+        for (int i=0; i<CurrentObject.Count() && !guide; ++i) {
+            auto* unit=dynamic_cast<TechnoClass*>(CurrentObject[i]);
+            guide=unit && unit->House && unit->House->Is_Player_Control() && unit->Can_Player_Move();
+        }
+    }
+#endif
 	frame += WaypointAnimCounter % Map.Get_Mouse_Frame_Count(MOUSE_WAYPOINT);
 
 	if (Debug_Map) {
@@ -3628,6 +3657,19 @@ void Tactical::Draw_Waypoints(bool inshroud)
 
 			if (onscreen) {
 				Point2D cursor(pixel.X, pixel.Y - (TacticalRect.Y + 1));
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+                if (guide) {
+                    int radius = 14 + std::abs(Frame % TICKS_PER_SECOND - TICKS_PER_SECOND/2)*10/TICKS_PER_SECOND;
+                    for (int sx : {-1,1}) for (int sy : {-1,1}) {
+                        for (int d=1; d>=0; --d) {
+                            int colour=d?DSurface::Build_Hicolor_Pixel(0,25,0):DSurface::Build_Hicolor_Pixel(88,255,94);
+                            Point2D corner(pixel.X+sx*(radius+d),pixel.Y-1+sy*(radius+d));
+                            LogicalSurface->Draw_Line(TacticalRect,corner,Point2D(corner.X-sx*6,corner.Y),colour);
+                            LogicalSurface->Draw_Line(TacticalRect,corner,Point2D(corner.X,corner.Y-sy*6),colour);
+                        }
+                    }
+                }
+#endif
 				Draw_Shape(*LogicalSurface, *MouseDrawer, mouseshapes, frame, cursor, TacticalRect, (ShapeFlags_Type)(SHAPE_CENTER | SHAPE_WIN_REL));
 
 				static char buffer[4];
@@ -3647,8 +3689,26 @@ void Tactical::Draw_Waypoints(bool inshroud)
 
 				if (Clip_Line_To_Rect(pixel, nextpixel, TacticalRect)) {
 					unsigned color = MouseDrawer->Convert_Pixel(3);
-					if (path == PlayerPtr->SelectedPath) {
-						phase = LogicalSurface->Draw_Masked_Dashed_Line(pixel, nextpixel, color, Draw_WaypointPoint_Line_Style, phase, inshroud);
+					#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+                    if(PlayerPtr->Paths[path]->Current_Waypoint()>=0){
+                        // Animate along the clipped segment in travel order, including the closing leg.
+                        const int dx=nextpixel.X-pixel.X,dy=nextpixel.Y-pixel.Y;
+                        int length=std::max(std::abs(dx),std::abs(dy));
+                        auto green=DSurface::Build_Hicolor_Pixel(82,235,116);
+                        LogicalSurface->Draw_Masked_Line(pixel,nextpixel,green,inshroud);
+                        for(int t=9+(Frame%24)*3;t<length-8;t+=72){
+                            Point2D tip(pixel.X+dx*t/length,pixel.Y+dy*t/length);
+                            for(int side:{-1,1}){
+                                Point2D tail(tip.X-(8*dx+side*5*dy)/length,tip.Y-(8*dy-side*5*dx)/length);
+                                auto end=tip;
+                                if(Clip_Line_To_Rect(tail,end,TacticalRect))
+                                    LogicalSurface->Draw_Masked_Line(tail,end,DSurface::Build_Hicolor_Pixel(227,255,137),inshroud);
+                            }
+                        }
+                    }else
+#endif
+                    if (path == PlayerPtr->SelectedPath) {
+                        phase = LogicalSurface->Draw_Masked_Dashed_Line(pixel, nextpixel, color, Draw_WaypointPoint_Line_Style, phase, inshroud);
 					} else {
 						LogicalSurface->Draw_Masked_Line(pixel, nextpixel, color, inshroud);
 					}

@@ -5,6 +5,8 @@
  ******************************************************************************/
 
 #include "always.h"
+#include "tactical_controls.h"
+#include "route_toolbar.h"
 #include "portmaster_input.h"
 #include "android_lan_game.h"
 #include "portmaster_menu.h"
@@ -59,7 +61,7 @@ int ControlButtons[PM_CONTROL_COUNT] = {SDL_CONTROLLER_BUTTON_A, SDL_CONTROLLER_
 #else
     -1
 #endif
-};
+, -1, -1};
 int CursorSpeed = 6;
 int CaptureAction = -1;
 int CapturedButton = -1;
@@ -67,6 +69,69 @@ bool ControlsLoaded = false;
 bool NameEntryActive = false;
 int NameEntryLetter = 0;
 int NameEntryPendingKey = 0;
+
+// A finger can move the building ghost freely. Only a new tap on the
+// previously previewed map cell can commit the pending building.
+struct TouchBuildPreview {
+    ObjectClass const *object = nullptr;
+    Cell cell{};
+    bool tracking = false, confirm = false;
+    void begin(Point2D point) {
+        Cell next = TacticalMap->Pixel_To_Cell(point);
+        confirm = object && object == Map.PendingObjectPtr && next == cell;
+        object = Map.PendingObjectPtr;
+        cell = next;
+        tracking = true;
+        move(point);
+    }
+    void move(Point2D point) {
+        if (!TacticalMap || !object || object != Map.PendingObjectPtr || !TacticalRect.Is_Point_Within(point)) {
+            object = nullptr;
+            confirm = false;
+            return;
+        }
+        Cell next = TacticalMap->Pixel_To_Cell(point);
+        if (!(next == cell)) confirm = false;
+        cell = next;
+        Keyboard->Set_Mouse_Position(point.X,point.Y);
+        Map.Message_Handler(nullptr, WM_MOUSEMOVE, 0, MAKELPARAM(point.X,point.Y));
+    }
+    bool finish(Point2D point) {
+        move(point);
+        tracking = false;
+        if (!confirm) return false;
+        object = nullptr;
+        return true;
+    }
+} buildPreview;
+
+struct SidebarFinger {
+    int column=-1, x=0,y=0,last=0;
+    Uint32 down=0;
+    bool dragged=false;
+    bool begin(Point2D pt){
+        column=-1;
+        if(!Map.IsSidebarActive)return false;
+        for(int i=0;i<2;i++){
+            int dx=pt.X-SidebarRect.X-Map.Column[i].X,dy=pt.Y-SidebarRect.Y-Map.Column[i].Y;
+            if(dx>=0 && dx<SidebarClass::StripClass::OBJECT_WIDTH && dy>=0 && dy<Map.Max_Visible()*SidebarClass::StripClass::OBJECT_HEIGHT){
+                column=i;x=pt.X;y=last=pt.Y;down=SDL_GetTicks();dragged=false;return true;
+            }
+        }
+        return false;
+    }
+    void move(Point2D pt){
+        if(column<0)return;
+        if(abs(pt.X-x)>=10 || abs(pt.Y-y)>=10)dragged=true;
+        int step=SidebarClass::StripClass::OBJECT_HEIGHT/2;
+        while(abs(pt.Y-last)>=step){
+            bool up=pt.Y>last;
+            Map.Scroll(up,column);
+            last+=up?step:-step;
+        }
+    }
+    bool held()const{return SDL_GetTicks()-down>=500;}
+} production;
 SDL_FingerID ActiveFinger = -1;
 constexpr int RawJoystickButtonCount = 256;
 
@@ -83,14 +148,14 @@ void Load_Controls()
 ).c_str(), "r");
 	if (!file) return;
 	int version = 0, values[PM_CONTROL_COUNT]{};
-	bool valid = std::fscanf(file, "%d", &version) == 1 && (version == 1 || version == 2);
-	for (int i = 0; i < (version == 1 ? PM_CONTROL_COUNT - 1 : PM_CONTROL_COUNT); ++i)
+	bool valid = std::fscanf(file, "%d", &version) == 1 && (version >= 1 && version <= 3);
+	for (int i = 0; i < (version == 1 ? 8 : version == 2 ? 9 : PM_CONTROL_COUNT); ++i)
 		valid = valid && std::fscanf(file, "%d", &values[i]) == 1;
 	int speed = CursorSpeed;
 	valid = valid && std::fscanf(file, "%d", &speed) == 1;
 	std::fclose(file);
 	if (!valid) return;
-	for (int i = 0; i < (version == 1 ? PM_CONTROL_COUNT - 1 : PM_CONTROL_COUNT); ++i)
+	for (int i = 0; i < (version == 1 ? 8 : version == 2 ? 9 : PM_CONTROL_COUNT); ++i)
 		if (values[i] == -1 || (values[i] >= 0 && values[i] < SDL_CONTROLLER_BUTTON_MAX + RawJoystickButtonCount)) ControlButtons[i] = values[i];
 	for (int i = 0; i < PM_CONTROL_COUNT; ++i) {
 		if (ControlButtons[i] < 0) continue;
@@ -183,8 +248,46 @@ bool Set_Pointer_From_Window(float x, float y)
 	return true;
 }
 
+bool FieldInput(touch_shortcuts::Phase phase, int x,int y) {
+    using touch_shortcuts::Phase;
+    if(touch_shortcuts::menuDepth.load() || !ScenarioActive || !GameInFocus || Movie_Is_Playing())return false;
+    auto& bar=route_ui::bar;
+    static bool routeTouch=false;
+    if(phase==Phase::Down)routeTouch=bar.visible&&Map.IsWaypointMode&&bar.down(x,y);
+    if(routeTouch){
+        if(phase==Phase::Up){bar.up(x,y);routeTouch=false;}
+        if(phase==Phase::Extra||phase==Phase::Cancel){bar.pressed=route_ui::None;if(phase==Phase::Cancel)routeTouch=false;}
+        return true;
+    }
+    if(field2::open||field2::line||field2::consume){
+        using namespace field2;
+        if(phase==Phase::Cancel||phase==Phase::Extra){reset();return true;}
+        if(phase==Phase::Down){x0=x;field2::y0=y;drag=true;}
+        x1=x;field2::y1=y;
+        if(phase==Phase::Up){
+            if(drag&&field2::open){
+                if(abs(x-cx)<34&&abs(y-cy)<18&&abs(x0-cx)<34&&abs(field2::y0-cy)<18)pending="@Visibility";
+                for(int i=0;i<8;i++)if(abs(x-cx-dx[i])<35&&abs(y-cy-dy[i])<20)pending=orders[slots[i]];
+            }else if(drag&&line&&abs(x1-x0)+abs(field2::y1-field2::y0)>16)pending="@Form";
+            drag=field2::open=line=consume=false;
+        }
+        return true;
+    }
+    return false;
+}
+
 void SendClick(unsigned short key, bool pressed, bool &held)
 {
+    static bool uiHeld=false;
+    if(key==KN_RMOUSE&&pressed&&touch_shortcuts::panel.cancel_target())return;
+    if(Keyboard && key==KN_LMOUSE && (pressed || uiHeld)){
+        auto point=PortMaster_Pointer_To_Frame(Keyboard->Get_Mouse_Position());
+        bool handled=FieldInput(pressed?touch_shortcuts::Phase::Down:touch_shortcuts::Phase::Up,point.X,point.Y) || touch_shortcuts::panel.touch(pressed?touch_shortcuts::Phase::Down:touch_shortcuts::Phase::Up,
+            point.X,point.Y,std::int64_t(SDL_GetTicks())*1000000LL);
+        if(!pressed)uiHeld=false;
+        if(handled){uiHeld=pressed;Video_Mark_Dirty();return;}
+    }
+
 	if (pressed == held || !Keyboard) {
 		return;
 	}
@@ -230,6 +333,8 @@ void ReleasePadClicks(){
 }
 void ReleaseClicks()
 {
+    field2::reset();route_ui::bar.hide();
+	touch_shortcuts::panel.touch(touch_shortcuts::Phase::Cancel,0,0,0);
     ClickSources[0]=ClickSources[1]=0;
 #ifdef OPENTS_PS4
     // Focus/disconnect must cancel a drag, not commit an order at its endpoint.
@@ -376,7 +481,7 @@ void Handle_Button_Event(int button, bool pressed, bool &group_menu_open, bool &
 		}
 		return;
 	}
-	if (button == ControlButtons[PM_CONTROL_OPTIONS]) {
+    if (button == ControlButtons[PM_CONTROL_OPTIONS]) {
 		Keyboard->Put(pressed ? KN_ESC : KN_ESC | KN_RLSE_BIT);
 		#ifdef OPENTS_PS4
         KeysHeld[VK_ESCAPE]=pressed;
@@ -396,7 +501,9 @@ void Handle_Button_Event(int button, bool pressed, bool &group_menu_open, bool &
 		}
 	} else if (pressed && PortMaster_Battlefield_Input_Active() &&
 		!LeftHeld && !RightHeld && !Map.PendingObjectPtr) {
-		if (button == ControlButtons[PM_CONTROL_SELECT_TYPE]) {
+		if (button == ControlButtons[PM_CONTROL_ALL_UNITS]) Execute_Command("AllUnits");
+        else if (button == ControlButtons[PM_CONTROL_SCATTER]) Execute_Command("ScatterObject");
+        else if (button == ControlButtons[PM_CONTROL_SELECT_TYPE]) {
 			Execute_Command("SelectType");
 		} else if (button == ControlButtons[PM_CONTROL_PLACE_READY_BUILDING]) {
 			if (Map.Place_Ready_Building()) Video_Mark_Dirty();
@@ -455,7 +562,7 @@ bool PortMaster_Save_Controls()
 ), temporary = path + ".tmp";
 	FILE *file = std::fopen(temporary.c_str(), "w");
 	if (!file) return false;
-	bool ok = std::fprintf(file, "2") > 0;
+	bool ok = std::fprintf(file, "3") > 0;
 	for (int value : ControlButtons) ok = ok && std::fprintf(file, " %d", value) > 0;
 	ok = ok && std::fprintf(file, " %d\n", CursorSpeed) > 0;
 	bool closed = std::fclose(file) == 0;
@@ -564,6 +671,13 @@ void PortMaster_Poll_Input()
     }
     auto gesture=TouchGesture.Update(next.fingers,next.touch,PadFocused&&!PadBlocked&&PortMaster_Battlefield_Input_Active()&&!LeftHeld&&!RightHeld);
     if(gesture.zoom)PortMaster_Adjust_Zoom(gesture.zoom);
+    static int swipe=0;
+    if(next.fingers==1 && Keyboard && Map.IsSidebarActive && SidebarRect.Is_Point_Within(Keyboard->Get_Mouse_Position())){
+        swipe-=gesture.panY;
+        int col=Keyboard->Get_Mouse_Position().X < SidebarRect.X+SidebarClass::COLUMN_TWO_X ? 0 : 1;
+        while(std::abs(swipe)>=25){Map.Scroll(swipe>0,col);swipe+=swipe>0?-25:25;}
+        gesture.panX=gesture.panY=0;
+    } else swipe=0;
     if(gesture.panX){int distance=std::abs(gesture.panX);Map.Scroll_Map(gesture.panX>0?FACING_E:FACING_W,distance,true);}
     if(gesture.panY){int distance=std::abs(gesture.panY);Map.Scroll_Map(gesture.panY>0?FACING_S:FACING_N,distance,true);}
 #endif
@@ -602,12 +716,12 @@ void PortMaster_Poll_Input()
 			Update_Keyboard(event.key);
 			break;
 		case SDL_MOUSEMOTION:
-			if (event.motion.which != SDL_TOUCH_MOUSEID || ActiveFinger < 0)
+			if (event.motion.which != SDL_TOUCH_MOUSEID )
 				Set_Pointer_From_Window(event.motion.x, event.motion.y);
 			break;
 		case SDL_MOUSEBUTTONDOWN:
 		case SDL_MOUSEBUTTONUP:
-			if (event.button.which != SDL_TOUCH_MOUSEID || ActiveFinger < 0) {
+			if (event.button.which != SDL_TOUCH_MOUSEID ) {
 				bool const pressed = event.type == SDL_MOUSEBUTTONDOWN;
 				bool const inside = Set_Pointer_From_Window(event.button.x, event.button.y);
 				if (inside || !pressed) {
@@ -620,6 +734,7 @@ void PortMaster_Poll_Input()
             if(PortMaster_Battlefield_Input_Active()&&event.wheel.y)PortMaster_Adjust_Zoom(event.wheel.y>0?1:-1);
             break;
 		case SDL_FINGERDOWN:
+            if(!Map.PendingObjectPtr) buildPreview={};
 			if (ActiveFinger < 0) {
 				SDL_Window *window = SDL_GetKeyboardFocus();
 				if (!window) window = SDL_GetMouseFocus();
@@ -628,7 +743,15 @@ void PortMaster_Poll_Input()
 				if (window && window_width > 0 && window_height > 0 &&
 					Set_Pointer_From_Window(event.tfinger.x * window_width, event.tfinger.y * window_height)) {
 					ActiveFinger = event.tfinger.fingerId;
-					OwnedClick(3,KN_LMOUSE,true);
+					if(Keyboard && PortMaster_Battlefield_Input_Active() && production.begin(Keyboard->Get_Mouse_Position())) {
+                        buildPreview={};
+                    } else if(Keyboard && PortMaster_Battlefield_Input_Active() && Map.PendingObjectPtr &&
+                        TacticalRect.Is_Point_Within(Keyboard->Get_Mouse_Position())) {
+                        buildPreview.begin(Keyboard->Get_Mouse_Position());
+                    } else {
+                        buildPreview={};
+                        OwnedClick(3,KN_LMOUSE,true);
+                    }
 				}
 			}
 			break;
@@ -640,9 +763,11 @@ void PortMaster_Poll_Input()
 				if (window) SDL_GetWindowSize(window, &window_width, &window_height);
 				if (window && window_width > 0 && window_height > 0)
 					Set_Pointer_From_Window(event.tfinger.x * window_width, event.tfinger.y * window_height);
-			}
-			break;
-		case SDL_FINGERUP:
+                if(Keyboard && production.column>=0) production.move(Keyboard->Get_Mouse_Position());
+                else if(buildPreview.tracking && Keyboard) buildPreview.move(Keyboard->Get_Mouse_Position());
+            }
+            break;
+        case SDL_FINGERUP:
 			if (ActiveFinger == event.tfinger.fingerId) {
 				SDL_Window *window = SDL_GetKeyboardFocus();
 				if (!window) window = SDL_GetMouseFocus();
@@ -650,7 +775,24 @@ void PortMaster_Poll_Input()
 				if (window) SDL_GetWindowSize(window, &window_width, &window_height);
 				if (window && window_width > 0 && window_height > 0)
 					Set_Pointer_From_Window(event.tfinger.x * window_width, event.tfinger.y * window_height);
-				OwnedClick(3,KN_LMOUSE,false);
+				if(production.column>=0){
+                    if(Keyboard && PortMaster_Battlefield_Input_Active()){
+                        production.move(Keyboard->Get_Mouse_Position());
+                        if(!production.dragged){
+                            Keyboard->Set_Mouse_Position(production.x,production.y);
+                            bool right=production.held();
+                            auto key=right?KN_RMOUSE:KN_LMOUSE;
+                            bool &held=right?RightHeld:LeftHeld;
+                            if(!held){SendClick(key,true,held);SendClick(key,false,held);}
+                        }
+                    }
+                    production.column=-1;
+                } else if (buildPreview.tracking) {
+                    if (Keyboard && PortMaster_Battlefield_Input_Active() && buildPreview.finish(Keyboard->Get_Mouse_Position())) {
+                        OwnedClick(3,KN_LMOUSE,true); OwnedClick(3,KN_LMOUSE,false);
+                    }
+                    buildPreview.tracking=false;
+                } else OwnedClick(3,KN_LMOUSE,false);
 				ActiveFinger = -1;
 			}
 			break;
@@ -671,7 +813,7 @@ void PortMaster_Poll_Input()
 #ifdef OPENTS_PS4
                 PadFocused=false;PadBlocked=true;CursorRemainderX=CursorRemainderY=0;PhysicalModifiers=0;TouchGesture={};
 #endif
-                ActiveFinger = -1;
+                ActiveFinger = -1; buildPreview={}; production.column=-1;
 				std::fill_n(KeysHeld, 256, false);
 			}
 			break;
@@ -691,5 +833,18 @@ void PortMaster_Poll_Input()
 		group_menu_open = false;
 	}
 	MovePointer();
+    if(Keyboard){auto p=PortMaster_Pointer_To_Frame(Keyboard->Get_Mouse_Position());
+        if(!FieldInput(touch_shortcuts::Phase::Move,p.X,p.Y))touch_shortcuts::panel.touch(touch_shortcuts::Phase::Move,p.X,p.Y,std::int64_t(SDL_GetTicks())*1000000LL);}
+
 	Video_Present_If_Dirty();
+}
+
+int PortMaster_Production_Hold(int &x,int &y){
+    if(production.column<0||production.dragged||!Map.IsSidebarActive)return 0;
+    x=SidebarRect.X+Map.Column[production.column].X;
+    int top=SidebarRect.Y+Map.Column[production.column].Y;
+    int h=SidebarClass::StripClass::OBJECT_HEIGHT;
+    y=top+((production.y-top)/h+1)*h-5;
+    unsigned duration=SDL_GetTicks()-production.down;
+    return duration<90?0:static_cast<int>(std::min(500u,duration)*60/500);
 }

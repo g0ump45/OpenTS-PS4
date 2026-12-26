@@ -32,6 +32,8 @@
 
 #pragma once
 
+#include <vector>
+
 #include "ccfile.h"
 #include "connect.h"
 #include "event.h"
@@ -525,7 +527,7 @@ class SessionClass
 		bool Am_I_Master(void);
 		int Local_Network_Player_ID(void) const;
 		bool Uses_Campaign_Rules() const;
-		bool Configure_Co_Commanders(int first, int second, int local, int house);
+		bool Configure_Co_Commanders(std::vector<int> const & seats, int local, int house);
 		void Reset_Co_Commanders(void);
 		int Command_House_ID(int sender) const;
 		int Master_Player_ID(void) const;

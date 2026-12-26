@@ -3470,8 +3470,12 @@ bool TechnoClass::Select(void)
 		**	Speak a confirmation of selection.
 		*/
 		if (House->Is_Player_Control() && AllowVoice) {
-			if (Tag != NULL) {
-				Tag->Spring(TEVENT_SELECTED, this);
+			if (Tag != NULL
+#if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
+                && !(Android_LAN_Co_Commanders() && House == PlayerPtr)
+#endif
+            ) {
+                Tag->Spring(TEVENT_SELECTED, this);
 			}
 			Response_Select();
 		}
@@ -4930,8 +4934,8 @@ bool TechnoClass::Captured(HouseClass * newowner)
 					Enter_Idle_Mode();
 				}
 			}
-			Radar_Untrack();
-			Radar_Track();
+			if (IsRadarTracked) Radar_Untrack();
+			Update_Radar_Position(true);
 		}
 
 		return(true);
@@ -8792,7 +8796,10 @@ bool TechnoClass::Is_Radar_Visible(DetectedType & detected) const
 
 		int height = HeightAGL;
 		bool ability_radar_invisible = Has_Ability(ABILITY_RADAR_INVISIBLE);
-		bool is_shrouded = Map.Is_Shrouded(Get_Coord()) && MainWindow;
+		bool is_shrouded = Map.Is_Shrouded(Get_Coord());
+#if !defined(__ANDROID__) && !defined(OPENTS_PORTMASTER)
+		is_shrouded = is_shrouded && MainWindow;
+#endif
 		bool is_fogged = Scen->Special.IsFogOfWar && Map.Is_Fogged(Get_Coord());
 
 		if (!is_fogged && Cloak != CLOAKED && height >= -20 && !ability_radar_invisible && !is_shrouded) {
@@ -9040,12 +9047,11 @@ void TechnoClass::Update_Radar_Position(bool force_update)
 		IsDiscoveredByPlayer = !Map.Is_Shrouded(Center_Coord());
 	}
 
-#ifdef __ANDROID__
-	return;
-#endif
+	// A map can spawn objects before its radar is allocated, or rebuild it on load.
+	if (!Map.RadarSurface || !PlayerPtr || !House || !TClass || !Scen) return;
 
 	Point2D point;
-	if (RTTI != RTTI_BUILDING || force_update) {
+	if (RTTI != RTTI_BUILDING || force_update || !IsRadarTracked) {
 		point = Map.Coord_To_Radar_Pixel(PositionCoord, false);
 	} else {
 		point = RadarPos;
@@ -9055,7 +9061,7 @@ void TechnoClass::Update_Radar_Position(bool force_update)
 	bool visible = Is_Radar_Visible(detected);
 	Rect radar_rect = Map.RadarSurface->Get_Rect();
 
-	if (detected != DETECTED_NONE) {
+	if (!force_update && detected != DETECTED_NONE) {
 		if (visible && (!Is_Foot() || ((FootClass *)this)->CurrentTube < TUBE_FIRST)) {
 			if (Submit_Radar_Event(RADAREVENT_ENEMY_SENSED, Get_Coord().As_Cell())) {
 				if (detected == DETECTED_CLOAKED) {
@@ -9088,7 +9094,7 @@ void TechnoClass::Update_Radar_Position(bool force_update)
 		Radar_Track();
 	}
 
-	if (House == PlayerPtr && RadarFlashTimer > 0) {
+	if (House == PlayerPtr && RadarFlashTimer > 0 && Rule->FlashFrameTime > 0) {
 		if (((int)RadarFlashTimer) % Rule->FlashFrameTime == 0) {
 			Plot_On_Radar();
 		}

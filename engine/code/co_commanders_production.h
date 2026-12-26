@@ -44,13 +44,12 @@ public:
 		return line ? line->Primary : NoBuilding;
 	}
 
-	int Resolve_Seat(Seat seat, ProductionCategory category, bool hasUnclaimedBuilding, bool peerPrimaryAvailable) const
+	int Resolve_Seat(Seat seat, ProductionCategory category, bool hasUnclaimedBuilding, int availablePeer) const
 	{
 		if (!Find(seat, category)) return -1;
 		if (Primary(seat, category) != NoBuilding) return static_cast<int>(seat);
-		if (hasUnclaimedBuilding || !peerPrimaryAvailable) return -1;
-		Seat const peer = 1 - seat;
-		return Primary(peer, category) != NoBuilding ? static_cast<int>(peer) : -1;
+		if (hasUnclaimedBuilding || availablePeer < 0 || Seat(availablePeer) == seat) return -1;
+		return Primary(availablePeer, category) != NoBuilding ? availablePeer : -1;
 	}
 
 	Factory * Queue(Seat seat, ProductionCategory category) const
@@ -121,7 +120,7 @@ private:
 		Factory * Queue = nullptr;
 	};
 
-	static constexpr std::size_t SeatCount = 2;
+	static constexpr std::size_t SeatCount = 4;
 	static constexpr std::size_t CategoryCount = 4;
 	std::array<std::array<Line, CategoryCount>, SeatCount> Lines{};
 

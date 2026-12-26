@@ -1,3 +1,4 @@
+#include "android_objectives.h"
 /*******************************************************************************
  *                                O P E N  T S
  *******************************************************************************
@@ -119,5 +120,7 @@ char const * TutorialTextClass::Fetch(int id) const
 {
 	char const * text = Find(Overrides, id);
 
-	return(text != NULL ? text : Find(Base, id));
+	if (!text) text = Find(Base, id);
+    extern bool Android_Spanish_Game();
+    return Android_Spanish_Game() ? Android_Spanish_Objective(id, text) : text;
 }

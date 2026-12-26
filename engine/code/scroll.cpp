@@ -34,6 +34,10 @@
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "always.h"
+#ifdef OPENTS_PORTMASTER
+#include "route_toolbar.h"
+#endif
+#include "tactical_controls.h"
 
 #ifdef __ANDROID__
 #include <android/log.h>
@@ -196,8 +200,8 @@ bool ScrollClass::Resolve_Point(Point2D const & point, Cell & cell, Coord & coor
 		return(false);
 	}
 
-	cell = (TacticalMap != NULL) ? TacticalMap->Pixel_To_Cell(point + TacticalRect.TopLeft) : CELL_NONE;
-	coord = (TacticalMap != NULL) ? TacticalMap->Pixel_To_Coord(point + TacticalRect.TopLeft) : COORD_NONE;
+	cell = (TacticalMap != NULL) ? TacticalMap->Pixel_To_Cell(point + TacticalRect.Top_Left()) : CELL_NONE;
+	coord = (TacticalMap != NULL) ? TacticalMap->Pixel_To_Coord(point + TacticalRect.Top_Left()) : COORD_NONE;
 
 	if (TacticalMap != NULL && Map.In_Radar(coord)) {
 		Coord coord_height_adjusted = Coord(cell, Map.Get_Height_GL(Coord(cell)));
@@ -327,7 +331,11 @@ ActionType ScrollClass::What_Action(Cell const & cell, ObjectClass * object, boo
 			}
 		}
 
-		WaypointClass * waypoint = PlayerPtr->Waypoint_At(cell);
+		WaypointClass * waypoint =
+#ifdef OPENTS_PORTMASTER
+            route_ui::hidden ? nullptr :
+#endif
+            PlayerPtr->Waypoint_At(cell);
 		if (Map.IsWaypointMode) {
 
 			bool shiftdown = Keyboard->Down(Options.KeySelect1) || Keyboard->Down(Options.KeySelect2);
@@ -713,6 +721,14 @@ void ScrollClass::Message_Handler(HWND hwnd, UINT message, WPARAM wParam, LPARAM
 	if (IgnoreInput && message != WM_CAPTURECHANGED) {
 		return;
 	}
+
+    // UI Cancel uses the original cancellation routine even when its button is
+    // over void terrain. It creates no synthetic battlefield click or order.
+    if(message==touch_shortcuts::CancelMessage){
+        Abort_Drag_Select();
+        DisplayClass::Mouse_Right_Release(Point2D());
+        return;
+    }
 
 	Cell			cell;						/// cell click happened over
 	Coord			coord;						/// coord click happened over

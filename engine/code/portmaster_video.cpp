@@ -5,6 +5,7 @@
  ******************************************************************************/
 
 #include "always.h"
+#include "tactical_controls.h"
 #include "port_branding.h"
 #include "video.h"
 
@@ -242,6 +243,10 @@ void Video_Present()
 		TacticalRect.Width * ScaleInfo.DestWidth / FrameWidth,
 		TacticalRect.Height * ScaleInfo.DestHeight / FrameHeight};
 	Presenter.destination = {ScaleInfo.DestX, ScaleInfo.DestY, ScaleInfo.DestWidth, ScaleInfo.DestHeight};
+    Presenter.ui_count=PortMaster_Presentation_Is_Game()&&touch_shortcuts::menuDepth.load()==0?touch_shortcuts::overlayCount:0;
+    Presenter.ui_pixels=touch_shortcuts::overlayPixels;
+    Presenter.ui_pitch=touch_shortcuts::overlayPitch;
+    for(int i=0;i<Presenter.ui_count;++i){auto rect=touch_shortcuts::overlayRects[i];Presenter.ui_rects[i]={rect.x,rect.y,rect.w,rect.h};}
 	Presenter.cursor_visible = SDL_FALSE;
 	void const *cursor_rgba = nullptr;
 	int cursor_pitch = 0;

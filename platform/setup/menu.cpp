@@ -4,6 +4,7 @@
 #include "../ps4/pad_input.h"
 #include "../launch/path_glyphs.h"
 #include <algorithm>
+#include <strings.h>
 #include <cstdio>
 #include <stdexcept>
 #include <dirent.h>
@@ -21,17 +22,76 @@ static void text(uint32_t*p,int w,int h,int x,int y,const std::string&s,uint32_t
 static void wrap(uint32_t*p,int w,int h,int y,std::string s,uint32_t color,int lines){
  for(int i=0;i<lines&&!s.empty();i++){size_t n=std::min<size_t>(92,s.size());if(n<s.size()){auto space=s.rfind(' ',n);if(space!=std::string::npos&&space>n/2)n=space;}text(p,w,h,110,y+i*33,s.substr(0,n),color);s.erase(0,n);while(!s.empty()&&s[0]==' ')s.erase(0,1);}
 }
+static int setupLanguage=0;
+// PS4 startup glyphs support plain Latin capitals only.
+static std::string localized(const std::string& value){
+ if(!setupLanguage)return value;
+ static const char* const phrases[][4]={
+  {"OPENTS PS4 - INSTALL GAME FILES", "OPENTS PS4 - INSTALAR ARCHIVOS", "OPENTS PS4 - SPIEL INSTALLIEREN", "OPENTS PS4 - INSTALLER LE JEU"},
+  {"Choose your game language. Download freeware files or import an installation folder or ZIP. Settings and saves are kept.", "Elige idioma. Descarga los archivos o importa una carpeta o ZIP. Para el idioma usa traduccion_ts-client.rar en USB. Se conservan ajustes y partidas.", "Sprache waehlen. Spieldaten laden oder Ordner bzw. ZIP importieren. Einstellungen und Spielstaende bleiben erhalten.", "Choisissez la langue. Telechargez les fichiers ou importez un dossier ou un ZIP. Les parametres et sauvegardes sont conserves."},
+  {"DPAD: SELECT    CROSS: CONFIRM    CIRCLE: BACK OR CANCEL", "CRUCETA: ELEGIR    CRUZ: CONFIRMAR    CIRCULO: VOLVER O CANCELAR", "STEUERKREUZ: AUSWAHL    KREUZ: OK    KREIS: ZURUECK ODER ABBRUCH", "CROIX DIRECTIONNELLE: CHOIX    CROIX: VALIDER    ROND: RETOUR OU ANNULER"},
+  {"Install game files", "Instalar archivos", "Spieldaten installieren", "Installer le jeu"},
+  {"Game language: ", "Idioma: ", "Sprache: ", "Langue: "},
+  {"Download freeware game files", "Descargar archivos gratuitos", "Kostenlose Spieldaten laden", "Telecharger les fichiers gratuits"},
+  {"Choose folder - storage", "Elegir carpeta - unidad", "Ordner - Speicher", "Dossier - stockage"},
+  {"Choose ZIP - storage", "Elegir ZIP/RAR - unidad", "ZIP - Speicher", "ZIP - stockage"},
+  {"Choose ZIP", "Elegir ZIP/RAR", "ZIP waehlen", "Choisir un ZIP"},
+  {"Choose folder", "Elegir carpeta", "Ordner waehlen", "Choisir un dossier"},
+  {"Back", "Volver", "Zurueck", "Retour"},
+  {"Install to: ", "Destino: ", "Ziel: ", "Destination: "},
+  {"Select USB storage or internal storage", "Elige USB o almacenamiento interno", "USB oder internen Speicher waehlen", "Choisir le stockage USB ou interne"},
+  {"Use this installation folder", "Usar esta carpeta", "Diesen Ordner verwenden", "Utiliser ce dossier"},
+  {"Parent folder", "Carpeta superior", "Eine Ebene zurueck", "Dossier parent"},
+  {"Folder: ", "Carpeta: ", "Ordner: ", "Dossier: "},
+  {"Download Espanol game data", "Descargar datos en espanol", "Deutsch", "Francais"},
+  {"Download Deutsch game data", "Espanol", "Deutsche Spieldaten laden", "Francais"},
+  {"Download Francais game data", "Espanol", "Deutsch", "Telecharger les donnees en francais"},
+  {"Use a network connection and keep this screen open.", "Conecta a Internet y manten esta pantalla abierta.", "Internetverbindung und dieses Fenster offen lassen.", "Restez en ligne et gardez cet ecran ouvert."},
+  {"Download and install", "Descargar e instalar", "Laden und installieren", "Telecharger et installer"},
+  {"About 1.69 GB download. Allow 4 GB free. Spanish community translation.", "Descarga de 1.69 GB. Reserva 4 GB. Traduccion de la comunidad.", "1.69 GB", "1.69 Go"},
+  {"About 2.05 GB download. Allow 4.5 GB free.", "2.05 GB", "Download 2.05 GB. 4.5 GB freier Speicher erforderlich.", "2.05 Go"},
+  {"About 1.68 GB download. Allow 3.5 GB free.", "1.68 GB", "1.68 GB", "Telechargement de 1.68 Go. Prevoir 3.5 Go libres."},
+  {"Game files installed", "Archivos instalados", "Spieldaten installiert", "Jeu installe"},
+  {"Start game", "Iniciar juego", "Spiel starten", "Lancer le jeu"},
+  {"Close using the PS menu", "Cerrar desde el menu PS", "Im PS-Menue schliessen", "Fermer via le menu PS"},
+  {"Setup complete. Cross starts the game. Settings and saves were kept.", "Instalacion completa. Pulsa cruz para iniciar. Se conservaron ajustes y partidas.", "Installation abgeschlossen. Mit Kreuz starten. Einstellungen und Spielstaende erhalten.", "Installation terminee. Croix pour jouer. Parametres et sauvegardes conserves."},
+  {"Installing game files", "Instalando archivos", "Installation laeuft", "Installation du jeu"},
+  {"Please keep this screen open", "Manten esta pantalla abierta", "Fenster offen lassen", "Gardez cet ecran ouvert"},
+  {"Choose an installed copy. Executables and saves are excluded.", "Elige una instalacion o traduccion_ts-client.rar. No se copian ejecutables ni partidas.", "Installation waehlen. Programme und Spielstaende werden ausgelassen.", "Choisissez une installation. Executables et sauvegardes exclus."},
+  {"Download cancelled", "Descarga cancelada", "Download abgebrochen", "Telechargement annule"},
+  {"Invalid Spanish RAR", "RAR incorrecto. Elige traduccion_ts-client.rar.", "Ungueltige RAR-Datei", "RAR non valide"},
+  {"Retrying download...", "Reintentando...", "Neuer Versuch...", "Nouvel essai..."},
+  {"Checking download checksum...", "Verificando...", "Pruefe Download...", "Verification..."},
+  {"Reading compressed game data...", "Leyendo archivos...", "Lese Spieldaten...", "Lecture des fichiers..."},
+  {"Finding game files...", "Buscando archivos...", "Suche Dateien...", "Recherche des fichiers..."},
+  {"Finding Spanish download...", "Buscando la traduccion...", "Suche Paket...", "Recherche..."},
+  {"Installing ", "Instalando ", "Installiere ", "Installation: "},
+  {"Finishing ", "Finalizando ", "Abschluss: ", "Finalisation: "},
+  {"Downloading: ", "Descargando: ", "Download: ", "Telechargement: "},
+  {"Logs: ", "Registro: ", "Protokoll: ", "Journal: "}
+ };
+ for(auto& row:phrases){
+  std::string key=row[0];
+  if(value==key)return row[setupLanguage];
+  if(key.back()==' '&&value.rfind(key,0)==0){
+   auto rest=value.substr(key.size());
+   if(key=="Downloading: ")rest=rest.substr(0,rest.find('%'))+" / 100";
+   return row[setupLanguage]+rest;
+  }
+ }
+ return value;
+}
 void draw_menu(uint32_t*p,int w,int h,const MenuView&v){
- std::fill(p,p+size_t(w)*h,0xff101a12);text(p,w,h,100,72,"OPENTS PS4 - INSTALL GAME FILES",0xffa8e89a,5);
- wrap(p,w,h,150,"Choose your game language. Download freeware files or import an installation folder or ZIP. Settings and saves are kept.",0xffd8e8d4,2);
- text(p,w,h,110,245,v.title,0xffffd080,4);wrap(p,w,h,300,v.path,0xffa8c89a,2);
+ std::fill(p,p+size_t(w)*h,0xff101a12);text(p,w,h,100,72,localized("OPENTS PS4 - INSTALL GAME FILES"),0xffa8e89a,5);
+ wrap(p,w,h,150,localized("Choose your game language. Download freeware files or import an installation folder or ZIP. Settings and saves are kept."),0xffd8e8d4,2);
+ text(p,w,h,110,245,localized(v.title),0xffffd080,4);wrap(p,w,h,300,localized(v.path),0xffa8c89a,2);
  int first=v.selected>=8?v.selected-7:0;
  for(int i=first;i<int(v.rows.size())&&i<first+8;i++){
   int y=395+(i-first)*52;if(i==v.selected)for(int yy=y-10;yy<y+34&&yy<h;yy++)for(int x=95;x<std::min(w,1810);x++)if(yy>=0)p[yy*w+x]=0xff294a30;
-  text(p,w,h,120,y,v.rows[i].substr(0,90),i==v.selected?0xfff8fff0:0xffa8e89a);
+  text(p,w,h,120,y,localized(v.rows[i]).substr(0,90),i==v.selected?0xfff8fff0:0xffa8e89a);
  }
- wrap(p,w,h,845,v.status,0xffffd080,3);
- text(p,w,h,110,985,"DPAD: SELECT    CROSS: CONFIRM    CIRCLE: BACK OR CANCEL",0xffa8e89a);
+ wrap(p,w,h,845,localized(v.status),0xffffd080,3);
+ text(p,w,h,110,985,localized("DPAD: SELECT    CROSS: CONFIRM    CIRCLE: BACK OR CANCEL"),0xffa8e89a);
 }
 class Display {
 public:
@@ -84,24 +144,25 @@ struct Input {
  }
 };
 bool run_menu(const std::string& dest,const std::string& log){
- Display display;PS4_Pad_Open();Input input;MenuView v;int language=0;const char*codes[]={"en","es","de","fr"};const char*labels[]={"English","Espanol","Deutsch","Francais"};
- FILE*f=fopen((dest+"/.opents-game-language").c_str(),"rb");if(f){char code[8]{};fgets(code,sizeof(code),f);fclose(f);for(int i=0;i<4;i++)if(std::string(code).rfind(codes[i],0)==0)language=i;}
+ Display display;PS4_Pad_Open();Input input;MenuView v;int language=0;const char*codes[]={"en","es","de","fr","ru"};const char*labels[]={"English","Espanol","Deutsch","Francais","Russian"};
+ FILE*f=fopen((dest+"/.opents-game-language").c_str(),"rb");if(f){char code[8]{};fgets(code,sizeof(code),f);fclose(f);for(int i=0;i<5;i++)if(std::string(code).rfind(codes[i],0)==0)language=i;}
  enum Screen{Main,Roots,Browser,Confirm,Complete};Screen screen=Main;bool zip=false;std::string path,root;std::vector<Item> entries;
  std::vector<std::pair<std::string,std::string>> roots;for(auto p:{"/mnt/usb0","/mnt/usb1","/data/opents-ps4"}){DIR*d=opendir(p);if(d){roots.push_back({p,p});closedir(d);}}
 #ifdef OPENTS_PS4_HOST_TEST
  if(const char*testroot=SDL_getenv("OPENTS_PS4_SETUP_ROOT")){roots.clear();roots.push_back({"Test USB",testroot});}
 #endif
- auto refresh=[&]{entries=browse(path,zip);v.selected=0;};
+ auto refresh=[&]{entries=browse(path,zip);if(language!=1)entries.erase(std::remove_if(entries.begin(),entries.end(),[](const Item&i){return !i.directory&&i.name.size()>4&&strcasecmp(i.name.c_str()+i.name.size()-4,".rar")==0;}),entries.end());v.selected=0;};
  MenuView shown;bool have_shown=false;
  auto present=[&]{
+  setupLanguage=language==4?0:language;
   if(have_shown&&shown.title==v.title&&shown.path==v.path&&shown.status==v.status&&shown.rows==v.rows&&shown.selected==v.selected)return;
   draw_menu(display.p,width,height,v);display.update();shown=v;have_shown=true;
  };
  auto render=[&]{
   v.rows.clear();v.path=screen==Main||screen==Complete?"Install to: "+dest:path;
-  if(screen==Main){v.title="Install game files";v.rows={std::string("Game language: ")+labels[language],"Download freeware game files","Choose folder","Choose ZIP","Back"};}
+  if(screen==Main){v.title="Install game files";v.rows={std::string("Game language: ")+labels[language],language==4?"Russian - folder or ZIP only":"Download freeware game files","Choose folder","Choose ZIP","Back"};}
   if(screen==Roots){v.title=zip?"Choose ZIP - storage":"Choose folder - storage";v.path="Select USB storage or internal storage";for(auto&r:roots)v.rows.push_back(r.first);}
-  if(screen==Browser){v.title=zip?"Choose ZIP":"Choose folder";if(!zip)v.rows.push_back("Use this installation folder");v.rows.push_back("Parent folder");for(auto&e:entries)v.rows.push_back((e.directory?"Folder: ":"ZIP: ")+e.name);}
+  if(screen==Browser){v.title=zip?"Choose ZIP":"Choose folder";if(!zip)v.rows.push_back("Use this installation folder");v.rows.push_back("Parent folder");for(auto&e:entries)v.rows.push_back((e.directory?"Folder: ":language==1?"ZIP/RAR: ":"ZIP: ")+e.name);}
   if(screen==Confirm){v.title=std::string("Download ")+labels[language]+" game data";v.path="Use a network connection and keep this screen open.";v.rows=language==0?std::vector<std::string>{"Game + campaigns + music - 147 MB","Also include campaign movies - 1.24 GB","Back"}:std::vector<std::string>{"Download and install","Back"};v.status=language==0?"All mission maps and music are included. Movies are optional. Allow 1 GB free for game files, or 3 GB with movies. Circle cancels; retry resumes.":language==1?"About 1.69 GB download. Allow 4 GB free. Spanish community translation.":language==2?"About 2.05 GB download. Allow 4.5 GB free.":"About 1.68 GB download. Allow 3.5 GB free.";}
   if(screen==Complete){v.title="Game files installed";v.rows={"Start game","Close using the PS menu"};v.status="Setup complete. Cross starts the game. Settings and saves were kept.";}
   if(!v.rows.empty())v.selected=std::clamp(v.selected,0,int(v.rows.size()-1));present();
@@ -118,12 +179,12 @@ bool run_menu(const std::string& dest,const std::string& log){
  for(;;){render();int button=input.poll();if(button==SDL_CONTROLLER_BUTTON_BACK){PS4_Pad_Close();return false;}
   if(button==SDL_CONTROLLER_BUTTON_DPAD_UP&&!v.rows.empty())v.selected=(v.selected+int(v.rows.size())-1)%v.rows.size();
   if(button==SDL_CONTROLLER_BUTTON_DPAD_DOWN&&!v.rows.empty())v.selected=(v.selected+1)%v.rows.size();
-  if(screen==Main&&v.selected==0&&(button==SDL_CONTROLLER_BUTTON_DPAD_LEFT||button==SDL_CONTROLLER_BUTTON_DPAD_RIGHT)){language=(language+(button==SDL_CONTROLLER_BUTTON_DPAD_LEFT?3:1))%4;}
+  if(screen==Main&&v.selected==0&&(button==SDL_CONTROLLER_BUTTON_DPAD_LEFT||button==SDL_CONTROLLER_BUTTON_DPAD_RIGHT)){language=(language+(button==SDL_CONTROLLER_BUTTON_DPAD_LEFT?4:1))%5;}
   if(button==SDL_CONTROLLER_BUTTON_B){if(screen==Browser&&path!=root){path=path.substr(0,path.rfind('/'));try{refresh();}catch(const std::exception&e){v.status=e.what();screen=Roots;}}else if(screen==Browser)screen=Roots;else if(screen==Main){PS4_Pad_Close();return false;}else screen=Main;v.selected=0;}
   if(button==SDL_CONTROLLER_BUTTON_A)try{
    int selected=v.selected;
    if(screen==Complete){if(selected==0){PS4_Pad_Close();return true;}}
-   else if(screen==Main){if(selected==0)language=(language+1)%4;else if(selected==1){screen=Confirm;v.selected=0;}else if(selected==2||selected==3){zip=selected==3;screen=Roots;v.selected=0;v.status="Choose an installed copy. Executables and saves are excluded.";}else{PS4_Pad_Close();return false;}}
+   else if(screen==Main){if(selected==0)language=(language+1)%5;else if(selected==1&&language==4){v.status="Russian requires your own game folder or ZIP.";}else if(selected==1){screen=Confirm;v.selected=0;}else if(selected==2||selected==3){zip=selected==3;screen=Roots;v.selected=0;v.status="Choose an installed copy. Executables and saves are excluded.";}else{PS4_Pad_Close();return false;}}
    else if(screen==Confirm){if(selected==0)job("",true,language!=0);else if(language==0&&selected==1)job("",true,true);else{screen=Main;v.selected=0;v.status="Download cancelled";}}
    else if(screen==Roots){if(selected<int(roots.size())){root=path=roots[selected].second;refresh();screen=Browser;}}
    else if(screen==Browser){int parent=zip?0:1;if(!zip&&selected==0)job(path,false);else if(selected==parent){if(path==root){screen=Roots;v.selected=0;}else{path=path.substr(0,path.rfind('/'));refresh();}}else{auto e=entries.at(selected-parent-1);auto choice=path+"/"+e.name;if(e.directory){path=choice;refresh();}else job(choice,false);}}

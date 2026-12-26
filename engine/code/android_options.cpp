@@ -1,4 +1,10 @@
+#include <fstream>
 #include "always.h"
+#include "german_display.h"
+#include "route_toolbar.h"
+#include "android_options.h"
+#include "android_objectives.h"
+#include "tactical_controls.h"
 #include "port_branding.h"
 #ifdef OPENTS_PS4
 #include "../../src/logging.h"
@@ -16,7 +22,9 @@
 #include "portmaster_presentation.h"
 #include "video.h"
 #endif
+#include "_rules.h"
 #include "rules.h"
+#include "mapgen.h"
 #include "chat.h"
 #include "android_relay_socket.h"
 #include "mainloop.h"
@@ -83,6 +91,7 @@ using NetworkRandomDevice=std::random_device;
 #include "scheme.h"
 #include "techno.h"
 #include "theme.h"
+#include "utf8.h"
 #include "audio/audioengine.h"
 #include <algorithm>
 #include <filesystem>
@@ -97,7 +106,544 @@ using NetworkRandomDevice=std::random_device;
 #include "user_tools.h"
 #endif
 
+extern char const * Android_Fetch_String(int id);
+extern char const * Android_Menu_String(char const * text);
+extern bool Android_German_Game(void);
+extern bool Android_Spanish_Game(void);
+extern bool Android_French_Game(void);
+
+static char const * Data_Basename(char const * path)
+{
+	char const * basename = path;
+	for (char const * character = path; *character; ++character) {
+		if (*character == '/' || *character == '\\') basename = character + 1;
+	}
+	return basename;
+}
+
+char const * Android_Mission_Text_Section(CCINIClass const & ini, char const * scenario)
+{
+	if (!Android_Russian_Game() || ini.Is_Present(scenario)) return scenario;
+	char const * basename = Data_Basename(scenario);
+	return *basename && ini.Is_Present(basename) ? basename : scenario;
+}
+
 namespace {
+
+struct MenuTranslation {
+    char const * en;
+    char const * de;
+    char const * es;
+    char const * fr;
+    char const * caption() const {
+        if (Android_Spanish_Game()) return es;
+        if (Android_French_Game()) return fr;
+        return Android_German_Game() ? de : en;
+    }
+};
+
+bool Has_Menu_Translations()
+{
+    return Android_German_Game() || Android_Spanish_Game() || Android_French_Game();
+}
+
+std::string Localized_Menu_Value(std::string value)
+{
+    static constexpr MenuTranslation values[] = {
+        {"Largest", "Sehr groß", "Máximo", "Maximal"},
+        {"Compact", "Kompakt", "Compacto", "Compact"},
+        {"Comfortable", "Mittel", "Cómodo", "Confort"},
+        {"Wide", "Breit", "Amplio", "Large"},
+        {"Hidden", "Ausgeblendet", "Oculto", "Masqué"},
+        {"Bottom", "Unten", "Abajo", "En bas"},
+        {"Top", "Oben", "Arriba", "En haut"},
+        {"Split", "Geteilt", "Dividido", "Séparé"},
+        {"On", "An", "Sí", "Oui"},
+        {"Off", "Aus", "No", "Non"},
+        {"Easy", "Leicht", "Fácil", "Facile"},
+        {"Hard", "Schwer", "Difícil", "Difficile"},
+        {"Random Map", "Zufallskarte", "Mapa aleatorio", "Carte aléatoire"},
+        {"Temperate", "Gemäßigt", "Templado", "Tempéré"},
+        {"Desert", "Wüste", "Desierto", "Désert"},
+        {"Mutated", "Mutiert", "Mutado", "Muté"},
+        {"Morning", "Morgen", "Mañana", "Matin"},
+        {"Afternoon", "Nachmittag", "Tarde", "Après-midi"},
+        {"Dusk", "Dämmerung", "Anochecer", "Crépuscule"},
+        {"Night", "Nacht", "Noche", "Nuit"},
+        {"Small", "Klein", "Pequeño", "Petit"},
+        {"Medium", "Mittel", "Mediano", "Moyen"},
+        {"Large", "Groß", "Grande", "Grand"},
+        {"Very Large", "Sehr groß", "Muy grande", "Très grand"},
+        {"Red", "Rot", "Rojo", "Rouge"},
+        {"Blue", "Blau", "Azul", "Bleu"},
+        {"Green", "Grün", "Verde", "Vert"},
+        {"Purple", "Lila", "Morado", "Violet"},
+        {"Pink", "Rosa", "Rosa", "Rose"},
+        {"Gold", "Gold", "Dorado", "Or"},
+        {"Orange", "Orange", "Naranja", "Orange"},
+        {"Cyan", "Cyan", "Cian", "Cyan"},
+        {"Taiga", "Taiga", "Taiga", "Taïga"},
+        {"Tundra", "Tundra", "Tundra", "Toundra"}
+    };
+    for (auto const & item : values) if (value == item.en) { value = item.caption(); break; }
+    return value;
+}
+
+// Keep translated labels separate from stored names, map identifiers and option values.
+std::string Lobby_Text(std::string const & text)
+{
+    if (!Has_Menu_Translations()) return text;
+    static constexpr MenuTranslation entries[] = {
+        {"Game Language","Spielsprache","Idioma del juego","Langue du jeu"},
+        {"Download Game Data","Spieldaten laden","Descargar datos","Télécharger le jeu"},
+        {"Setup Progress","Installation","Instalación","Installation"},
+        {"Import Folder / ZIP","Ordner / ZIP","Carpeta / ZIP","Dossier / ZIP"},
+        {"More Features","Weitere Optionen","Más opciones","Autres options"},
+        {"Updates","Updates","Actualizaciones","Mises à jour"},
+        {"About / Support","Info / Hilfe","Info / Ayuda","Infos / Aide"},
+        {"German","Deutsch","Deutsch","Deutsch"},
+        {"French","Français","Français","Français"},
+        {"Spanish","Español","Español","Español"},
+        {"Matching language game files must be installed.","Passende Sprachdateien erforderlich.","Instala los archivos del idioma elegido.","Installez les fichiers de la langue choisie."},
+        {"Download verified game files (up to about 2 GB).","Geprüfte Spieldaten laden (ca. 2 GB).","Descarga verificada (unos 2 GB).","Fichiers vérifiés (environ 2 Go)."},
+        {"This installs game data and needs several GB free.","Mehrere GB freier Speicher nötig.","Se necesitan varios GB libres.","Plusieurs Go libres sont nécessaires."},
+        {"Back", "Zurück", "Volver", "Retour"},
+        {"Confirm", "Bestätigen", "Confirmar", "Confirmer"},
+        {"Clear", "Leeren", "Borrar", "Effacer"},
+        {"Name Your Save", "Spielstand benennen", "Nombre de partida", "Nom de la sauvegarde"},
+        {"Restate Briefing", "Auftrag anzeigen", "Ver instrucciones", "Revoir les objectifs"},
+        {"LAN match", "LAN-Spiel", "Partida LAN", "Partie en réseau"},
+        {"Previous", "Zurück", "Anterior", "Précédent"},
+        {"Next", "Weiter", "Siguiente", "Suivant"},
+        {"Paste the code copied by the host.", "Code des Hosts einfügen.", "Pega el código del anfitrión.", "Collez le code de l'hôte."},
+        {"Report Chat", "Chat melden", "Denunciar chat", "Signaler le chat"},
+        {"Report one message with the last 10 for context.", "Meldung mit den letzten 10 Nachrichten.", "Se adjuntan los últimos 10 mensajes.", "Les 10 derniers messages seront joints."},
+        {"Review Chat Report", "Meldung prüfen", "Revisar denuncia", "Vérifier le signalement"},
+        {"Open Email Draft", "E-Mail öffnen", "Abrir correo", "Ouvrir le mail"},
+        {"Lobby chat is muted.", "Lobby-Chat stumm.", "Chat de sala silenciado.", "Chat du salon désactivé."},
+        {"No messages yet.", "Noch keine Nachrichten.", "No hay mensajes.", "Aucun message."},
+        {"Lobby Chat", "Lobby-Chat", "Chat de sala", "Chat du salon"},
+        {"Write", "Schreiben", "Escribir", "Écrire"},
+        {"Unmute", "Ton an", "Activar", "Activer"},
+        {"Mute", "Stumm", "Silenciar", "Couper"},
+        {"Report", "Melden", "Denunciar", "Signaler"},
+        {"Message everyone in the lobby", "An alle in der Lobby", "Mensaje a toda la sala", "Message à tout le salon"},
+        {"Message everyone in the match", "An alle im Spiel", "Mensaje a todos en la partida", "Message à tous les joueurs"},
+        {"Match Chat", "Spielchat", "Chat de partida", "Chat de partie"},
+        {"Write Message", "Nachricht schreiben", "Escribir mensaje", "Écrire un message"},
+        {"Unmute Chat", "Chat aktivieren", "Activar chat", "Activer le chat"},
+        {"Mute Chat", "Chat stummschalten", "Silenciar chat", "Couper le chat"},
+        {"Public Rooms", "Offene Räume", "Salas públicas", "Salons publics"},
+        {"Loading public rooms...", "Suche offene Räume...", "Buscando salas públicas...", "Recherche de salons publics..."},
+        {"Refresh", "Neu laden", "Actualizar", "Actualiser"},
+        {"Enter Room Code", "Code eingeben", "Introducir código", "Entrer le code"},
+        {"No compatible rooms with open seats.", "Kein passender Raum mit freiem Platz.", "No hay salas compatibles con plazas.", "Aucun salon compatible avec place libre."},
+        {"Select a room to join.", "Raum zum Beitreten wählen.", "Elige una sala para unirte.", "Choisissez un salon à rejoindre."},
+        {"Enter public room code", "Raumcode eingeben", "Introduce el código de sala", "Entrez le code du salon"},
+        {"Room Code", "Raumcode", "Código de sala", "Code du salon"},
+        {"Paste the 32-character code copied by the host.", "32 Zeichen langen Host-Code einfügen.", "Pega el código de 32 caracteres del host.", "Collez le code de 32 caractères de l'hôte."},
+        {"Spectator", "Zuschauer", "Espectador", "Spectateur"},
+        {"None", "Ohne", "Ninguno", "Aucune"},
+        {"Public Profile", "Öffentliches Profil", "Perfil público", "Profil public"},
+        {"Please wait", "Bitte warten", "Espera", "Patientez"},
+        {"Contacting the profile service...", "Verbinde mit Profildienst...", "Conectando al servicio de perfiles...", "Connexion au service de profils..."},
+        {"Create Profile", "Profil erstellen", "Crear perfil", "Créer un profil"},
+        {"Edit Name", "Name ändern", "Editar nombre", "Modifier le nom"},
+        {"Delete", "Löschen", "Borrar", "Effacer"},
+        {"Space", "Leertaste", "Espacio", "Espace"},
+        {"Save", "Speichern", "Guardar", "Sauver"},
+        {"Profile Name", "Profilname", "Nombre del perfil", "Nom du profil"},
+        {"Choose a public display name", "Öffentlichen Namen wählen", "Elige un nombre público", "Choisissez un nom public"},
+        {"Player Stats", "Spielerstatistik", "Estadísticas", "Statistiques"},
+        {"Short Game", "Kurzes Spiel", "Partida corta", "Partie courte"},
+        {"Crates", "Kisten", "Cajas", "Caisses"},
+        {"Fog of War", "Kriegsnebel", "Niebla de guerra", "Brouillard"},
+        {"Breakable Bridges", "Brücken zerstörbar", "Puentes frágiles", "Ponts fragiles"},
+        {"MCV Redeploy", "MBF mobil", "Reubicar VCM", "Redéployer VCM"},
+        {"Multi Engineer", "Mehrere Ing.", "Varios ingenieros", "Ing. multiples"},
+        {"Build off Allies", "Bei Verb. bauen", "Construir junto a aliados", "Bâtir chez alliés"},
+        {"In-match Alliances", "Allianzen im Spiel", "Alianzas en juego", "Alliances en jeu"},
+        {"Harvester Immunity", "Sammlerschutz", "Cosech. inmunes", "Collect. protégés"},
+        {"Starting Bases", "Startbasen", "Bases iniciales", "Bases de départ"},
+        {"No Engineer Attacks", "Kein Ing.-Angriff", "Sin ataque de ing.", "Pas d'attaque ing."},
+        {"No Harv. Scouting", "Kein Sammler-Scout", "Sin explorar cosech.", "Pas d'écl. collect."},
+        {"No Harv. Bombing", "Sammler nicht bomb.", "Sin bomb. cosech.", "Pas de bomb. coll."},
+        {"No Superweapons", "Keine Superwaffen", "Sin superarmas", "Sans superarmes"},
+        {"1 Factory per Type", "1 Fabrik je Typ", "1 fábrica por tipo", "1 usine par type"},
+        {"Remake on Desync", "Neu bei Desync", "Repetir si desinc.", "Rejouer si désync."},
+        {"Quit = Forfeit", "Ende = Aufgabe", "Salir = rendirse", "Quitter = forfait"},
+        {"Swap Starts", "Start tauschen", "Cambiar inicio", "Échanger départs"},
+        {"No Coaching", "Keine Tipps", "Sin consejos", "Sans conseils"},
+        {"No Build Past Mid", "Bau bis Mitte", "Hasta el centro", "Bâtir sur sa moitié"},
+        {"No Rush", "Waffenruhe", "Tregua", "Trêve"},
+        {"Starting Credits", "Startkapital", "Créditos iniciales", "Crédits initiaux"},
+        {"Starting Units", "Starteinheiten", "Unidades iniciales", "Unités initiales"},
+        {"Starting Speed", "Starttempo", "Velocidad inicial", "Vitesse initiale"},
+        {"Tech Level", "Techstufe", "Nivel técnico", "Niveau tech."},
+        {"Game Settings", "Spieloptionen", "Ajustes", "Paramètres"},
+        {"House Rules", "Hausregeln", "Reglas propias", "Règles maison"},
+        {"Reset Defaults", "Standard", "Restablecer", "Par défaut"},
+        {"Game Rules", "Regeln", "Reglas", "Règles"},
+        {"Players enforce these agreements.", "Spieler achten selbst auf diese Regeln.", "Los jugadores aplican estas reglas.", "Les joueurs font respecter ces règles."},
+        {"Tap Ready to accept both sets of rules.", "Bereit bestätigt beide Regelwerke.", "Listo acepta ambos grupos de reglas.", "Prêt valide les deux jeux de règles."},
+        {"Changes clear everyone's Ready status.", "Änderungen lösen Bereit-Status aller.", "Los cambios anulan todos los Listo.", "Tout changement annule les validations."},
+        {"Review the rules before tapping Ready.", "Vor Bereit bitte Regeln prüfen.", "Revisa las reglas antes de pulsar Listo.", "Vérifiez les règles avant de valider."},
+        {"Starting units exclude the MCV.", "Starteinheiten ohne MBF.", "El VCM no cuenta como unidad inicial.", "Le VCM est exclu des unités initiales."},
+        {"Local Wi-Fi", "Lokales WLAN", "Wi-Fi local", "Wi-Fi local"},
+        {"No installed multiplayer maps or sides.", "Keine Karten oder Parteien installiert.", "Faltan mapas o facciones multijugador.", "Cartes ou factions multijoueur absentes."},
+        {"Host Lobby", "Lobby erstellen", "Crear sala", "Créer un salon"},
+        {"Join by IP", "Über IP beitreten", "Unirse por IP", "Rejoindre par IP"},
+        {"Find LAN Hosts", "LAN-Spiele suchen", "Buscar partidas LAN", "Chercher des parties LAN"},
+        {"Browse Public Rooms", "Offene Räume suchen", "Buscar salas públicas", "Voir les salons publics"},
+        {"My Profile", "Mein Profil", "Mi perfil", "Mon profil"},
+        {"Connection Help", "Netzhilfe", "Ayuda de red", "Aide réseau"},
+        {"Internet Multiplayer", "Internetspiel", "Multijugador en línea", "Multijoueur en ligne"},
+        {"Public rooms use the relay. No port forwarding needed.", "Offene Räume nutzen ein Relay ohne Portfreigabe.", "Salas públicas con relé, sin abrir puertos.", "Relais public sans redirection de port."},
+        {"Join by IP requires direct network access.", "IP-Beitritt braucht direkten Zugang.", "Por IP se necesita acceso directo.", "Par IP, un accès direct est requis."},
+        {"Use matching builds and game data.", "Gleiche Version und Spieldaten nutzen.", "Usa la misma versión y datos de juego.", "Même version et mêmes données requises."},
+        {"LAN Match", "LAN-Spiel", "Partida LAN", "Partie LAN"},
+        {"Everyone needs this build and the same Wi-Fi.", "Gleiche Version und gleiches WLAN nötig.", "Misma versión y red Wi-Fi para todos.", "Même version et même Wi-Fi requis."},
+        {"Up to eight players, depending on the map.", "Je nach Karte bis zu acht Spieler.", "Hasta ocho jugadores según el mapa.", "Jusqu'à huit joueurs selon la carte."},
+        {"Could not open help.", "Hilfe nicht verfügbar.", "No se pudo abrir la ayuda.", "Aide indisponible."},
+        {"Lobby Visibility", "Sichtbarkeit", "Visibilidad de sala", "Visibilité du salon"},
+        {"Public", "Öffentlich", "Pública", "Public"},
+        {"Private", "Privat", "Privada", "Privé"},
+        {"Public rooms show the lobby name, map and player count.", "Öffentlich sichtbar: Name, Karte, Anzahl.", "Se verán nombre, mapa y nº de jugadores.", "Nom, carte et nombre de joueurs visibles."},
+        {"Connecting to game relay...", "Verbinde mit Relay...", "Conectando al relé...", "Connexion au relais..."},
+        {"Could not open the game relay.", "Relay nicht erreichbar.", "Relé no disponible.", "Relais indisponible."},
+        {"This room returned an invalid address.", "Ungültige Raumadresse.", "Dirección de sala no válida.", "Adresse du salon invalide."},
+        {"Connect", "Verbinden", "Conectar", "Connexion"},
+        {"Host IPv4 address", "IPv4-Adresse des Hosts", "IPv4 del anfitrión", "IPv4 de l'hôte"},
+        {"Enter the host's public IPv4 address", "Öffentliche Host-IPv4 eingeben", "Introduce la IPv4 pública del anfitrión", "Entrez l'IPv4 publique de l'hôte"},
+        {"Invalid address", "Ungültige Adresse", "Dirección no válida", "Adresse invalide"},
+        {"Enter four numbers from 0 to 255, separated by dots.", "Vier Zahlen (0-255) mit Punkten trennen.", "Cuatro números (0-255) con puntos.", "Quatre nombres (0-255) avec des points."},
+        {"Guest", "Gast", "Invitado", "Invité"},
+        {"Public room listed.", "Raum veröffentlicht.", "Sala publicada.", "Salon publié."},
+        {"LAN launch failed", "LAN-Start fehlgeschlagen", "Error al iniciar partida LAN", "Échec du lancement LAN"},
+        {"Could not prepare the selected match.", "Spielvorbereitung fehlgeschlagen.", "No se pudo preparar la partida.", "Préparation de la partie impossible."},
+        {"Spectators have no starting position.", "Zuschauer haben keinen Startplatz.", "Los espectadores no tienen posición.", "Les spectateurs n'ont pas de position."},
+        {"Choose a free position or leave it on Auto.", "Freien Platz wählen oder Auto lassen.", "Elige una posición libre o deja Auto.", "Choisissez une place libre ou Auto."},
+        {"Auto (Selected)", "Auto (gewählt)", "Auto (elegido)", "Auto (choisi)"},
+        {"Choose a saved profile or play as a guest.", "Profil wählen oder als Gast spielen.", "Elige un perfil o juega como invitado.", "Choisissez un profil ou jouez en invité."},
+        {"Cannot open gameplay port. Back and retry.", "Spielport blockiert. Erneut versuchen.", "Puerto bloqueado. Vuelve a intentarlo.", "Port bloqué. Revenez et réessayez."},
+        {"Checking gameplay connection...", "Prüfe Verbindung...", "Comprobando conexión...", "Vérification de la connexion..."},
+        {"Check map files, sides and starting positions.", "Karte, Parteien und Startplätze prüfen.", "Revisa mapa, facciones y posiciones.", "Vérifiez carte, factions et positions."},
+        {"Game data differs. Use the same map and rules.", "Andere Daten. Karte und Regeln prüfen.", "Datos distintos. Revisa mapa y reglas.", "Données différentes. Vérifiez les règles."},
+        {"Waiting for players to check their game data.", "Warte auf Datenprüfung der Spieler.", "Esperando verificación de los jugadores.", "Attente de la vérification des données."},
+        {"Two players chose the same colour. Pick another.", "Farbe belegt. Andere wählen.", "Color repetido. Elige otro.", "Couleur prise. Choisissez-en une autre."},
+        {"Choose a larger map or change who spectates.", "Größere Karte oder mehr Zuschauer nötig.", "Elige otro mapa o más espectadores.", "Carte trop petite. Ajoutez des spectateurs."},
+        {"Two players picked the same start. Pick another.", "Startplatz belegt. Anderen wählen.", "Posición ocupada. Elige otra.", "Position prise. Choisissez-en une autre."},
+        {"Starting match - waiting for peer...", "Spielstart - warte auf Mitspieler...", "Inicio - esperando al otro jugador...", "Début - attente des joueurs..."},
+        {"Everyone is ready. Host can start.", "Alle bereit. Host kann starten.", "Todos listos. El anfitrión puede iniciar.", "Tous prêts. L'hôte peut lancer."},
+        {"Tap Ready when your setup is confirmed.", "Nach der Prüfung Bereit drücken.", "Pulsa Listo tras la comprobación.", "Après vérification, appuyez sur Prêt."},
+        {"Waiting for lobby confirmation.", "Warte auf Lobby-Bestätigung.", "Esperando confirmación de sala.", "Attente de confirmation du salon."},
+        {"Copy Code", "Code", "Copiar", "Copier"},
+        {"Host IP", "Host-IP", "IP host", "IP hôte"},
+        {"Chat (New)", "Chat neu", "Chat +", "Chat +"},
+        {"Map Preview", "Vorschau", "Vista previa", "Aperçu"},
+        {"Connecting", "Verbinde", "Conectando", "Connexion"},
+        {"Profile", "Profil", "Perfil", "Profil"},
+        {"Side: Shared Nod", "Fraktion: Nod (koop.)", "Bando: Nod coop.", "Camp: Nod coop."},
+        {"Side: Shared GDI", "Fraktion: GDI (koop.)", "Bando: GDI coop.", "Camp: GDI coop."},
+        {"Side", "Fraktion", "Bando", "Camp"},
+        {"Team", "Team", "Equipo", "Équipe"},
+        {"Colour", "Farbe", "Color", "Couleur"},
+        {"Map", "Karte", "Mapa", "Carte"},
+        {"Multiplayer Modes", "Spielmodi", "Modos de juego", "Modes de jeu"},
+        {"Not Ready", "Nicht bereit", "No listo", "Pas prêt"},
+        {"Ready", "Bereit", "Listo", "Prêt"},
+        {"Start Game", "Spiel starten", "Iniciar partida", "Lancer"},
+        {"Starting Positions", "Startplätze", "Posiciones iniciales", "Positions de départ"},
+        {"Choose Profile", "Profil wählen", "Elegir perfil", "Choisir un profil"},
+        {"Internet Lobby", "Internet-Lobby", "Sala en línea", "Salon en ligne"},
+        {"Room code copied.", "Raumcode kopiert.", "Código copiado.", "Code copié."},
+        {"Could not open address details.", "Adressdetails nicht verfügbar.", "Dirección no disponible.", "Adresse indisponible."},
+        {"Classic VS", "Klassisch VS", "VS clásico", "VS classique"},
+        {"Current mode: Co-Commander", "Modus: Co-Commander", "Modo: Co-Commander", "Mode: Co-Commander"},
+        {"Current mode: Classic VS", "Modus: Klassisch VS", "Modo: VS clásico", "Mode: VS classique"},
+        {"Co-Commander: campaign missions for 2-4 players.", "Co-Commander: Kampagne für 2-4 Spieler.", "Co-Commander: campaña de 2 a 4 jugadores.", "Co-Commander: campagne à 2-4 joueurs."},
+        {"The host chooses the mode.", "Der Host wählt den Modus.", "El anfitrión elige el modo.", "L'hôte choisit le mode."},
+        {"Co-Commander supports up to four players without spectators.", "Max. 4 Spieler, keine Zuschauer.", "Máx. 4 jugadores, sin espectadores.", "4 joueurs max., sans spectateurs."},
+        {"Select Campaign", "Kampagne wählen", "Elegir campaña", "Choisir la campagne"},
+        {"Select Multiplayer Map", "Mehrspielerkarte wählen", "Elegir mapa multijugador", "Choisir la carte multijoueur"},
+        {"Mission accomplished", "Mission erfüllt", "Misión cumplida", "Mission accomplie"},
+        {"Mission failed", "Mission gescheitert", "Misión fallida", "Échec de la mission"},
+        {"Continue", "Weiter", "Continuar", "Continuer"},
+        {"Choose the next mission", "Nächste Mission wählen", "Elegir la siguiente misión", "Choisir la mission suivante"},
+        {"Next campaign mission", "Nächste Mission", "Siguiente misión", "Mission suivante"},
+        {"Return to menu", "Zum Menü", "Volver al menú", "Retour au menu"},
+        {"Waiting for all commanders to continue.", "Warte auf alle Kommandeure.", "Esperando a los comandantes.", "Attente des commandants."},
+        {"LAN transport is unavailable.", "LAN nicht verfügbar.", "LAN no disponible.", "LAN indisponible."},
+        {"Cannot open LAN socket.", "LAN-Socket nicht verfügbar.", "No se pudo abrir el socket LAN.", "Socket LAN indisponible."},
+        {"Waiting for a player...", "Warte auf Spieler...", "Esperando jugador...", "Attente d'un joueur..."},
+        {"Searching local Wi-Fi...", "Suche im WLAN...", "Buscando en Wi-Fi...", "Recherche en Wi-Fi..."},
+        {"Enter the host IPv4 address.", "Host-IPv4 eingeben.", "Introduce la IPv4 del anfitrión.", "Entrez l'IPv4 de l'hôte."},
+        {"Lobby open", "Lobby offen", "Sala abierta", "Salon ouvert"},
+        {"A player disconnected.", "Spieler getrennt.", "Un jugador se desconectó.", "Un joueur s'est déconnecté."},
+        {"Player disconnected. Waiting...", "Spieler getrennt. Warte...", "Jugador desconectado. Esperando...", "Joueur déconnecté. Attente..."},
+        {"Connection timed out. Searching...", "Zeit abgelaufen. Suche...", "Tiempo agotado. Buscando...", "Délai dépassé. Recherche..."},
+        {"Timed out. Back and check IP / port forwarding.", "Zeit abgelaufen. IP und Ports prüfen.", "Tiempo agotado. Revisa IP y puertos.", "Délai dépassé. Vérifiez IP et ports."},
+        {"Start ", "Start ", "Inicio ", "Départ "},
+        {" (You)", " (Du)", " (Tú)", " (Vous)"},
+        {" (Team ", " (Team ", " (Equipo ", " (Équipe "},
+        {" (Taken)", " (Belegt)", " (Ocupado)", " (Pris)"},
+        {" playing, ", " Spieler, ", " jugando, ", " joueurs, "},
+        {" watching", " Zuschauer", " mirando", " spectateurs"},
+        {"Waiting for ", "Nicht bereit: ", "Falta confirmar: ", "En attente de "},
+        {" to ready up.", ".", ".", "."},
+        {"Up to ", "Bis zu ", "Hasta ", "Jusqu'à "},
+        {" players on this map.", " Spieler auf dieser Karte.", " jugadores en este mapa.", " joueurs sur cette carte."},
+        {" (Watch)", " (Zusch.)", " (Obs.)", " (Obs.)"},
+        {"Join ", "Beitreten ", "Unirse ", "Rejoindre "},
+        {"Page ", "Seite ", "Página ", "Page "},
+        {" of ", " von ", " de ", " sur "},
+        {"Credits remaining  ", "Restkapital  ", "Créditos restantes  ", "Crédits restants  "},
+        {"Allied losses  ", "Verbündet  ", "Bajas aliadas  ", "Pertes alliées  "},
+        {"Enemy losses  ", "Feind  ", "Bajas enemigas  ", "Pertes ennemies  "},
+        {" units, ", " Einh., ", " uds., ", " unités, "},
+        {" structures", " Gebäude", " estructuras", " bâtiments"},
+        {"Mission time  ", "Spielzeit  ", "Duración  ", "Durée  "},
+        {"Connecting to ", "Verbinde mit ", "Conectando a ", "Connexion à "},
+        {"Connected", "Verbunden", "Conectado", "Connecté"},
+    };
+    for (auto const & entry : entries) if (text == entry.en) return entry.caption();
+    if (text.rfind("Connecting to ", 0) == 0) return Lobby_Text("Connecting to ") + text.substr(14);
+    auto const split = text.find(": ");
+    if (split == std::string::npos) return text;
+    auto const key = text.substr(0, split);
+    for (auto const & entry : entries) {
+        if (key != entry.en) continue;
+        auto value = text.substr(split + 2);
+        if (key == "Team" && (value == "None" || value == "Spectator")) value = Lobby_Text(value);
+        else if (key == "Colour" || value == "On" || value == "Off") {
+            if (key != "Profile" && key != "Map") value = Localized_Menu_Value(value);
+        }
+        return std::string(entry.caption()) + ": " + value;
+    }
+    return text;
+}
+
+std::string Localized_Menu_Label(std::string const & text)
+{
+    static constexpr MenuTranslation labels[] = {
+        {"About OpenTS-A", "Über OpenTS-A", "Acerca de OpenTS-A", "À propos d'OpenTS-A"},
+        {"Support Development", "Entwicklung unterstützen", "Apoyar el desarrollo", "Soutenir le développement"},
+        {"Support OpenTS-A", "OpenTS-A unterstützen", "Apoyar OpenTS-A", "Soutenir OpenTS-A"},
+        {"OpenTS Project", "OpenTS-Projekt", "Proyecto OpenTS", "Projet OpenTS"},
+        {"Android port by GEARS0FUMP45.", "Android-Portierung von GEARS0FUMP45.", "Versión Android de GEARS0FUMP45.", "Portage Android par GEARS0FUMP45."},
+        {"Based on OpenTS by the OpenTS developers.", "Basiert auf OpenTS vom OpenTS-Team.", "Basado en OpenTS, del equipo de OpenTS.", "Basé sur OpenTS, par l'équipe OpenTS."},
+        {"Tiberian Sun was created by Westwood Studios", "Tiberian Sun stammt von Westwood Studios", "Westwood Studios creó Tiberian Sun", "Westwood Studios a créé Tiberian Sun"},
+        {"and published by Electronic Arts.", "und erschien bei Electronic Arts.", "y Electronic Arts lo publicó.", "et Electronic Arts l'a publié."},
+        {"Unofficial; not affiliated with Electronic Arts.", "Inoffiziell und unabhängig von Electronic Arts.", "No oficial. Sin relación con Electronic Arts.", "Non officiel, sans lien avec Electronic Arts."},
+        {"Support development by GEARS0FUMP45.", "Unterstütze die Arbeit von GEARS0FUMP45.", "Apoya el trabajo de GEARS0FUMP45.", "Soutenez le travail de GEARS0FUMP45."},
+        {"Donations are optional. All features stay free.", "Spenden sind freiwillig. Alles bleibt kostenlos.", "Donar es opcional. Todo sigue siendo gratis.", "Dons facultatifs. Tout reste gratuit."},
+        {"Support does not purchase game files or content.", "Spenden kaufen keine Spielinhalte.", "Los donativos no compran contenido.", "Les dons n'achètent aucun contenu."},
+        {"Links open in your browser.", "Links öffnen sich im Browser.", "Los enlaces se abren en el navegador.", "Les liens s'ouvrent dans le navigateur."},
+        {"Touch Controls", "Touchsteuerung", "Controles táctiles", "Commandes tactiles"},
+        {"Display", "Anzeige", "Pantalla", "Affichage"},
+        {"Check for updates", "Updates suchen", "Buscar actualizaciones", "Vérifier les mises à jour"},
+        {"Tactical Buttons / Help", "Taktikschaltflächen / Hilfe", "Botones tácticos / Ayuda", "Boutons tactiques / Aide"},
+        {"Tactical Controls", "Taktiksteuerung", "Controles tácticos", "Commandes tactiques"},
+        {"Tactical Buttons", "Taktikschaltflächen", "Botones tácticos", "Boutons tactiques"},
+        {"Controls Guide", "Steuerungshilfe", "Guía de controles", "Guide des commandes"},
+        {"Control Schemes", "Steuerungsarten", "Tipos de control", "Modes de commande"},
+        {"Modern Touch", "Moderne Touchsteuerung", "Táctil moderno", "Tactile moderne"},
+        {"Modern Touch (active)", "Moderne Touchsteuerung (aktiv)", "Táctil moderno (activo)", "Tactile moderne (actif)"},
+        {"Original Touch (disabled)", "Originalsteuerung (deaktiviert)", "Táctil original (desactivado)", "Tactile initial (désactivé)"},
+        {"Classic Cursor - coming later", "Klassischer Mauszeiger (geplant)", "Cursor clásico (próximamente)", "Curseur classique (à venir)"},
+        {"Advanced Touch - coming later", "Erweiterte Touchsteuerung (geplant)", "Táctil avanzado (próximamente)", "Tactile avancé (à venir)"},
+        {"Modern Touch is the only enabled scheme.", "Nur die moderne Touchsteuerung ist aktiv.", "Solo está activo el modo táctil moderno.", "Seul le mode tactile moderne est actif."},
+        {"Mouse + Keyboard", "Maus und Tastatur", "Ratón y teclado", "Souris et clavier"},
+        {"Shortcuts and Placement", "Schnelltasten und Platzierung", "Atajos y colocación", "Raccourcis et placement"},
+        {"Choose a control scheme to see how it works.", "Steuerungsart für die Anleitung wählen.", "Elige un control para ver cómo funciona.", "Choisissez un mode pour voir son guide."},
+        {"Customize Shortcuts", "Tasten anpassen", "Personalizar atajos", "Modifier les raccourcis"},
+        {"Controller + Touch", "Controller und Touch", "Mando y táctil", "Manette et tactile"},
+        {"Reset Controls", "Zurücksetzen", "Restablecer controles", "Réinitialiser"},
+        {"Scheme: Modern Touch", "Steuerung: Modern", "Control: Táctil moderno", "Mode : tactile moderne"},
+        {"Scheme: Original Touch", "Steuerung: Original", "Control: Táctil original", "Mode : tactile initial"},
+        {"Tap unit: Select", "Einheit antippen: auswählen", "Toca una unidad para seleccionarla.", "Touchez une unité pour la sélectionner."},
+        {"Tap ground: Move (after tap interval)", "Boden antippen: nach kurzer Pause bewegen", "Toca el suelo para mover tras una pausa.", "Touchez le sol : déplacement après délai."},
+        {"Tap enemy: Attack", "Gegner antippen: angreifen", "Toca un enemigo para atacar.", "Touchez un ennemi pour attaquer."},
+        {"Hold + drag: Pan camera", "Halten und ziehen: Kamera bewegen", "Mantén y arrastra para mover la cámara.", "Appui long et glisser : déplacer la vue."},
+        {"Drag, then release: Box-select units", "Ziehen und loslassen: Auswahlrahmen", "Arrastra y suelta para seleccionar.", "Glisser puis relâcher : sélection de zone."},
+        {"Double-tap unit: Select same type", "Doppeltipp: gleichen Einheitentyp wählen", "Doble toque: unidades del mismo tipo.", "Double appui : unités du même type."},
+        {"Second tap + drag: Box-select units", "Beim zweiten Tippen ziehen: Auswahlrahmen", "Arrastra al segundo toque para seleccionar.", "Glisser au 2e appui : sélection de zone."},
+        {"Second tap + drag: Pan camera", "Beim zweiten Tippen ziehen: Kamera bewegen", "Arrastra al segundo toque para mover la vista.", "Glisser au 2e appui : déplacer la vue."},
+        {"Pinch: Zoom battlefield", "Zwei Finger spreizen: Ansicht vergrößern", "Pellizca para ajustar el zoom.", "Pincez pour zoomer sur le terrain."},
+        {"Two-finger tap: Right click", "Mit zwei Fingern tippen: Rechtsklick", "Toca con dos dedos para hacer clic derecho.", "Appui à deux doigts : clic droit."},
+        {"Keep still; lift both within 0.25 sec", "Stillhalten und in 0,25 Sek. beide anheben", "Levanta ambos sin moverlos antes de 0,25 s.", "Levez les deux sans bouger sous 0,25 s."},
+        {"Right click uses first finger position", "Der erste Finger bestimmt die Position.", "El primer dedo marca la posición.", "Le premier doigt donne la position."},
+        {"Two-finger tap on production icon:", "Bausymbol mit zwei Fingern antippen:", "Dos dedos en un icono de producción:", "Deux doigts sur une icône de production :"},
+        {"Pause build; repeat to cancel", "Bau pausieren, erneut tippen zum Abbrechen", "Pausa la producción. Repite para cancelar.", "Mettre en pause, répéter pour annuler."},
+        {"Hold ground 0.5 sec, release:", "Boden 0,5 Sek. halten und loslassen:", "Pulsa el suelo 0,5 s y suelta:", "Appuyez sur le sol 0,5 s et relâchez :"},
+        {"Attack-move (without dragging)", "Angriffsmarsch (ohne Ziehen)", "Avanzar y atacar (sin arrastrar)", "Avancer et attaquer (sans glisser)"},
+        {"Groups +: open the group panel", "Grupp. + öffnet die Gruppenleiste.", "Grupos + abre el panel de grupos.", "Groupes + ouvre le volet des groupes."},
+        {"Tap group to recall; hold to assign", "Antippen zum Wählen, halten zum Zuweisen", "Toca para elegir, mantén para asignar.", "Touchez pour rappeler, tenez pour affecter."},
+        {"Base: centre the camera on your base", "Basis: Kamera auf die Basis zentrieren", "Base: centra la cámara en tu base.", "Base : centrer la vue sur votre base."},
+        {"Menu: Options, Save / Load and Resume.", "Menü: Optionen, Speichern, Laden, Fortsetzen", "Menú: opciones, guardar, cargar y continuar.", "Menu : options, sauvegarde et reprise."},
+        {"All Units", "Alle Einheiten", "Todas las unidades", "Toutes les unités"},
+        {"Scatter", "Zerstreuen", "Dispersar", "Disperser"},
+        {"Swipe up or down to scroll production", "Bauliste durch Wischen scrollen", "Desliza para recorrer la producción", "Balayez pour faire défiler la production"},
+        {"Hold an icon 0.5s and release to pause", "Symbol 0,5 s halten und loslassen: Pause", "Mantén 0,5 s y suelta para pausar", "Appuyez 0,5 s et relâchez pour suspendre"},
+        {"Hold again to cancel, tap to resume", "Erneut halten: Abbruch. Tippen: Weiter", "Mantén para cancelar, toca para reanudar", "Maintenez pour annuler, touchez pour reprendre"},
+        {"Two-finger tap also pauses or cancels", "Auch mit zwei Fingern: Pause / Abbruch", "Dos dedos también pausan o cancelan", "Deux doigts pour suspendre ou annuler"},
+        {"All Units: tap for units in view", "Alle: Antippen wählt sichtbare Einheiten", "Todas: toca para elegir las de la vista", "Toutes : touchez pour sélectionner à l'écran"},
+        {"Double-tap for units across the map", "Doppeltippen: Einheiten auf der Karte", "Toca dos veces para todo el mapa", "Touchez deux fois pour toute la carte"},
+        {"Scatter spreads out selected units", "Verteilen trennt gewählte Einheiten", "Dispersar separa las unidades elegidas", "Disperser écarte les unités choisies"},
+        {"Orders: Attack Move, Stop, Guard, Deploy, Cancel.", "Bef. öffnet die Befehlsleiste.", "Órdenes: atacar, parar, vigilar y desplegar.", "Ordres : attaque, arrêt, garde, déploiement."},
+        {"Attack: choose a destination. Cancel clears it.", "Angriff: Ziel wählen. Abbruch beendet die Wahl.", "Ataque: elige destino. Cancelar lo borra.", "Attaque : visez. Annuler efface le choix."},
+        {"Press Info, then choose a build icon or your unit.", "Info, dann Bausymbol oder Einheit wählen.", "Pulsa Info y elige un icono o una unidad.", "Info, puis icône de production ou unité."},
+        {"Two-finger tap: pause / cancel production.", "Zwei Finger: Bau anhalten oder abbrechen.", "Dos dedos: pausar o cancelar producción.", "Deux doigts : suspendre ou annuler."},
+        {"Phone Back opens Options; it does not quit.", "Zurück öffnet die Optionen.", "Atrás abre las opciones sin salir.", "Retour ouvre les options sans quitter."},
+        {"Groups: tap to recall, hold to assign.", "Gruppen: tippen zum Wählen, halten zum Zuweisen.", "Grupos: toca para elegir, mantén para asignar.", "Groupes : appui bref pour rappeler, long pour lier."},
+        {"Online matches keep their existing pause rules.", "Online gelten die üblichen Pausenregeln.", "En línea se mantienen las reglas de pausa.", "En ligne, les règles de pause restent actives."},
+        {"Split puts Orders left and Groups right.", "Geteilt: Befehle links und Gruppen rechts.", "Dividido: órdenes izquierda, grupos derecha.", "Séparé : ordres à gauche, groupes à droite."},
+        {"To move the panels, open Touch Controls", "Zum Verschieben im Spiel die Touchsteuerung", "Para mover paneles, abre Controles táctiles", "Pour déplacer les volets, ouvrez en jeu"},
+        {"during a match and choose Customize Shortcuts.", "öffnen und Tasten anpassen wählen.", "en partida y elige Personalizar atajos.", "Commandes tactiles, Modifier les raccourcis."},
+        {"Choose Move Panels, return to the battlefield,", "Leisten verschieben wählen, ins Spiel wechseln,", "Elige Mover paneles y vuelve al campo.", "Choisissez Déplacer puis revenez au jeu."},
+        {"drag each panel, then tap Done.", "Leisten ziehen und auf Fertig tippen.", "Arrastra cada panel y pulsa Listo.", "Faites glisser les volets puis validez."},
+        {"Confirm Placement: tap or drag a building", "Platzierung: Gebäude antippen oder ziehen,", "Confirmación: toca o mueve la vista previa", "Confirmation : touchez ou glissez le plan"},
+        {"preview, then tap Place to build it.", "dann zum Bauen auf Platzieren tippen.", "y pulsa Colocar para construir.", "puis touchez Placer pour construire."},
+        {"USB or Bluetooth mouse and keyboard", "Maus und Tastatur über USB oder Bluetooth", "Ratón y teclado USB o Bluetooth", "Souris et clavier USB ou Bluetooth"},
+        {"Left click: Select or give orders", "Linksklick: auswählen oder Befehl geben", "Clic izquierdo: seleccionar o dar órdenes.", "Clic gauche : sélectionner ou commander."},
+        {"Left drag: Select units in a box", "Links ziehen: Einheiten im Rahmen wählen", "Arrastra con el izquierdo para seleccionar.", "Glisser à gauche : sélection de zone."},
+        {"Right click: Cancel / deselect", "Rechtsklick: abbrechen oder abwählen", "Clic derecho: cancelar o deseleccionar.", "Clic droit : annuler ou désélectionner."},
+        {"Mouse wheel: Zoom battlefield", "Mausrad: Schlachtfeld zoomen", "Rueda: ajustar el zoom del campo.", "Molette : zoom sur le terrain."},
+        {"Move cursor to edge: Scroll, if enabled", "Zeiger am Rand: scrollen, falls aktiviert", "Cursor al borde: mover si está activado.", "Curseur au bord : défilement si activé."},
+        {"Keyboard: Standard game shortcuts", "Tastatur: übliche Spieltasten", "Teclado: atajos normales del juego.", "Clavier : raccourcis habituels du jeu."},
+        {"Shift / Ctrl / Alt combinations work", "Kombinationen mit Umschalt, Strg und Alt", "Se admiten combinaciones Mayús/Ctrl/Alt.", "Combinaisons Maj, Ctrl et Alt possibles."},
+        {"View or change bindings in Keyboard", "Belegung unter Tastatur ändern", "Consulta o cambia las teclas en Teclado.", "Modifiez les touches dans Clavier."},
+        {"Text entry uses the US keyboard layout", "Texteingabe mit US-Tastaturbelegung", "Entrada de texto con teclado de EE. UU.", "Saisie avec disposition américaine."},
+        {"Touch controls remain available", "Touchsteuerung bleibt verfügbar", "Los controles táctiles siguen activos.", "Les commandes tactiles restent actives."},
+        {"Game Rules", "Spielregeln", "Reglas de juego", "Règles du jeu"},
+        {"Start Game", "Spiel starten", "Iniciar partida", "Jouer"},
+        {"Select Map", "Karte wählen", "Elegir mapa", "Choisir la carte"},
+        {"Map Preview", "Kartenvorschau", "Vista del mapa", "Aperçu"},
+        {"Player Colour", "Spielerfarbe", "Color del jugador", "Couleur du joueur"},
+        {"Player Name", "Spielername", "Nombre del jugador", "Nom du joueur"},
+        {"Skirmish Player Name", "Spielername im Gefecht", "Nombre en escaramuza", "Nom en escarmouche"},
+        {"Skirmish Game Rules", "Gefechtsregeln", "Reglas de escaramuza", "Règles d'escarmouche"},
+        {"Random Map", "Zufallskarte", "Mapa aleatorio", "Carte aléatoire"},
+        {"Random Map Settings", "Zufallsoptionen", "Ajustes aleatorios", "Options aléatoires"},
+        {"Randomize Settings", "Neu auslosen", "Ajustes al azar", "Au hasard"},
+        {"Map Settings", "Kartenoptionen", "Ajustes del mapa", "Options de carte"},
+        {"Terrain Settings", "Geländeoptionen", "Terreno", "Terrain"},
+        {"Use Random Map", "Karte übernehmen", "Usar este mapa", "Utiliser la carte"},
+        {"Select Campaign", "Kampagne wählen", "Elegir campaña", "Choisir la campagne"},
+        {"Choose the next mission", "Nächste Mission wählen", "Elige la siguiente misión", "Choisir la mission suivante"},
+        {"No installed campaigns were found.", "Keine Kampagnen installiert.", "No hay campañas instaladas.", "Aucune campagne installée."},
+        {"No playable skirmish sides were found.", "Keine spielbaren Parteien gefunden.", "No hay facciones disponibles.", "Aucun camp jouable."},
+        {"Could not save the random map settings.", "Kartenoptionen nicht gespeichert.", "No se pudieron guardar los ajustes.", "Impossible d'enregistrer les réglages."},
+        {"Choose fewer AI players or a larger map.", "Weniger Gegner oder größere Karte wählen.", "Elige menos rivales o un mapa mayor.", "Moins d'adversaires ou une carte plus grande."},
+        {"The selected map could not be opened.", "Karte konnte nicht geladen werden.", "No se pudo abrir el mapa.", "Impossible d'ouvrir la carte."},
+        {"Type with your device keyboard.", "Mit der Gerätetastatur eingeben.", "Usa el teclado del dispositivo.", "Utilisez le clavier de votre appareil."}
+    };
+    for (auto const & label : labels) if (text == label.en) return label.caption();
+    auto const split = text.find(": ");
+    if (split == std::string::npos) return text;
+    static constexpr MenuTranslation fields[] = {
+        {"Scroll Rate", "Scrolltempo", "Desplazamiento", "Défilement"},
+        {"Visual Details", "Grafikdetails", "Detalles", "Détails"},
+        {"Sidebar Text", "Bautext", "Texto lateral", "Texte latéral"},
+        {"Target Lines", "Ziellinien", "Líneas de tiro", "Lignes de tir"},
+        {"Tooltips", "Hinweise", "Ayudas", "Infobulles"},
+        {"Scroll Coasting", "Nachlauf", "Inercia", "Inertie"},
+        {"Button size", "Tastengröße", "Tamaño", "Taille"},
+        {"Spacing", "Abstand", "Espaciado", "Espacement"},
+        {"Position", "Position", "Posición", "Position"},
+        {"Swap pan / box drag", "Kamera und Auswahl tauschen", "Alternar cámara y selección", "Inverser vue et sélection"},
+        {"Edge scrolling", "Randscrollen", "Mover en bordes", "Bords actifs"},
+        {"Camera speed", "Kameratempo", "Velocidad de cámara", "Vitesse de caméra"},
+        {"Double-tap", "Doppeltipp", "Doble toque", "Double appui"},
+        {"Tactical shortcuts", "Schnelltasten", "Atajos tácticos", "Raccourcis"},
+        {"Confirm Placement", "Bau bestätigen", "Confirmar posición", "Confirmer la pose"},
+        {"Map", "Karte", "Mapa", "Carte"},
+        {"Side", "Partei", "Bando", "Camp"},
+        {"AI Players", "KI-Spieler", "Rivales IA", "Joueurs IA"},
+        {"AI", "KI", "IA", "IA"},
+        {"Tech Level", "Tech-Stufe", "Tecnología", "Niveau tech."},
+        {"Crates", "Kisten", "Cajas", "Caisses"},
+        {"Short Game", "Kurzspiel", "Juego corto", "Jeu court"},
+        {"Fog of War", "Nebel", "Niebla", "Brouillard"},
+        {"Starting Units", "Starteinheiten", "Unid. iniciales", "Unités initiales"},
+        {"Game Speed", "Tempo", "Velocidad", "Vitesse"},
+        {"Credits", "Geld", "Créditos", "Crédits"},
+        {"Colour", "Farbe", "Color", "Couleur"},
+        {"Starting Bases", "Startbasen", "Bases iniciales", "Bases initiales"},
+        {"Destroyable Bridges", "Brückenschaden", "Dañar puentes", "Ponts fragiles"},
+        {"MCV Redeploy", "MBF mobil", "Redesplegar VCM", "Redéployer VCM"},
+        {"Multi Engineer", "Multi-Ing.", "Varios ing.", "Multi-ing."},
+        {"Biome", "Biom", "Bioma", "Biome"},
+        {"Time", "Zeit", "Hora", "Heure"},
+        {"Width", "Breite", "Ancho", "Largeur"},
+        {"Height", "Höhe", "Alto", "Hauteur"},
+        {"Seed", "Startwert", "Semilla", "Graine"},
+        {"Tiberium Wildlife", "Tib.-Fauna", "Fauna tib.", "Faune tib."},
+        {"Veinholes", "Adern", "Venas", "Veines"},
+        {"Ion Storms", "Ionenstürme", "Tormentas", "Orages ion."},
+        {"Blue Tiberium", "Blaues Tib.", "Tib. azul", "Tib. bleu"},
+        {"Time Changes", "Tag/Nacht", "Día/noche", "Jour/nuit"},
+        {"Hills", "Hügel", "Colinas", "Collines"},
+        {"Water", "Wasser", "Agua", "Eau"},
+        {"Cliffs", "Klippen", "Riscos", "Falaises"},
+        {"Accessibility", "Zugang", "Acceso", "Accès"},
+        {"Tiberium Amount", "Tib.-Menge", "Tiberio", "Tibérium"},
+        {"Tiberium Fields", "Tib.-Felder", "Campos tib.", "Champs tib."},
+        {"Cities", "Städte", "Ciudades", "Villes"},
+        {"Vegetation", "Bewuchs", "Vegetación", "Végétation"}
+    };
+    for (auto const & field : fields) {
+        if (text.compare(0, split, field.en) != 0) continue;
+        auto value = text.substr(split + 2);
+        value = Localized_Menu_Value(value);
+        return std::string(field.caption()) + ": " + value;
+    }
+    return text;
+}
+
+std::string Menu_Label(char const * text)
+{
+    if (Android_Russian_Game()) {
+        char const * russian = Android_Menu_String(text);
+        if (russian != text) return russian;
+    }
+    struct Label { char const * Text; int ID; };
+    static Label const labels[] = {
+        {"Options", TXT_TAB_BUTTON_CONTROLS}, {"Options Menu", TXT_OPTIONS_MENU},
+        {"Resume Mission", TXT_RESUME_MISSION}, {"Cancel", TXT_CANCEL},
+        {"Yes", TXT_YES}, {"No", TXT_NO}, {"OK", TXT_OK},
+        {"Easy", TXT_EASY}, {"Normal", TXT_NORMAL}, {"Hard", TXT_HARD}
+    };
+    for (auto const & label : labels)
+        if (strcmp(text, label.Text) == 0) return Android_Fetch_String(label.ID);
+    auto lobby = Lobby_Text(text);
+    if (lobby != text) return lobby;
+    auto const * label = Android_Menu_String(text);
+    return Has_Menu_Translations() ? Localized_Menu_Label(label) : std::string(label);
+}
+
+std::string Parameter_Label(char const * name, std::string const & value)
+{
+	return std::string(Android_Russian_Game() ? Menu_Label(name) : name) + ": " + value;
+}
+
+std::string Lobby_Status_Label(std::string const & status)
+{
+	if (!Android_Russian_Game()) return status;
+	constexpr std::string_view connecting = "Connecting to ";
+	constexpr std::string_view connected = "Connected: ";
+	if (status.starts_with(connecting))
+		return std::string(Menu_Label("Connecting to")) + " " + status.substr(connecting.size());
+	if (status.starts_with(connected))
+		return Parameter_Label("Connected", status.substr(connected.size()));
+	return Menu_Label(status.c_str());
+}
+
+std::string Shorten_Label(std::string const & text, size_t limit, char const * suffix = "")
+{
+	if (text.size() <= limit) return text;
+	return text.substr(0, UTF8::Boundary_Before(text.c_str(), limit - strlen(suffix))) + suffix;
+}
 
 struct Choice {
 	int ID;
@@ -190,17 +736,19 @@ public:
 		LiveMatch(liveMatch), GameSurface(LogicalSurface),
 		Background(VisibleSurface->Get_Width(), VisibleSurface->Get_Height())
 	{
+        ++touch_shortcuts::menuDepth;
+        touch_shortcuts::panel.frame(false);
         if (ScenarioActive) Map.Abort_Drag_Select();
 		Background.Blit_From(*VisibleSurface);
 		if (LiveMatch) MenuSurface = std::make_unique<DSurface>(Background.Get_Width(), Background.Get_Height());
 	}
-	~Menu() = default;
+	~Menu() { --touch_shortcuts::menuDepth; }
 	Menu(Menu const &) = delete;
 	Menu & operator=(Menu const &) = delete;
 
 	int Show(char const * title, std::vector<Choice> const & choices,
 		std::vector<std::string> const & lines = {}, bool compact = false, std::function<bool()> poll = {}, bool numeric_input = false,
-		std::function<void(int)> decorate = {})
+		std::function<void(int)> decorate = {}, bool translate_lines = true)
 	{
 		PortMasterPresentationScope presentation(PortMasterPresentationMode::MenuTop);
 		int const ox = (HiddenSurface->Get_Width() - 640) / 2;
@@ -213,19 +761,32 @@ public:
 		for (auto const & item : choices) compact_height = std::max(compact_height, item.Y + 24 + 20 - 110);
 		Draw_Menu_Panel(compact ? Rect(180 + ox, 110, 280, compact_height) : Rect(90 + ox, 28, 460, 424));
 		if (!compact) {
-			MenuButton heading(0, title, TPF_BUTTON, 110 + ox, 42, 420, 26, false, true);
+			auto headingText = Menu_Label(title);
+            MenuButton heading(0, headingText.c_str(), TPF_BUTTON, 110 + ox, 42, 420, 26, false, true);
 			heading.Draw_Me(true);
 		}
 		for (size_t i = 0; i < lines.size(); ++i) {
-			MenuButton line(0, lines[i].c_str(), TPF_BUTTON, 108 + ox, 78 + int(i) * 20, 424, 20, false, true);
+			auto detail = Has_Menu_Translations() && (!strcmp(title, "Skirmish") || !strcmp(title, "Player Name") || !strcmp(title, "New Campaign") || !strcmp(title, "About OpenTS-A")
+                || !strcmp(title, "Support OpenTS-A") || !strcmp(title, "Tactical Controls")
+                || !strcmp(title, "Controls Guide") || !strcmp(title, "Control Schemes")
+                || !strcmp(title, "Modern Touch") || !strcmp(title, "Mouse + Keyboard")
+                || !strcmp(title, "Shortcuts and Placement"))
+                ? Localized_Menu_Label(lines[i]) :
+                (!strcmp(title, "Review Chat Report") || (!strcmp(title, "Lobby Chat") && lines[i] != "No messages yet." && lines[i] != "Lobby chat is muted.")
+                    || ((!strcmp(title, "Public Profile") || !strcmp(title, "Player Stats")) && i == 0 && lines.size() > 1)
+                    ? lines[i] : Lobby_Text(lines[i]));
+			if (translate_lines && Android_Russian_Game() && strcmp(title, "Name Your Save") && strcmp(title, "Lobby Chat") && strcmp(title, "Review Chat Report")) detail = Menu_Label(detail.c_str());
+			MenuButton line(0, detail.c_str(), TPF_BUTTON, 108 + ox, 78 + int(i) * 20, 424, 20, false, true);
 			line.Draw_Me(true);
 		}
 		if (decorate) decorate(ox);
 		std::vector<std::unique_ptr<TextButtonClass>> buttons;
 		GadgetClass * list = nullptr;
-		for (Choice const & item : choices) {
-			auto button = std::make_unique<MenuButton>(item.ID, item.Text.c_str(), TPF_BUTTON,
-				item.X + ox, item.Y, item.Width, compact ? 24 : 30);
+		std::vector<std::string> captions; captions.reserve(choices.size());
+        for (Choice const & item : choices) {
+            captions.push_back(Menu_Label(item.Text.c_str()));
+			auto button = std::make_unique<MenuButton>(item.ID, captions.back().c_str(), TPF_BUTTON,
+				item.X + ox, item.Y, item.Width, (compact || (item.ID>=10 && item.ID<=20 && std::string(title)=="Controls")) ? 24 : 30);
 			if (list) button->Add(*list);
 			else list = button.get();
 			if (!item.Enabled) button->Disable();
@@ -280,9 +841,9 @@ public:
 		return Show(title, {{1, "Confirm", 150, 360, 150}, {2, "Cancel", 340, 360, 150}}, {detail}) == 1;
 	}
 
-	void Message(char const * title, char const * detail)
+	void Message(char const * title, char const * detail, bool translate_detail = true)
 	{
-		Show(title, {{1, "Back", 220, 390, 200}}, {detail});
+		Show(title, {{1, "Back", 220, 390, 200}}, {detail}, false, {}, false, {}, translate_detail);
 	}
 };
 
@@ -331,6 +892,8 @@ void Host_Address(Menu & menu, std::function<bool()> poll = {})
 	menu.Show("Host IP", {{1, "Back", 220, 390, 200}}, addresses, false, poll);
 #endif
 }
+
+#include "tactical_menu.inc"
 
 static std::string Select_Campaign_Mission(Menu & menu, char const * title,
 	std::vector<std::string> const & missions, std::string const & selected, std::function<bool()> poll)
@@ -663,7 +1226,7 @@ struct Lobby_Map_Preview {
 			&& ini.Is_Present("PreviewPack") && Picture.Read_INI(ini);
 	}
 
-	void Draw(Rect area, AndroidLanProbe const & probe)
+	void Draw(Rect area, AndroidLanProbe const * probe = nullptr)
 	{
 		LogicalSurface->Fill_Rect(area, DSurface::Build_Hicolor_Pixel(18, 30, 26));
 		if (Bounds.Width <= 0 || Bounds.Height <= 0 || Width <= 0) return;
@@ -683,9 +1246,9 @@ struct Lobby_Map_Preview {
 			LogicalSurface->Unlock();
 			picture->Unlock();
 		}
-		auto const roster = probe.Roster();
+		auto const roster = probe ? probe->Roster() : std::vector<AndroidLanProbe::Seat>{};
 		std::vector<unsigned char> colours;
-		probe.Resolve_Colours(colours);
+		if (probe) probe->Resolve_Colours(colours);
 		constexpr int rgb[][3] = {{205,156,25}, {181,37,34}, {38,87,185}, {28,126,54},
 			{180,84,27}, {4,120,135}, {133,58,155}, {169,71,115}, {57,62,55}};
 		for (size_t i = 0; i < Waypoints.size(); ++i) {
@@ -712,6 +1275,34 @@ struct Lobby_Map_Preview {
 
 void Lobby_Game_Rules(Menu & menu, AndroidLanProbe & lobby, std::function<void()> tick)
 {
+    if(lobby.Is_Co_Commanders()){
+        using Rules=AndroidLanProbe::MatchRules;
+        bool host=lobby.Is_Host();
+        while(lobby.Is_Co_Commanders() && !lobby.Starting() && (host || lobby.Connected)){
+            auto rules=lobby.Rules();
+            auto rev=lobby.Revision;
+            std::vector<Choice> buttons={{1,rules.Assigned()?"Assign responsibilities ON":"Assign responsibilities OFF",110,173,420,host}};
+            int y=212;
+            for(auto const& seat:lobby.Roster()){
+                if(seat.Slot>=4)continue;
+                buttons.push_back({10+int(seat.Slot),seat.Info.Name+" - "+Rules::Duty_Name(rules.Duty(seat.Slot)),110,y,420,host && rules.Assigned()});
+                y+=38;
+            }
+            buttons.push_back({2,"Back",220,390,200});
+            int pick=menu.Show("Co-Commander Game Rules",buttons,
+                {"Economy builds structures and harvesters.","Defence builds defences. Assault trains units.",
+                 "Unassigned duties are open to everyone.","All commanders can move units and fight."},false,[&]{
+                     tick();return lobby.Starting() || (!host && !lobby.Connected) || lobby.Revision!=rev;
+                 });
+            if(pick<0)continue;
+            if(pick==0 || pick==2)break;
+            if(!host)continue;
+            if(pick==1){rules.Flags^=Rules::Responsibilities;rules.TruceMinutes=0;}
+            if(pick>=10 && pick<14)rules.Assign(pick-10,(rules.Duty(pick-10)+1)%4);
+            lobby.Set_Rules(rules);
+        }
+        return;
+    }
 	using Rules = AndroidLanProbe::MatchRules;
 	struct ToggleRule { Rules::Flag Flag; char const * Label; };
 	static constexpr ToggleRule toggles[] = {
@@ -809,22 +1400,11 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 		} else {
 			networkChoices.push_back({4, "Connection Help", 150, 275, 340});
 		}
-		#ifdef OPENTS_PS4
-        networkChoices.push_back({7, AndroidLanProbe::PROTOCOL == 12 ? "Released Android preview (12)" : "Android 1.4.3 / PS4 (13)", 110, 365, 420});
-        for (auto &choice : networkChoices) if(choice.ID == 3) choice.Y = 420;
-#endif
 		int mode = menu.Show(internet ? "Internet Multiplayer" : "Local Wi-Fi", networkChoices,
 			internet ? std::vector<std::string>{"Public rooms use the relay. No port forwarding needed.", "Join by IP requires direct network access.", "Use matching builds and game data."} :
 			std::vector<std::string>{"LAN Match",
-#ifdef OPENTS_PS4
-                "Choose the same compatibility mode on both peers.",
-#else
-                "Android v1.4.2 compatible; use matching game data.",
-#endif
+                "Use matching builds and game data.",
                 "Up to eight players, depending on the map."});
-#ifdef OPENTS_PS4
-        if (mode == 7) {AndroidLanProbe::PROTOCOL = AndroidLanProbe::PROTOCOL == 12 ? 13 : 12;continue;}
-#endif
 		if (mode == 6 && internet) { Public_Profile_Menu(menu); continue; }
 		if ((mode == 5 || mode == 6) && !internet) continue;
 		if (mode == 4) {
@@ -940,7 +1520,8 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 				if (listed) Android_Room_Request("DELETE", roomId, ownerToken, "", "", 0, 0, 0);
 			}).detach();
 		};
-		auto tick = [&]() {
+		std::string saveWarning;
+        auto tick = [&]() {
 			auto now = std::chrono::steady_clock::now().time_since_epoch();
 			uint64_t const ms = std::chrono::duration_cast<std::chrono::milliseconds>(now).count();
 			probe.Tick(ms);
@@ -950,13 +1531,13 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 				listed |= status.empty();
 				listingStatus = status.empty() ? "Public room listed." : status.substr(1);
 			}
-			std::string const listingState = player + probe.Map + std::to_string(roster.size()) + std::to_string(probe.Capacity);
+			std::string const listingState = player + probe.Map + std::to_string(probe.Rules().Shared_AI()) + std::to_string(roster.size()) + std::to_string(probe.Capacity);
 			uint64_t const refresh = listingState == lastListingState ? 30000 : 5000;
 			if (publicRoom && !probe.Starting() && !listing.valid() && (lastListing == 0 || ms - lastListing >= refresh)) {
 				lastListing = ms;
 				lastListingState = listingState;
-				listing = std::async(std::launch::async, [=, lobbyName = player, map = probe.Map,
-					count = int(roster.size()), capacity = int(AndroidLanProbe::MAX_SEATS)] {
+				listing = std::async(std::launch::async, [=, lobbyName = player, map = probe.Rules().Shared_AI() ? "Co-op - " + probe.Map : probe.Map,
+					count = int(roster.size()), capacity = int(probe.Is_Co_Commanders() ? probe.Capacity : AndroidLanProbe::MAX_SEATS)] {
 					return Android_Room_Request("PUT", roomId, ownerToken, lobbyName, map,
 						AndroidLanProbe::PROTOCOL, count, capacity);
 				});
@@ -986,7 +1567,22 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 			bool const validSpawns = std::all_of(roster.begin(), roster.end(), [&](auto const & seat) {
 				return seat.Info.Spawn < 0 || preview.Waypoints[seat.Info.Spawn] != 0;
 			});
-			probe.Set_Available(mapFound && sideFound && validSpawns && wireReady);
+            if (!probe.Starting()) {
+                saveWarning.clear();
+                if(probe.Rules().Resuming()){
+                    static uint64_t lastCheck=0;
+                    static bool matched=false;
+                    static std::string lastSeats;
+                    auto state=std::to_string(probe.Seed)+"/"+std::to_string(probe.Revision);
+                    for(auto const& p:roster)state+="/"+std::to_string(p.Slot)+"-"+std::to_string(p.Info.Colour);
+                    if(ms-lastCheck>1500 || lastSeats!=state){
+                        matched=Android_Commander_Matching_Save(probe);
+                        lastCheck=ms;lastSeats=state;
+                    }
+                    if(!matched)saveWarning="Match the saved roster, colours and battle.";
+                }
+            }
+            probe.Set_Available(mapFound && sideFound && validSpawns && wireReady && saveWarning.empty());
 #ifdef OPENTS_PS4_HOST_TEST
             if(pairTest){probe.Set_Ready(true);if(mode==1&&probe.Both_Ready())probe.Request_Start();}
 #endif
@@ -1014,13 +1610,15 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 			auto const roster = probe.Roster();
 			std::function<void(int)> decorate;
 			bool const coCommanders = probe.Is_Co_Commanders();
+            bool const sharedAI=probe.Rules().Shared_AI();
+            std::string const aiName="Co-op Skirmish";
 			auto const * campaignMission = AndroidLanProbe::Campaign_Mission(probe.Map);
 			bool const nodMission = campaignMission && campaignMission->Nod;
 			if (pickingSpawn && probe.Starting()) pickingSpawn = false;
 			if (pickingSpawn) {
 				lines = {probe.Local.Team == AndroidLanProbe::SPECTATOR ? "Spectators have no starting position." :
 					"Choose a free position or leave it on Auto."};
-				decorate = [&](int ox) { preview.Draw(Rect(110 + ox, 108, 249, 280), probe); };
+				decorate = [&](int ox) { preview.Draw(Rect(110 + ox, 108, 249, 280), &probe); };
 				for (size_t i = 0; i < preview.Waypoints.size(); ++i) {
 					if (!preview.Waypoints[i]) continue;
 					auto const occupant = std::find_if(roster.begin(), roster.end(), [&](auto const & seat) {
@@ -1042,7 +1640,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 				choices.insert(choices.end(), {{10, "Guest", 105, 360, 130},
 					{11, "Next", 250, 360, 130, profileChoices.size() > 5}, {12, "Back", 395, 360, 130}});
 			} else {
-				lines = {listingStatus.empty() ? probe.Status : listingStatus};
+                lines = {probe.Rules().Resuming() ? "Resume battle - match original colours" : sharedAI ? "Co-op Skirmish - One shared base vs AI" : listingStatus.empty() ? probe.Status : listingStatus};
 				if (probe.Connected) {
 					lines.push_back(std::to_string(probe.Playing_Count()) + "/" + std::to_string(probe.Capacity) + " playing, "
 						+ std::to_string(roster.size() - probe.Playing_Count()) + " watching");
@@ -1051,7 +1649,8 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 					});
 					lines.push_back(wireFailed ? "Cannot open gameplay port. Back and retry." :
 						!wireReady ? "Checking gameplay connection..." :
-						!probe.Local.Available ? "Check map files, sides and starting positions." :
+						!saveWarning.empty() ? saveWarning :
+                        !probe.Local.Available ? "Check map files, sides and starting positions." :
 						probe.Content_Mismatch() ? "Game data differs. Use the same map and rules." :
 						!probe.Compatible() ? "Waiting for players to check their game data." :
 						!probe.Colours_Available() ? "Two players chose the same colour. Pick another." :
@@ -1066,14 +1665,15 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 				if (mode == 1) choices.push_back({8, relayHost ? "Copy Code" : "Host IP", 195, 410, 85, !probe.Starting()});
 				choices.push_back({18, seenChat != probe.ChatRevision && !probe.ChatMuted ? "Chat (New)" : "Lobby Chat", 285, 410, 95, probe.Connected && !probe.Starting()});
 				if (!probe.Map.empty() && !coCommanders) {
-					decorate = [&](int ox) { preview.Draw(Rect(400 + ox, 140, 130, 94), probe); };
+					decorate = [&](int ox) { preview.Draw(Rect(400 + ox, 140, 130, 94), &probe); };
 					choices.push_back({15, "Map Preview", 400, 236, 130, !probe.Starting()});
 				}
 				if (probe.Connected) {
 					for (auto const & seat : roster) {
 						auto const & info = seat.Info;
 						std::string label = (info.Name.empty() ? "Connecting" : info.Name.substr(0, 15)) + (info.Ready ? " *" : "");
-						if (info.Team == AndroidLanProbe::SPECTATOR) label += " (Watch)";
+						if(coCommanders && probe.Rules().Assigned())label=info.Name.substr(0,6)+" "+probe.Rules().Duty_Name(probe.Rules().Duty(seat.Slot))+(info.Ready?" *":"");
+                        else if (info.Team == AndroidLanProbe::SPECTATOR) label += Lobby_Text(" (Watch)");
 						else if (info.Spawn >= 0) label += " #" + std::to_string(info.Spawn + 1);
 						choices.push_back({300 + int(seat.Slot), label, 110 + int(seat.Slot % 2) * 145,
 							140 + int(seat.Slot / 2) * 32, 140, !info.Profile.empty() && !probe.Starting()});
@@ -1081,15 +1681,15 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 				}
 				if (mode == 1 || probe.Connected) {
 					auto found = std::find(maps.begin(), maps.end(), probe.Map);
-					std::string mapName = coCommanders ? AndroidLanProbe::Campaign_Label(probe.Map) : found == maps.end() ? probe.Map : names[size_t(found - maps.begin())];
+					std::string mapName = coCommanders && !sharedAI ? AndroidLanProbe::Campaign_Label(probe.Map) : found == maps.end() ? probe.Map : names[size_t(found - maps.begin())];
 					if (campaignMission && campaignMission->Firestorm) mapName = "FS " + mapName;
 					choices.insert(choices.end(), {{2, "Profile: " + player, 110, 274, 205, !probe.Starting()},
-						{3, coCommanders ? (nodMission ? "Side: Shared Nod" : "Side: Shared GDI") : "Side: " + sides[side], 325, 274, 205, !probe.Starting() && !coCommanders},
-						{13, coCommanders ? "Team: Co-Commanders" : "Team: " + Lobby_Team(probe.Local.Team), 110, 308, 205, !probe.Starting() && !coCommanders},
+						{3, sharedAI ? "Shared: "+(mode==1?probe.Local.Side:probe.Remote.Side) : coCommanders ? (nodMission ? "Side: Shared Nod" : "Side: Shared GDI") : "Side: " + sides[side], 325, 274, 205, !probe.Starting() && (!coCommanders || (sharedAI && mode==1))},
+						{13, sharedAI ? aiName : coCommanders ? "Team: Co-Commanders" : "Team: " + Lobby_Team(probe.Local.Team), 110, 308, 205, !probe.Starting() && !coCommanders},
 						{14, std::string("Colour: ") + Lobby_Colours[probe.Local.Colour], 325, 308, 205, !probe.Starting()},
 						{4, coCommanders ? mapName : "Map: " + mapName.substr(0, 14), 110, 342, 160, mode == 1 && !probe.Starting()},
 						{19, "Multiplayer Modes", 278, 342, 147, !probe.Starting()},
-						{7, "Game Rules", 433, 342, 97, !probe.Starting() && !coCommanders},
+						{7, "Game Rules", 433, 342, 97, !probe.Starting()},
 						{5, probe.Local.Ready ? "Not Ready" : "Ready", 110, 376, 200, probe.Connected && probe.Local.Available && probe.Compatible() && probe.Colours_Available() && !probe.Starting()},
 						{6, "Start Game", 330, 376, 200, mode == 1 && probe.Both_Ready() && !probe.Starting()}});
 				} else for (size_t i = 0; i < probe.Hosts.size(); ++i)
@@ -1183,26 +1783,49 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 				int const chosen = menu.Show("Multiplayer Modes", {
 					{1, "Classic VS", 150, 185, 340, mode == 1},
 					{2, "Co-Commander", 150, 230, 340, mode == 1 && (gdiAvailable || nodAvailable)},
+                    {5, "Co-op Skirmish", 150, 275, 340, mode==1},
 					{3, "Back", 220, 390, 200}},
-					{coCommanders ? "Current mode: Co-Commander" : "Current mode: Classic VS",
-						mode == 1 ? "Co-Commander: campaign missions for two." : "The host chooses the mode."},
+					{sharedAI ? "Current mode: Co-op Skirmish" : coCommanders ? "Current mode: Co-Commander" : "Current mode: Classic VS",
+						mode == 1 ? "Co-Commander: campaign missions for 2-4 players." : "The host chooses the mode."},
 					false, [&]() { tick(); return probe.Starting(); });
-				if (chosen == 2 && !coCommanders && !probe.Set_Map(gdiAvailable ? AndroidLanProbe::CO_COMMANDERS_MAP : AndroidLanProbe::CO_COMMANDERS_NOD_MAP, NetworkRandomDevice{}(), 2)) {
-					menu.Message("Co-Commander", "Co-Commander supports two players and no spectators.");
+                if(chosen==5 && mode==1){
+                    if(probe.Roster().size()>4 || probe.Playing_Count()!=probe.Roster().size()){
+                        menu.Message("Co-op","Use up to four commanders without spectators.");continue;
+                    }
+                    if(!probe.Set_Map(maps[selected],NetworkRandomDevice{}(),4))continue;
+                    AndroidLanProbe::MatchRules preset;
+                    preset.Flags &= ~AndroidLanProbe::MatchRules::Alliances;
+                    preset.Flags |= AndroidLanProbe::MatchRules::CoopSkirmish;
+                    probe.Set_Credits(10000);
+                    probe.Set_Rules(preset);
+                } else if (chosen == 2 && (!coCommanders || sharedAI) && !probe.Set_Map(gdiAvailable ? AndroidLanProbe::CO_COMMANDERS_MAP : AndroidLanProbe::CO_COMMANDERS_NOD_MAP, NetworkRandomDevice{}(), 2)) {
+					menu.Message("Co-Commander", "Co-Commander supports up to four players without spectators.");
 				} else if (chosen == 1 && coCommanders) {
-					probe.Set_Map(maps[selected], NetworkRandomDevice{}(), capacities[selected]);
+					if(probe.Set_Map(maps[selected], NetworkRandomDevice{}(), capacities[selected]) && sharedAI)probe.Set_Rules({});
 				}
 			}
-			else if (result == 4 && mode == 1 && coCommanders) {
+			else if (result == 4 && mode == 1 && coCommanders && !sharedAI) {
 				auto const starting = [&]() { tick(); return probe.Starting(); };
 				while (!probe.Starting()) {
-					bool const firestormInstalled = AndroidLanProbe::PROTOCOL != 12 && Addon_Installed(ADDON_FIRESTORM);
-					int const faction = menu.Show("Select Campaign", {{1, "Tiberian Sun - GDI", 150, 125, 340},
-						{2, "Tiberian Sun - Nod", 150, 179, 340},
-						{3, "Firestorm - GDI", 150, 233, 340, firestormInstalled},
-						{4, "Firestorm - Nod", 150, 287, 340, firestormInstalled},
-						{5, "Back", 220, 390, 200}}, {}, false, starting);
-					if (faction < 1 || faction > 4) break;
+					bool const firestormInstalled = Addon_Installed(ADDON_FIRESTORM);
+					auto checkpoint=Android_Commander_Checkpoint();
+                    int const faction = menu.Show("Select Campaign", {{1, "Tiberian Sun - GDI", 150, 116, 340},
+						{2, "Tiberian Sun - Nod", 150, 160, 340},
+						{3, "Firestorm - GDI", 150, 204, 340, firestormInstalled},
+						{4, "Firestorm - Nod", 150, 248, 340, firestormInstalled},
+                        {7,"Resume saved battle",110,292,420,Android_Commander_Resume_Setup(nullptr)},
+						{6,checkpoint.empty()?std::string("No checkpoint"):std::string("Restart - ")+AndroidLanProbe::Campaign_Label(checkpoint),110,338,420,!checkpoint.empty()},
+                        {5, "Back", 220, 390, 200}}, {"Resume requires matching saves on all devices."}, false, starting);
+                    if(faction==7){
+                        if(!Android_Commander_Resume_Setup(&probe))menu.Message("Battle","Could not open the local save.");
+                        break;
+                    }
+                    if(faction==6 && !checkpoint.empty()){
+                        if(campaignAvailable(checkpoint))probe.Set_Map(checkpoint,NetworkRandomDevice{}(),4);
+                        else menu.Message("Checkpoint","Mission data is missing.");
+                        break;
+                    }
+                    if (faction < 1 || faction > 4) break;
 					bool const firestorm = faction >= 3;
 					bool const nod = faction % 2 == 0;
 					std::vector<std::string> missions;
@@ -1212,7 +1835,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 					std::string const title = std::string(firestorm ? "Firestorm - " : "Tiberian Sun - ") + (nod ? "Nod" : "GDI");
 					auto const mission = Select_Campaign_Mission(menu, title.c_str(), missions, probe.Map, starting);
 					if (mission.empty()) continue;
-					if (probe.Map != mission) probe.Set_Map(mission, NetworkRandomDevice{}(), 2);
+					if (probe.Map != mission || probe.Rules().Resuming()) probe.Set_Map(mission, NetworkRandomDevice{}(), 2);
 					break;
 				}
 			}
@@ -1225,7 +1848,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 					for (size_t i = page * pageSize; i < maps.size() && i < (page + 1) * pageSize; ++i) {
 						std::string const label = (i == selected ? "* " : "") + names[i].substr(0, 36);
 						mapChoices.push_back({firstMapChoice + int(i), label, 110, 115 + int(i % pageSize) * 44,
-							420, size_t(capacities[i]) >= probe.Playing_Count()});
+							420, size_t(capacities[i]) >= (sharedAI?2:probe.Playing_Count())});
 					}
 					mapChoices.insert(mapChoices.end(), {{1, "Previous", 110, 390, 125, page > 0},
 						{2, "Next", 257, 390, 125, (page + 1) * pageSize < maps.size()}, {3, "Back", 405, 390, 125}});
@@ -1237,7 +1860,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 					if (choice >= firstMapChoice) {
 						size_t const index = choice - firstMapChoice;
 						if (index < maps.size() && index != selected
-							&& probe.Set_Map(maps[index], NetworkRandomDevice{}(), capacities[index])) selected = index;
+							&& probe.Set_Map(maps[index], NetworkRandomDevice{}(), sharedAI?4:capacities[index])) selected = index;
 					}
 					break;
 				}
@@ -1254,7 +1877,7 @@ bool Local_Network_Impl(Menu & menu, bool internet)
 bool Local_Network(Menu & menu, bool internet = false)
 {
     try {
-        fprintf(stderr,"PS4_NET_COMPAT protocol=%u android143=%d\n",unsigned(AndroidLanProbe::PROTOCOL),AndroidLanProbe::PROTOCOL==13);
+        fprintf(stderr,"PS4_NET_COMPAT protocol=%u\n",unsigned(AndroidLanProbe::PROTOCOL));
 #ifdef OPENTS_PS4_HOST_TEST
         if (SDL_getenv("OPENTS_PS4_RELAY_PAIR")) internet = true;
 #endif
@@ -1269,6 +1892,7 @@ bool Local_Network(Menu & menu, bool internet = false)
 
 std::vector<std::string> Wrap(std::string text, size_t width = 49)
 {
+	FontClass const * font = Android_Russian_Game() ? Font_From_TPF(TPF_BUTTON) : nullptr;
 	std::replace(text.begin(), text.end(), '@', '\n');
 	std::istringstream paragraphs(text);
 	std::vector<std::string> lines;
@@ -1277,7 +1901,8 @@ std::vector<std::string> Wrap(std::string text, size_t width = 49)
 		std::istringstream words(paragraph);
 		std::string word, line;
 		while (words >> word) {
-			if (!line.empty() && line.size() + word.size() + 1 > width) {
+			if (!line.empty() && (font ? font->String_Pixel_Width((line + " " + word).c_str()) > 412
+				: line.size() + word.size() + 1 > width)) {
 				lines.push_back(line);
 				line.clear();
 			}
@@ -1298,24 +1923,31 @@ void Briefing(Menu & menu)
 	CCINIClass ini;
 	char voiceover[256] = {};
 	if (ini.Load(file, false)) {
-		ini.Get_String(Scen->ScenarioName, "VoiceOver", "", voiceover, sizeof(voiceover));
-		if (text.empty()) {
+		char const * mission = Android_Mission_Text_Section(ini, Scen->ScenarioName);
+		ini.Get_String(mission, "VoiceOver", "", voiceover, sizeof(voiceover));
+		if (text.empty() || Android_Russian_Game()) {
 			char section[256] = {}, briefing[8192] = {};
-			ini.Get_String(Scen->ScenarioName, "Briefing", "", section, sizeof(section));
+			ini.Get_String(mission, "Briefing", "", section, sizeof(section));
 			if (section[0]) ini.Get_TextBlock(section, briefing, sizeof(briefing));
-			text = briefing;
+			if (briefing[0]) text = briefing;
 		}
 	}
-	AudioHandle const narration = voiceover[0]
-		? AudioEngine.Open_Stream(voiceover, AUDIO_GROUP_SPEECH, 1.0f, false) : AudioHandle();
-	if (text.empty()) text = "No briefing text is available for this mission.";
+	std::string narration_file = voiceover;
+	if (Android_Russian_Game() && !narration_file.empty() && !CCFileClass(voiceover).Is_Available()) {
+		// The importer flattens assets and stores their names in uppercase.
+		narration_file = Data_Basename(voiceover);
+		for (char & ch : narration_file) if (ch >= 'a' && ch <= 'z') ch -= 'a' - 'A';
+	}
+	AudioHandle const narration = !narration_file.empty()
+		? AudioEngine.Open_Stream(narration_file.c_str(), AUDIO_GROUP_SPEECH, 1.0f, false) : AudioHandle();
+	if (text.empty()) text = Menu_Label("No briefing text is available for this mission.");
 	auto lines = Wrap(text);
 	size_t page = 0;
 	for (;;) {
 		size_t const end = std::min(page + 14, lines.size());
 		int const result = menu.Show("Restate Briefing", {{1, "Previous", 110, 390, 125, page != 0},
 			{2, "Next", 255, 390, 125, end < lines.size()}, {3, "Options Menu", 400, 390, 130}},
-			std::vector<std::string>(lines.begin() + page, lines.begin() + end));
+			std::vector<std::string>(lines.begin() + page, lines.begin() + end), false, {}, false, {});
 		if (result == 1) page -= 14;
 		else if (result == 2) page += 14;
 		else { AudioEngine.Stop_Stream(narration); return; }
@@ -1342,7 +1974,7 @@ std::vector<SaveEntry> Saves()
 		bool const readable = Get_Savefile_Info(filename.c_str(), &info);
 		bool const valid = readable && info.Get_Internal_Version() == int(ExpectedGameVersion)
 			&& (info.Get_Game_Type() == GAME_NORMAL || info.Get_Game_Type() == GAME_SKIRMISH);
-		result.push_back({filename, readable ? info.Get_Scenario_Description() : "Unreadable save", it->last_write_time(error), valid});
+		result.push_back({filename, readable ? info.Get_Scenario_Description() : Menu_Label("Unreadable save"), it->last_write_time(error), valid});
 	}
 	std::sort(result.begin(), result.end(), [](SaveEntry const & a, SaveEntry const & b) { return a.Time > b.Time; });
 	return result;
@@ -1350,23 +1982,59 @@ std::vector<SaveEntry> Saves()
 
 bool Enter_Save_Name(Menu & menu, std::string & name)
 {
-	name = name.substr(0, 32);
+	bool const russian_available = Android_Russian_Game();
+	size_t length = 0;
+	if (russian_available) {
+		char const * text = name.c_str();
+		for (; *text && length < 32; ++length) UTF8::Decode(text);
+		name.resize(text - name.c_str());
+	} else {
+		name = Shorten_Label(name, 32);
+		length = name.size();
+	}
+	bool cyrillic = russian_available;
 	bool lower = false;
 	for (;;) {
-		std::string const keys = lower ? "abcdefghijklmnopqrstuvwxyz0123456789" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+		std::vector<std::string> keys;
+		if (cyrillic) {
+			char32_t const first = lower ? 0x0430 : 0x0410;
+			for (char32_t index = 0; index < 32; ++index) {
+				char utf8[UTF8::MAX_SEQUENCE];
+				int size = UTF8::Encode(first + index, utf8);
+				keys.emplace_back(utf8, size);
+				if (index == 5) { // Place Yo after Ye in both cases.
+					size = UTF8::Encode(lower ? 0x0451 : 0x0401, utf8);
+					keys.emplace_back(utf8, size);
+				}
+			}
+		} else {
+			std::string_view const latin = lower ? "abcdefghijklmnopqrstuvwxyz0123456789" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+			for (char key : latin) keys.emplace_back(1, key);
+		}
 		std::vector<Choice> choices;
 		for (int i = 0; i < int(keys.size()); ++i)
-			choices.push_back({200 + i, std::string(1, keys[i]), 110 + (i % 9) * 47, 130 + (i / 9) * 40, 42});
+			choices.push_back({200 + i, keys[i], 110 + (i % 9) * 47, 130 + (i / 9) * 40, 42});
 		bool const valid = name.find_first_not_of(' ') != std::string::npos;
-		choices.insert(choices.end(), {{1, "Space", 110, 300, 100}, {2, "Delete", 215, 300, 100},
-			{3, "Clear", 320, 300, 100}, {4, lower ? "ABC" : "abc", 425, 300, 100},
+		char const * case_label = cyrillic ? (lower ? "Uppercase" : "Lowercase") : (lower ? "ABC" : "abc");
+		int const step = russian_available ? 84 : 105;
+		choices.insert(choices.end(), {{1, "Space", 110, 300, step - 5}, {2, "Delete", 110 + step, 300, step - 5},
+			{3, "Clear", 110 + 2 * step, 300, step - 5}, {4, case_label, 110 + 3 * step, 300, step - 5},
 			{5, "Save", 150, 370, 150, valid}, {6, "Cancel", 340, 370, 150}});
-		int const result = menu.Show("Name Your Save", choices, {name, "Up to 32 characters"});
-		if (result >= 200 && result < 236 && name.size() < 32) name += keys[result - 200];
-		else if (result == 1 && name.size() < 32) name += ' ';
-		else if (result == 2 && !name.empty()) name.pop_back();
-		else if (result == 3) name.clear();
+		if (russian_available)
+			choices.push_back({7, cyrillic ? "Latin Keys" : "Russian Keys", 110 + 4 * step, 300, step - 5});
+		int const result = menu.Show("Name Your Save", choices, {name, Menu_Label("Up to 32 characters")}, false, {}, false, {});
+		if (result >= 200 && result < 200 + int(keys.size())) {
+			if (length < 32) { name += keys[result - 200]; ++length; }
+		}
+		else if (result == 1 && length < 32) { name += ' '; ++length; }
+		else if (result == 2 && !name.empty()) {
+			size_t const removed = name.data() + name.size() - UTF8::Previous(name.data(), name.data() + name.size());
+			name.resize(name.size() - removed);
+			length -= russian_available ? 1 : removed;
+		}
+		else if (result == 3) { name.clear(); length = 0; }
 		else if (result == 4) lower = !lower;
+		else if (result == 7) cyrillic = !cyrillic;
 		else if (result == 5 && valid) {
 			name = name.substr(name.find_first_not_of(' '));
 			name.erase(name.find_last_not_of(' ') + 1);
@@ -1385,8 +2053,10 @@ bool Save_Menu(Menu & menu, int mode)
 		std::vector<Choice> choices;
 		if (mode == 1) choices.push_back({1, "Create New Save", 130, 88, 380});
 		for (size_t i = page; i < std::min(page + 5, saves.size()); ++i) {
-			std::string label = saves[i].Description + "  [" + saves[i].Filename + "]";
-			if (label.size() > 43) label = label.substr(0, 40) + "...";
+			std::string const file_label = "  [" + saves[i].Filename + "]";
+			std::string const label = Android_Russian_Game() && file_label.size() < 40
+				? Shorten_Label(saves[i].Description, 43 - file_label.size(), "...") + file_label
+				: Shorten_Label(saves[i].Description + file_label, 43, "...");
 			choices.push_back({100 + int(i - page), label, 110, 130 + int(i - page) * 44, 420, mode != 2 || saves[i].Valid});
 		}
 		choices.push_back({2, "Previous", 110, 390, 125, page != 0});
@@ -1418,7 +2088,7 @@ bool Save_Menu(Menu & menu, int mode)
 			std::string name = selected == 1 ? Scen->Description : saves[page + selected - 100].Description;
 			if (!Enter_Save_Name(menu, name)) continue;
 			bool const saved = SaveManager.Request_Save_Game(filename.c_str(), name.c_str(), true, SaveManagerClass::NoticeType::Requested);
-			menu.Message(saved ? "Game saved" : "Save failed", name.c_str());
+			menu.Message(saved ? "Game saved" : "Save failed", name.c_str(), false);
 		} else if (mode == 2) {
 			ScenarioActive = false;
       TacticalActive = false;
@@ -1439,7 +2109,7 @@ bool Save_Menu(Menu & menu, int mode)
 
 std::string Toggle(char const * name, bool enabled)
 {
-	return std::string(name) + (enabled ? ": On" : ": Off");
+	return Parameter_Label(name, Android_Russian_Game() ? Menu_Label(enabled ? "On" : "Off") : (enabled ? "On" : "Off"));
 }
 
 void Music(Menu & menu)
@@ -1470,7 +2140,7 @@ void Sound(Menu & menu)
 		char const * names[] = {"Music", "Sound Effects", "Voice"};
 		for (int i = 0; i < 3; ++i) {
 			choices.push_back({10 + i * 2, "-", 115, 90 + i * 48, 42});
-			choices.push_back({30 + i, std::string(names[i]) + ": " + std::to_string(int(volumes[i] * 100 + 0.5f)) + "%", 170, 90 + i * 48, 300, false});
+			choices.push_back({30 + i, Parameter_Label(names[i], std::to_string(int(volumes[i] * 100 + 0.5f)) + "%"), 170, 90 + i * 48, 300, false});
 			choices.push_back({11 + i * 2, "+", 483, 90 + i * 48, 42});
 		}
 		choices.insert(choices.end(), {{1, Toggle("Shuffle", Options.IsScoreShuffle), 115, 240, 195},
@@ -1517,7 +2187,7 @@ int Pick_Key(Menu & menu)
 
 std::string Android_Key_Name(int key)
 {
-        if (!key) return "Unassigned";
+        if (!key) return Menu_Label("Unassigned");
 
         std::string text;
         if (key & KN_ALT_BIT) text += "Alt+";
@@ -1543,7 +2213,7 @@ std::string Command_Key_Name(CommandClass const * command)
                         return Android_Key_Name(HotkeyCommands.Fetch_ID_By_Position(i));
                 }
         }
-        return "Unassigned";
+        return Menu_Label("Unassigned");
 }
 void Keyboard_Menu(Menu & menu)
 {
@@ -1552,8 +2222,7 @@ void Keyboard_Menu(Menu & menu)
 		std::vector<Choice> choices;
 		for (int i = page; i < std::min(page + 6, AllCommands.Count()); ++i) {
 			std::string label = AllCommands[i]->Get_Display_Name();
-			if (label.size() > 44) label = label.substr(0, 41) + "...";
-			choices.push_back({100 + i - page, label, 110, 90 + (i - page) * 43, 420});
+			choices.push_back({100 + i - page, Shorten_Label(label, 44, "..."), 110, 90 + (i - page) * 43, 420});
 		}
 		choices.insert(choices.end(), {{1, "Previous", 110, 360, 125, page > 0}, {2, "Next", 255, 360, 125, page + 6 < AllCommands.Count()},
 			{3, "Game Controls", 400, 360, 130}});
@@ -1601,8 +2270,8 @@ void Touch_Controls_Guide(Menu & menu)
                                  "Two-finger tap: Right click",
                                  "Keep still; lift both within 0.25 sec",
                                  "Right click uses first finger position",
-                                 "Hold production icon 0.5 sec, release:",
-                                 "Pause build; repeat to cancel",
+                                 "Info button, then tap a production icon:",
+                                 "Show name, cost and role (no build order)",
                                  "Hold ground 0.5 sec, release:",
                                  "Attack-move (without dragging)"});
                 } else if (result == 2) {
@@ -1629,10 +2298,10 @@ void Touch_Controls(Menu & menu)
 			{3, Toggle("Selection box", AndroidControls.SelectionBox.load()), 110, 174, 205},
 			{4, Toggle("Touch edge scroll", AndroidControls.EdgeScrolling.load()), 325, 174, 205},
 			{5, "-", 110, 218, 42, speed > 1},
-			{30, "Camera speed: " + std::to_string(speed), 160, 218, 320, false},
+			{30, Parameter_Label("Camera speed", std::to_string(speed)), 160, 218, 320, false},
 			{6, "+", 488, 218, 42, speed < 16},
 			{7, "-", 110, 262, 42, delay > 150},
-			{31, "Double-tap: " + std::to_string(delay) + " ms", 160, 262, 320, false},
+			{31, Parameter_Label("Double-tap", std::to_string(delay) + " " + Menu_Label("ms")), 160, 262, 320, false},
 			{8, "+", 488, 262, 42, delay < 500},
 			{9, "Reset Controls", 110, 330, 205}, {10, "Back", 325, 330, 205}});
 		if (result == 1) {
@@ -1675,19 +2344,20 @@ if (result == 2) AndroidControls.DoubleTapRightClick = !AndroidControls.DoubleTa
 #else
 void Touch_Controls(Menu & menu)
 {
-	static char const * actions[PM_CONTROL_COUNT] = {"Select / Confirm", "Cancel / Right Click", "Groups / Base Buttons",
-		"Options / Skip Movie", "Select Same Unit", "Attack Move", "Zoom Out", "Zoom In", "Place Ready Building"};
+	char const * actions[PM_CONTROL_COUNT] = {"Select / Confirm", "Cancel / Right Click", "Groups / Base Buttons",
+		"Options / Skip Movie", "Select Same Unit", "Attack Move", "Zoom Out", "Zoom In", "Place Ready Building", German_Display("All Units"), German_Display("Scatter")};
 	for (;;) {
 		std::vector<Choice> choices;
 		for (int i = 0; i < PM_CONTROL_COUNT; ++i)
 			choices.push_back({10 + i, std::string(actions[i]) + ": " + PortMaster_Button_Name(PortMaster_Control_Button(i)),
-				100, 68 + i * 31, 440});
+				100, 72 + i * 25, 440});
 		choices.push_back({30, "Cursor Speed: " + std::to_string(PortMaster_Cursor_Speed()), 150, 350, 340});
 		#ifdef OPENTS_PS4
         choices.push_back({33, "DS4 Guide", 255, 390, 130});
 #endif
         choices.push_back({31, "Slower", 100, 390, 130});
 		choices.push_back({32, "Faster", 410, 390, 130});
+
 		int const result = menu.Show("Controls", choices);
 #ifdef OPENTS_PS4
         if(result==33) {
@@ -1767,7 +2437,7 @@ void PS4_Tools(Menu &menu){
         try{
             if(action==1){auto path=PS4_Backup_Saves();menu.Show("Save backup",{{1,"Back",220,395,200}},{"Original saves were kept. Backup:",path});}
             else if(action==2){if(menu.Confirm("Open game-file setup?","The app will close. Reopen it to install/import files.")){PS4_Request_Setup();SDL_Event quit{};quit.type=SDL_QUIT;SDL_PushEvent(&quit);return;}}
-            else if(action==3){auto files=PS4_USB_Updates();std::vector<std::string> lines{"Installed: 0.5.8 (private test)","Close this app. Use GoldHEN Package Installer.","Copy a newer private OpenTS PKG to the USB root.","Only package headers are checked here."};
+            else if(action==3){auto files=PS4_USB_Updates();std::vector<std::string> lines{"Installed: 0.5.9 (controls revision 2)","Close this app. Use GoldHEN Package Installer.","Copy a newer private OpenTS PKG to the USB root.","Only package headers are checked here."};
                 for(size_t i=0;i<std::min(files.size(),size_t(5));++i)lines.push_back(files[i]);
                 if(files.empty())lines.push_back("No OpenTS PKG found on USB.");menu.Show("PS4 Updates",{{1,"Back",220,395,200}},lines);}
             else if(action==4){auto path=PS4_Last_Export();menu.Show("Export location",{{1,"Back",220,395,200}},{path.empty()?"No file exported during this session.":path,"Room codes and chat reports copy to USB when visible.","Public profile keys are excluded from save backups."});}
@@ -1893,6 +2563,7 @@ void Display_Settings(Menu & menu)
 }
 #endif
 
+#include "battlefield_menu.inc"
 void Controls(Menu & menu)
 {
 	for (;;) {
@@ -1900,27 +2571,31 @@ void Controls(Menu & menu)
 		int const values[] = {6 - Options.GameSpeed, 6 - Options.ScrollRate, Options.DetailLevel};
 		char const * names[] = {"Game Speed", "Scroll Rate", "Visual Details"};
 		for (int i = 0; i < 3; ++i) {
-			choices.push_back({10 + i * 2, "-", 115, 86 + i * 44, 42, values[i] > 0});
-			choices.push_back({30 + i, std::string(names[i]) + ": " + std::to_string(values[i] + 1), 170, 86 + i * 44, 300, false});
-			choices.push_back({11 + i * 2, "+", 483, 86 + i * 44, 42, values[i] < (i == 2 ? 2 : 6)});
+			choices.push_back({10 + i * 2, "-", 115, 86 + i * 40, 42, values[i] > 0});
+			choices.push_back({30 + i, std::string(names[i]) + ": " + std::to_string(values[i] + 1), 170, 86 + i * 40, 300, false});
+			choices.push_back({11 + i * 2, "+", 483, 86 + i * 40, 42, values[i] < (i == 2 ? 2 : 6)});
 		}
-		choices.insert(choices.end(), {{1, Toggle("Sidebar Text", Options.SidebarCameoText), 110, 230, 205},
-			{2, Toggle("Target Lines", Options.ActionLines), 325, 230, 205}, {3, Toggle("Tooltips", Options.ToolTips), 110, 273, 205},
-			{4, Toggle("Scroll Coasting", Options.ScrollMethod == 0), 325, 273, 205},
+		choices.insert(choices.end(), {{1, Toggle("Sidebar Text", Options.SidebarCameoText), 110, 210, 205},
+			{2, Toggle("Target Lines", Options.ActionLines), 325, 210, 205}, {3, Toggle("Tooltips", Options.ToolTips), 110, 250, 205},
+			{4, Toggle("Scroll Coasting", Options.ScrollMethod == 0), 325, 250, 205},
 #ifdef __ANDROID__
-			{5, "Touch Controls", 210, 316, 220},
+			{5, "Touch Controls", 210, 290, 220},
 #else
-			{5, "Controls", 110, 316, 205},
-			{40, Toggle("Edge Scroll", Options.AutoScroll), 325, 316, 205},
+			{5, "Controls", 110, 290, 205},
+			{40, Toggle("Edge Scroll", Options.AutoScroll), 325, 290, 205},
 #endif
 #ifdef OPENTS_PORTMASTER
-			{9, "About " OPENTS_PORT_NAME, 110, 354, 205}, {41, "Display", 325, 354, 205},
+			{9, "About " OPENTS_PORT_NAME, 110, 370, 205}, {41, "Display", 325, 370, 205},
 #else
-			{9, "About " OPENTS_PORT_NAME, 210, 354, 220},
+			{9, "About " OPENTS_PORT_NAME, 210, 370, 220},
 #endif
-			{6, "Sound", 110, 395, 125, AudioEngine.Is_Available()}, {7, "Keyboard", 255, 395, 125}, {8, "Options Menu", 400, 395, 130}});
+			{6, "Sound", 110, 410, 125, AudioEngine.Is_Available()}, {7, "Keyboard", 255, 410, 125}, {8, "Options Menu", 400, 410, 130}});
+		choices.push_back({42, "Tactical Buttons / Help", 110, 330, 205});
+		choices.push_back({43, "Battlefield 2.0", 325, 330, 205});
 		int const result = menu.Show("Game Controls", choices);
-		if (result == 1) { Options.SidebarCameoText = !Options.SidebarCameoText; Map.Toggle_Cameo_Text(Options.SidebarCameoText); }
+		if (result == 43) Battlefield_Menu(menu);
+        else if (result == 42) Tactical_Settings(menu);
+		else if (result == 1) { Options.SidebarCameoText = !Options.SidebarCameoText; Map.Toggle_Cameo_Text(Options.SidebarCameoText); }
 		else if (result == 2) { Options.ActionLines = !Options.ActionLines; TechnoClass::Set_Action_Lines(Options.ActionLines); }
 		else if (result == 3) { Options.ToolTips = !Options.ToolTips; if (ToolTips) ToolTips->Activate(Options.ToolTips); }
 		else if (result == 4) Options.ScrollMethod = Options.ScrollMethod == 0 ? 1 : 0;
@@ -2001,16 +2676,97 @@ bool Main_Campaign(Menu & menu)
 	}
 }
 
+// The desktop dialog saves a .SED file and hands it to the normal scenario loader.
+int Save_Skirmish_Seed()
+{
+	auto & seed = RandomMapGen.SeedData;
+	seed.NumPlayers = Session.Options.AIPlayers + 1;
+	seed.Fixup_Settings();
+	if (!seed.Save(RANDOM_MAP_FILE_NAME)) return -1;
+	for (int i = 0; i < Session.Scenarios.Count(); ++i) {
+		if (!stricmp(Session.Scenarios[i]->Get_Filename(), RANDOM_MAP_FILE_NAME)) return i;
+	}
+	Session.Scenarios.Add(new MultiMission(RANDOM_MAP_FILE_NAME, seed.MapDescription));
+	return Session.Scenarios.Count() - 1;
+}
+
+bool Configure_Skirmish_Seed(Menu & menu)
+{
+	auto & seed = RandomMapGen.SeedData;
+	char const * const biomes[] = {"Tundra", "Taiga", "Temperate", "Desert", "Mutated"};
+	char const * const times[] = {"Morning", "Afternoon", "Dusk", "Night"};
+	char const * const sizes[] = {"Small", "Medium", "Large", "Very Large"};
+	struct TerrainSetting { char const * Label; int MapSeedClass::* Value; };
+	static constexpr TerrainSetting terrain[] = {
+		{"Hills", &MapSeedClass::Hills}, {"Water", &MapSeedClass::WaterAmount},
+		{"Cliffs", &MapSeedClass::Cliffs}, {"Accessibility", &MapSeedClass::Accessibility},
+		{"Tiberium Amount", &MapSeedClass::Tiberium}, {"Tiberium Fields", &MapSeedClass::TiberiumLayout},
+		{"Vegetation", &MapSeedClass::Vegetation}, {"Cities", &MapSeedClass::Cities},
+	};
+	bool const firestorm = Addon_Enabled(ADDON_FIRESTORM);
+	if (!firestorm && seed.Biome == BIOME_MUTATED) seed.Biome = BIOME_TEMPERATE;
+	int page = 0;
+	for (;;) {
+		int const biomeCount = firestorm ? BIOME_COUNT : BIOME_MUTATED;
+		std::vector<Choice> choices;
+		if (page == 0) {
+			choices = {{10, std::string("Biome: ") + biomes[seed.Biome], 110, 115, 205},
+				{11, std::string("Time: ") + times[seed.Time], 325, 115, 205},
+				{12, std::string("Width: ") + sizes[seed.Width], 110, 155, 205},
+				{13, std::string("Height: ") + sizes[seed.Height], 325, 155, 205},
+				{14, "Seed: " + std::to_string(seed.Seed), 110, 195, 205},
+				{15, "Randomize Settings", 325, 195, 205},
+				{16, Toggle("Tiberium Wildlife", seed.TiberiumWildlife != 0), 110, 235, 205},
+				{17, "Veinholes: " + std::to_string(seed.VeinholeMonsters), 325, 235, 205},
+				{18, Toggle("Ion Storms", seed.UseIonStorms), 110, 275, 205, firestorm},
+				{19, Toggle("Blue Tiberium", seed.UseBlueTiberium), 325, 275, 205, firestorm},
+				{20, Toggle("Time Changes", seed.UseTransitions), 110, 315, 205, firestorm},
+				{2, "Terrain Settings", 325, 315, 205}};
+		} else {
+			for (int i = 0; i < int(std::size(terrain)); ++i) {
+				auto const & setting = terrain[i];
+				choices.push_back({30 + i, std::string(setting.Label) + ": " + std::to_string(seed.*setting.Value),
+					110 + (i % 2) * 215, 115 + (i / 2) * 42, 205});
+			}
+			choices.push_back({2, "Map Settings", 220, 315, 200});
+		}
+		choices.insert(choices.end(), {{1, "Use Random Map", 110, 390, 205}, {3, "Cancel", 325, 390, 205}});
+		int const result = menu.Show("Random Map", choices);
+		if (result == 1) return true;
+		if (result == 0 || result == 3) return false;
+		if (result == 2) page = 1 - page;
+		else if (result == 10) seed.Biome = (seed.Biome + 1) % biomeCount;
+		else if (result == 11) seed.Time = (seed.Time + 1) % TIME_OF_DAY_COUNT;
+		else if (result == 12) seed.Width = (seed.Width + 1) % MAPSIZE_COUNT;
+		else if (result == 13) seed.Height = (seed.Height + 1) % MAPSIZE_COUNT;
+		else if (result == 14) seed.Seed = int(NetworkRandomDevice{}() & 65535);
+		else if (result == 15) seed.Randomize();
+		else if (result == 16) seed.TiberiumWildlife = seed.TiberiumWildlife ? 0 : 30;
+		else if (result == 17) seed.VeinholeMonsters = (seed.VeinholeMonsters + 1) % 6;
+		else if (result == 18) seed.UseIonStorms = !seed.UseIonStorms;
+		else if (result == 19) seed.UseBlueTiberium = !seed.UseBlueTiberium;
+		else if (result == 20) seed.UseTransitions = !seed.UseTransitions;
+		else if (result >= 30 && result < 30 + int(std::size(terrain))) {
+			int & value = seed.*terrain[result - 30].Value;
+			value = value >= 100 ? 0 : std::min(100, (value / 10 + 1) * 10);
+		}
+	}
+}
+
 bool Main_Skirmish(Menu & menu)
 {
 	Session.Type = GAME_SKIRMISH;
 	Session.Read_MultiPlayer_Settings();
 	Prepare_Side_Roster();
 	Session.Read_Scenario_Descriptions();
-	std::vector<int> maps, houses;
+	std::vector<int> maps, houses, capacities;
 	std::vector<std::string> names;
 	for (int i = 0; i < Session.Scenarios.Count(); ++i) {
-		if (CCFileClass(Session.Scenarios[i]->Get_Filename()).Is_Available() && RandomMapWaypointCount(i) >= 2) {
+		auto const * file = Session.Scenarios[i]->Get_Filename();
+		if (!stricmp(file, RANDOM_MAP_FILE_NAME) || !CCFileClass(file).Is_Available()) continue;
+		int const capacity = RandomMapWaypointCount(i);
+		if (capacity >= 2) {
+			capacities.push_back(std::min(capacity, MAX_PLAYERS));
 			maps.push_back(i);
 			names.push_back(Session.Scenarios[i]->Description());
 		}
@@ -2018,41 +2774,104 @@ bool Main_Skirmish(Menu & menu)
 	for (int i = 0; i < HouseTypes.Count(); ++i) {
 		if (HouseTypes[i]->IsMultiplay) houses.push_back(i);
 	}
-	if (maps.empty() || houses.empty()) { menu.Message("Skirmish", "No playable skirmish maps or sides were found."); return false; }
-	int selected = 0, side = 0;
+	if (houses.empty()) { menu.Message("Skirmish", "No playable skirmish sides were found."); return false; }
+	int selected = maps.empty() ? -1 : 0;
+	auto const savedSide = std::find(houses.begin(), houses.end(), int(Session.House));
+	int side = savedSide == houses.end() ? 0 : int(savedSide - houses.begin());
+	int colour = std::clamp(Session.PrefColor, 0, MAX_PLAYERS - 1);
+	std::string name = Session.Handle;
+	Lobby_Map_Preview preview;
+	bool random = maps.empty();
+	auto & seed = RandomMapGen.SeedData;
+	if (seed.Seed == -1) {
+		seed.NumPlayers = std::clamp(Session.Options.AIPlayers + 1, 2, MAX_PLAYERS);
+		seed.Randomize();
+	}
+	int const maxCredits = std::max(2500, Rule->MPMaxMoney);
 	Session.Options.AIPlayers = std::clamp(Session.Options.AIPlayers, 1, 7);
 	Session.Options.AIDifficulty = DiffType(std::clamp(int(Session.Options.AIDifficulty), 0, 2));
-	Session.Options.Credits = std::clamp(Session.Options.Credits, 2500, 10000);
-	BuildLevel = std::clamp(BuildLevel, 1, 10);
-	Session.Options.Bases = true;
+	Session.Options.Credits = std::clamp(Session.Options.Credits, 2500, maxCredits);
+	BuildLevel = std::clamp(BuildLevel, 1, MPLAYER_BUILD_LEVEL_MAX);
+	Session.Options.UnitCount = std::clamp(Session.Options.UnitCount, SessionClass::CountMin[1], SessionClass::CountMax[1]);
+	if (Session.Options.ShortGame) Session.Options.Bases = true;
 	for (;;) {
+		int const capacity = random ? MAX_PLAYERS : capacities[selected];
+		Session.Options.AIPlayers = std::min(Session.Options.AIPlayers, capacity - 1);
 		char const * difficulty[] = {"Easy", "Normal", "Hard"};
 		int const result = menu.Show("Skirmish", {
-			{1, "Map: " + names[selected], 110, 85, 420},
-			{2, std::string("Side: ") + HouseTypes[houses[side]]->GivenName.c_str(), 110, 130, 205},
-			{3, "AI Players: " + std::to_string(Session.Options.AIPlayers), 325, 130, 205},
-			{4, std::string("AI: ") + difficulty[Session.Options.AIDifficulty], 110, 175, 205},
-			{5, "Credits: " + std::to_string(Session.Options.Credits), 325, 175, 205},
-			{6, "Tech Level: " + std::to_string(BuildLevel), 110, 220, 205},
-			{7, Toggle("Crates", Session.Options.Goodies), 325, 220, 205},
-			{8, Toggle("Short Game", Session.Options.ShortGame), 110, 265, 205},
-			{9, Toggle("Fog of War", Session.Options.FogOfWar), 325, 265, 205},
-			{10, "Starting Units: " + std::to_string(Session.Options.UnitCount), 110, 310, 205},
-			{11, "Game Speed: " + std::to_string(7 - std::clamp(Session.Options.GameSpeed, 0, 6)), 325, 310, 205},
+			{1, "Map: " + (random ? std::string("Random Map") : names[selected]), 110, 80, 420},
+			{2, std::string("Side: ") + HouseTypes[houses[side]]->GivenName.c_str(), 110, 116, 205},
+			{3, "AI Players: " + std::to_string(Session.Options.AIPlayers), 325, 116, 205},
+			{4, std::string("AI: ") + difficulty[Session.Options.AIDifficulty], 110, 152, 205},
+			{5, "Credits: " + std::to_string(Session.Options.Credits), 325, 152, 205},
+			{6, "Tech Level: " + std::to_string(BuildLevel), 110, 188, 205},
+			{7, Toggle("Crates", Session.Options.Goodies), 325, 188, 205},
+			{8, Toggle("Short Game", Session.Options.ShortGame), 110, 224, 205},
+			{9, Toggle("Fog of War", Session.Options.FogOfWar), 325, 224, 205},
+			{10, "Starting Units: " + std::to_string(Session.Options.UnitCount), 110, 260, 205},
+			{11, "Game Speed: " + std::to_string(7 - std::clamp(Session.Options.GameSpeed, 0, 6)), 325, 260, 205},
+			{12, "Name: " + (name.empty() ? std::string("Player") : name), 110, 296, 205},
+			{13, std::string("Colour: ") + Lobby_Colours[colour], 325, 296, 205},
+			{14, "Game Rules", 110, 332, 205},
+			{15, random ? "Random Map Settings" : "Map Preview", 325, 332, 205},
 			{20, "Start Game", 130, 390, 175}, {21, "Cancel", 335, 390, 175}});
-		if (result == 1) { int const map = Choose_Menu_Item(menu, "Select Map", names); if (map >= 0) selected = map; }
+		if (result == 1) {
+			auto choices = names;
+			choices.insert(choices.begin(), "Random Map");
+			int const map = Choose_Menu_Item(menu, "Select Map", choices);
+			if (map == 0 && Configure_Skirmish_Seed(menu)) random = true;
+			if (map > 0) { selected = map - 1; random = false; }
+		}
 		else if (result == 2) side = (side + 1) % houses.size();
-		else if (result == 3) Session.Options.AIPlayers = Session.Options.AIPlayers % 7 + 1;
+		else if (result == 3) Session.Options.AIPlayers = Session.Options.AIPlayers % (capacity - 1) + 1;
 		else if (result == 4) Session.Options.AIDifficulty = DiffType((Session.Options.AIDifficulty + 1) % 3);
-		else if (result == 5) Session.Options.Credits = Session.Options.Credits >= 10000 ? 2500 : Session.Options.Credits + 500;
-		else if (result == 6) BuildLevel = BuildLevel % 10 + 1;
+		else if (result == 5) Session.Options.Credits = Session.Options.Credits >= maxCredits ? 2500 : std::min(maxCredits, Session.Options.Credits + 500);
+		else if (result == 6) BuildLevel = BuildLevel % MPLAYER_BUILD_LEVEL_MAX + 1;
 		else if (result == 7) Session.Options.Goodies = !Session.Options.Goodies;
-		else if (result == 8) Session.Options.ShortGame = !Session.Options.ShortGame;
+		else if (result == 8) {
+			Session.Options.ShortGame = !Session.Options.ShortGame;
+			if (Session.Options.ShortGame) Session.Options.Bases = true;
+		}
 		else if (result == 9) Session.Options.FogOfWar = !Session.Options.FogOfWar;
 		else if (result == 10) Session.Options.UnitCount = Session.Options.UnitCount >= SessionClass::CountMax[1] ? SessionClass::CountMin[1] : Session.Options.UnitCount + 1;
 		else if (result == 11) Session.Options.GameSpeed = (std::clamp(Session.Options.GameSpeed, 0, 6) + 6) % 7;
+		else if (result == 12) {
+			auto const entered = Compose_Chat(menu, "Skirmish Player Name");
+			if (!entered.empty()) name = entered.substr(0, sizeof(Session.Handle) - 1);
+		}
+		else if (result == 13) {
+			std::vector<std::string> colours(Lobby_Colours.begin(), Lobby_Colours.begin() + MAX_PLAYERS);
+			int const picked = Choose_Menu_Item(menu, "Player Colour", colours);
+			if (picked >= 0) colour = picked;
+		}
+		else if (result == 14) {
+			for (;;) {
+				int const rule = menu.Show("Skirmish Game Rules", {
+					{1, Toggle("Starting Bases", Session.Options.Bases), 110, 130, 205},
+					{2, Toggle("Destroyable Bridges", Session.Options.BridgeDestruction), 325, 130, 205},
+					{3, Toggle("MCV Redeploy", Session.Options.MCVRedeploy), 110, 175, 205},
+					{4, Toggle("Multi Engineer", Session.Options.CrapEngineers), 325, 175, 205},
+					{5, "Back", 220, 390, 200}});
+				if (rule == 1) {
+					Session.Options.Bases = !Session.Options.Bases;
+					if (!Session.Options.Bases) Session.Options.ShortGame = false;
+				} else if (rule == 2) Session.Options.BridgeDestruction = !Session.Options.BridgeDestruction;
+				else if (rule == 3) Session.Options.MCVRedeploy = !Session.Options.MCVRedeploy;
+				else if (rule == 4) Session.Options.CrapEngineers = !Session.Options.CrapEngineers;
+				else break;
+			}
+		}
+		else if (result == 15) {
+			if (random) Configure_Skirmish_Seed(menu);
+			else {
+				preview.Load(Session.Scenarios[maps[selected]]->Get_Filename());
+				menu.Show("Map Preview", {{1, "Back", 220, 390, 200}}, {names[selected]}, false, {}, false,
+					[&](int ox) { preview.Draw(Rect(130 + ox, 100, 380, 265)); });
+			}
+		}
 		else if (result == 20) {
-			int const map = maps[selected];
+			int const map = random ? Save_Skirmish_Seed() : maps[selected];
+			if (map < 0) { menu.Message("Skirmish", "Could not save the random map settings."); continue; }
 			if (RandomMapWaypointCount(map) < Session.Options.AIPlayers + 1) {
 				menu.Message("Skirmish", "Choose fewer AI players or a larger map.");
 				continue;
@@ -2060,7 +2879,11 @@ bool Main_Skirmish(Menu & menu)
 			if (!Set_Scenario_Info_From_Index(map)) { menu.Message("Skirmish", "The selected map could not be opened."); continue; }
 			Session.Options.ScenarioIndex = map;
 			Session.House = HousesType(houses[side]);
-			Session.ColorIdx = std::clamp(Session.ColorIdx, 0, 7);
+			Session.ColorIdx = colour;
+			snprintf(Session.Handle, sizeof(Session.Handle), "%s", name.empty() ? "Player" : name.c_str());
+			Session.Options.HarvTruce = false;
+			for (int i = 0; i < Session.Computers.Count(); ++i) delete Session.Computers[i];
+			Session.Computers.Clear();
 			Session.PrefColor = Session.ColorIdx;
 			for (int i = 0; i < Session.Players.Count(); ++i) delete Session.Players[i];
 			Session.Players.Clear();
@@ -2084,10 +2907,10 @@ bool Main_Skirmish(Menu & menu)
 
 bool Android_Co_Commander_Debrief(bool won)
 {
-	std::array<std::string, 2> commanders;
+	std::array<std::string, AndroidLanProbe::MAX_SEATS> commanders;
 	for (int index = 0; index < Session.Players.Count(); ++index) {
 		auto const * node = Session.Players[index];
-		if (node && (node->Name[0] == '1' || node->Name[0] == '2')) {
+		if (node && node->Name[0] >= '1' && node->Name[0] < '1' + int(commanders.size())) {
 			commanders[node->Name[0] - '1'] = node->Name;
 		}
 	}
@@ -2108,11 +2931,16 @@ bool Android_Co_Commander_Debrief(bool won)
 	Draw_Menu_Background();
 	Show_Mouse();
 	Menu menu;
-	return menu.Show(won ? "Mission accomplished" : "Mission failed", {{1, "Continue", 220, 390, 200}},
-		{"Co-Commanders", commanders[0], commanders[1], "",
-			missionTime, "Credits remaining  " + std::to_string(PlayerPtr->Available_Money()), "",
-			"Allied losses  " + std::to_string(alliedUnits) + " units, " + std::to_string(alliedStructures) + " structures",
-			"Enemy losses  " + std::to_string(enemyUnits) + " units, " + std::to_string(enemyStructures) + " structures"}) == 1;
+	std::vector<std::string> lines{"Co-Commanders"};
+	lines.push_back("Unit orders / Production orders / Units passed");
+    for(size_t i=0;i<commanders.size();++i)if(!commanders[i].empty())
+        lines.push_back(commanders[i].substr(0,20)+"   "+Android_Commander_Stats(int(i)));
+	lines.insert(lines.end(), {"", missionTime,
+		"Credits remaining  " + std::to_string(PlayerPtr->Available_Money()), "",
+		"Allied losses  " + std::to_string(alliedUnits) + " units, " + std::to_string(alliedStructures) + " structures",
+		"Enemy losses  " + std::to_string(enemyUnits) + " units, " + std::to_string(enemyStructures) + " structures"});
+	return menu.Show(won ? "Mission accomplished" : "Mission failed",
+		{{1, "Continue", 220, 390, 200}}, lines) == 1;
 }
 
 std::string Android_Co_Commander_Choose_Next(std::vector<std::string> const & missions,
@@ -2126,7 +2954,7 @@ bool Android_Co_Commander_Wait(std::function<bool()> poll)
 {
 	Menu menu;
 	return menu.Show("Next campaign mission", {{1, "Return to menu", 220, 390, 200}},
-		{"Waiting for both commanders to continue."}, false, std::move(poll)) == -1;
+		{"Waiting for all commanders to continue."}, false, std::move(poll)) == -1;
 }
 
 #ifdef __ANDROID__
@@ -2186,6 +3014,8 @@ int Android_Shell_Menu(char const * section, DynamicVectorClass<int> const & dis
 
 int Android_Main_Menu(void)
 {
+    route_ui::reset();
+
 #ifdef __ANDROID__
 	static bool controls_loaded = false;
 	if (!controls_loaded) { Android_Load_Control_Settings(); controls_loaded = true; }
@@ -2226,7 +3056,7 @@ int Android_Main_Menu(void)
 			if (CCFileClass("SIZZLE1.VQA").Is_Available()) Play_Movie("SIZZLE1.VQA");
 			else menu.Message("Intro / Sneak Peek", "The intro movie is not installed.");
 		} else if (selection == NSEL_EXIT) {
-			return 0;
+			if (menu.Confirm("Exit game?", "Close OpenTS? Save your mission before leaving.")) return 0;
 		} else if (selection == NSEL_OLD_MENU) {
 			menu.Message("Main Menu", "Install GMENU.MIX and its NEWMENU.INI artwork.");
 			return 0;
@@ -2361,12 +3191,50 @@ int PortMaster_Game_Options()
 			{5, "Delete Game", 195, 270, 250, present}, {6, "Abort Mission", 195, 316, 250}, {8, "About " OPENTS_PORT_NAME, 195, 354, 250}, {7, "Resume Mission", 195, 390, 250}};
 		if (!solo) choices.erase(std::remove_if(choices.begin(), choices.end(), [](Choice const & c) { return c.ID == 2 || c.ID == 5; }), choices.end());
 		if (networkMatch) choices.insert(choices.begin() + 1, {9, "Chat", 0, 0, 0});
+        if(Android_LAN_Co_Commanders()){
+            for(auto& choice:choices){
+                if(choice.ID==3)choice={10,"Co-Commanders",0,0,0};
+                if(choice.ID==4)choice={11,"Save battle",0,0,0,!Android_Shared_Skirmish() && Session.Players.Count()>=2};
+                if(choice.ID==6 && Android_Commander_Guest())choice={12,"Leave team",0,0,0};
+            }
+        }
 		for (size_t i = 0; i < choices.size(); ++i) {
 			choices[i].X = 232; choices[i].Y = 130 + int(i) * 28; choices[i].Width = 176;
 		}
 		int const result = menu.Show("Options", choices, {}, true);
 		if (result == 1) Controls(menu);
 		else if (result == 2) Briefing(menu);
+        else if(result==12 && Android_Commander_Guest()){
+            if(menu.Confirm("Leave team?","Rejoining a running battle is unavailable.")){
+                Queue_Exit();LogicalSurface=previous;return IDCANCEL;
+            }
+        }
+        else if(result==11 && Android_LAN_Co_Commanders()){
+            Android_Commander_Request(7);LogicalSurface=previous;return IDOK;
+        }
+        else if(result==10 && Android_LAN_Co_Commanders()){
+            int local=Session.Local_Network_Player_ID();
+            bool away=Android_Commander_Away(local);
+            std::vector<Choice> tools={{10,"Ping next tap",110,146,204,!away},{11,"Extend line",326,146,204,!away},
+                {12,away?"Return to command":"Step back and watch",110,185,420}};
+            int y=226;
+            for(int slot=0;slot<4;++slot){
+                auto name=Android_Commander_Name(slot);
+                if(name.empty())continue;
+                bool self=false;
+                for(int i=0;i<Session.Players.Count();++i)
+                    if(Session.Players[i]->Player.ID==local && Session.Players[i]->Name[0]=='1'+slot)self=true;
+                tools.push_back({20+slot,(self?"You - ":"Pass units to ")+name+"  "+Android_Commander_Stats(slot),110,y,420,!self && !away && CurrentObject.Count()>0});
+                y+=38;
+            }
+            tools.push_back({1,"Back",220,390,200});
+            int action=menu.Show("Co-Commanders",tools,{"Ping, then extend your route with another tap.","Unit orders / Production orders / Units passed","Stay connected while watching."});
+            if(!GameActive || !Android_LAN_Co_Commanders())return IDOK;
+            if(action>=10 && action<=23){
+                Android_Commander_Request(action>=20?action-20:action-6);
+                LogicalSurface=previous;return IDOK;
+            }
+        }
 		else if (result == 8) About(menu);
 		else if (result == 9) {
 			int const action = menu.Show("Match Chat", {{1, "Write Message", 110, 155, 420},
@@ -2409,5 +3277,12 @@ int PortMaster_Game_Options()
 			}
 		} else { LogicalSurface = previous; return IDOK; }
 	}
+}
+namespace touch_shortcuts {
+void Show_Tactical_Control_Help(){
+    bool network=Session.Type!=GAME_NORMAL&&Session.Type!=GAME_SKIRMISH&&!Session.Play;
+    Menu menu(network);auto* previous=LogicalSurface;
+    Tactical_Guide(menu);LogicalSurface=previous;Map.Flag_To_Redraw(GS_REDRAW_ALL);
+}
 }
 #endif

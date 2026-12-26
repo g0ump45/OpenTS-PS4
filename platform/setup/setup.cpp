@@ -48,7 +48,7 @@ std::vector<Item> browse(const std::string& directory,bool zip){
   if(e->d_type==DT_LNK)continue;
   bool isdir=e->d_type==DT_DIR;
   if(e->d_type==DT_UNKNOWN){DIR*t=opendir((directory+"/"+n).c_str());if(t){isdir=true;closedir(t);}else continue;}
-  if(isdir||(zip&&upper(n).size()>4&&upper(n).substr(n.size()-4)==".ZIP"))result.push_back({n,isdir});
+  if(isdir||(zip&&upper(n).size()>4&&(upper(n).substr(n.size()-4)==".ZIP"||upper(n).substr(n.size()-4)==".RAR")))result.push_back({n,isdir});
   if(result.size()>=10000){closedir(d);throw std::runtime_error("Too many folder entries");}
  }closedir(d);std::sort(result.begin(),result.end(),[](auto&a,auto&b){return a.directory!=b.directory?a.directory>b.directory:a.name<b.name;});return result;
 }
@@ -121,7 +121,18 @@ static void commit(const std::string& stage,const std::string& dest,const std::s
  }
  record(dest+"/.opents-game-language",language+"\n");if(unlink((dest+"/.opents-setup-pending").c_str()))throw std::runtime_error("Cannot complete setup; retry");
 }
+static void install_impl(const std::string&,const std::string&,Progress,bool,const std::string&);
 void import_data(const std::string& source,const std::string& dest,const std::string& lang,Progress p){
+ if(source.size()>4&&upper(source.substr(source.size()-4))==".RAR"){
+  struct stat info{};
+  if(!stat(source.c_str(),&info)&&S_ISREG(info.st_mode)){
+   if(lang!="es")throw std::runtime_error("Select Spanish for RAR");
+   for(auto& pack:packages)if(std::string(pack.language)=="es"){
+    if(size(source)!=pack.bytes||sha256(source,p)!=pack.hash)throw std::runtime_error("Invalid Spanish RAR");
+    install_impl(dest,lang,p,true,source);return;
+   }
+  }
+ }
  mkdir_checked(dest);auto pattern=dest+"/.opents-import-XXXXXX";std::vector<char>tmp(pattern.begin(),pattern.end());tmp.push_back(0);if(!mkdtemp(tmp.data()))throw std::runtime_error("Cannot create import storage");std::string stage=tmp.data();
  try{
   DIR*d=opendir(source.c_str());bool folder=d;if(d)closedir(d);std::vector<std::string> paths;
@@ -166,6 +177,7 @@ static void extract_archive(const std::string& path,const Package& pack,const st
  std::map<std::string,const Entry*>wanted;for(size_t i=0;i<pack.count;i++)wanted[upper(pack.entries[i].path)]=&pack.entries[i];std::set<std::string>seen;uint64_t total=0;
  Archive zip(path);archive_entry*e;while(zip.next(&e)){auto name=upper(normal(archive_entry_pathname(e)));auto it=wanted.find(name);if(it==wanted.end())continue;auto&w=*it->second;
   if(!seen.insert(name).second||archive_entry_size(e)!=int64_t(w.bytes)||archive_entry_symlink(e)||archive_entry_hardlink(e)||archive_entry_filetype(e)!=AE_IFREG)throw std::runtime_error("Language archive entry changed");
+  if(std::string(pack.language)=="de"&&std::string(w.name)=="GMENU.MIX")continue;
   copy([&](char*b,size_t n){return archive_read_data(zip.a,b,n);},stage+"/"+w.name,w.bytes,w.crc,w.crc!=0,p,total);
  }if(seen.size()!=wanted.size())throw std::runtime_error("Language archive is incomplete");
 }
@@ -177,14 +189,36 @@ static std::string spanish(Progress& p,const std::string& page){
  }throw std::runtime_error("Spanish download unavailable; retry later");
 }
 void install(const std::string& dest,const std::string& lang,Progress p,bool include_movies){
+ install_impl(dest,lang,p,include_movies,"");
+}
+static void install_impl(const std::string& dest,const std::string& lang,Progress p,bool include_movies,const std::string& local){
+
  if(lang!="en"&&lang!="es"&&lang!="de"&&lang!="fr")throw std::runtime_error("Unsupported language");mkdir_checked(dest);
  auto work=dest+"/.opents-downloads-"+lang,stage=work+"/stage";mkdir_checked(work);mkdir_checked(stage);
  for(auto&pack:packages){bool use=lang==pack.language||((lang=="es"||lang=="de")&&std::string(pack.language)=="en"&& &pack<packages+3);if(lang=="en"&&!include_movies&& &pack>=packages+3)use=false;if(!use)continue;
-  auto marker=work+"/"+pack.hash+".complete";bool done=exists(marker);if(done){for(size_t i=0;i<pack.count;i++)if(!exists(stage+"/"+pack.entries[i].name)||size(stage+"/"+pack.entries[i].name)!=pack.entries[i].bytes){done=false;break;}}if(done)continue;
-  auto path=work+"/"+pack.name+".part";auto url=std::string(pack.url);if(std::string(pack.language)=="es"&&(!exists(path)||size(path)!=pack.bytes))url=spanish(p,url);
-  download(url,path,pack.bytes,p);if(size(path)!=pack.bytes||sha256(path,p)!=pack.hash){unlink(path.c_str());throw std::runtime_error("Download checksum failed; retry downloads");}
+  auto marker=work+"/"+pack.hash+".complete";bool done=exists(marker)&&std::string(pack.language)!="de";if(done){for(size_t i=0;i<pack.count;i++)if(!exists(stage+"/"+pack.entries[i].name)||size(stage+"/"+pack.entries[i].name)!=pack.entries[i].bytes){done=false;break;}}if(done)continue;
+  auto path=work+"/"+pack.name+".part";bool es=std::string(pack.language)=="es";
+  if(es&&!local.empty())path=local;
+  else for(int attempt=0;attempt<3;attempt++){
+   try{
+    if(!exists(path)||size(path)!=pack.bytes)download(es?spanish(p,pack.url):std::string(pack.url),path,pack.bytes,p);
+    break;
+   }catch(const std::runtime_error& error){
+    std::string m=error.what();
+    if(m.find("Cancelled")!=std::string::npos)throw;
+    bool transient=false;
+    for(auto prefix:{"Download interrupted","Incomplete download","Connection timed out","Network communication failed","Download server address lookup failed","Download server returned HTTP 5","Download server returned HTTP 408","Download server returned HTTP 429"})
+     if(m.find(prefix)!=std::string::npos)transient=true;
+    if(!transient||attempt==2){
+     if(es)throw std::runtime_error("Usa Elegir ZIP/RAR con traduccion_ts-client.rar en USB. "+m);
+     throw;
+    }
+    for(int i=0;i<10*(attempt+1);i++){checkpoint(p,"Retrying download...");usleep(100000);}
+   }
+  }
+  if(size(path)!=pack.bytes||sha256(path,p)!=pack.hash){if(path!=local)unlink(path.c_str());throw std::runtime_error("Download checksum failed; retry downloads");}
   if(pack.packed)extract_raw(path,pack,stage,p);else extract_archive(path,pack,stage,p);
-  record(marker,"Verified and extracted\n");unlink(path.c_str());
+  record(marker,"Verified and extracted\n");if(path!=local)unlink(path.c_str());
  }
  commit(stage,dest,lang,p,true,lang=="en"&&!include_movies);
  for(auto&pack:packages)unlink((work+"/"+pack.hash+".complete").c_str());rmdir(stage.c_str());rmdir(work.c_str());

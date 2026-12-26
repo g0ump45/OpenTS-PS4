@@ -6,6 +6,7 @@
 
 #include "always.h"
 #include "port_branding.h"
+#include "battlefield_preview.h"
 
 #include "_alpha.h"
 #include "_deploymentconfig.h"
@@ -208,6 +209,9 @@ int main(int argc, char *argv[])
 
 		RegisterClasses();
 		AudioEngine.Init();
+        extern void Android_Init_Language();
+        Android_Init_Language();
+        field2::persist(User_File_Write_Name("FIELD.cfg"),false);
 		int const game_status = Main_Game(argc, argv);
 		AudioEngine.End();
 

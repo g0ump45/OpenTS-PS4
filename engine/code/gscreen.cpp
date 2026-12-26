@@ -80,6 +80,8 @@
 
 #include <algorithm>
 
+#include "tactical_draw.inc"
+
 void Multiplayer_Debug_Print(void);
 
 GadgetClass * GScreenClass::Buttons = NULL;
@@ -625,6 +627,7 @@ void Update_Visible_Surface(Surface *surface, Rect *rect)
             Simple_Text_Print("Chat", *VisibleSurface, button, Point2D(32, 2), scheme, TBLACK, TPF_BUTTON, PURPLE);
     }
 #endif
+	Draw_Tactical_Controls(surface == CompositeSurface);
 	Heal_Dialog_Controls();
 #ifdef __ANDROID__
 	DSurface * visible = static_cast<DSurface *>(VisibleSurface);

@@ -81,10 +81,9 @@ bool AndroidLanProbe::Open(bool host, uint32_t nonce, bool discovery)
 	LastLobby = 0; Revision = host ? 1 : 0; Sequence = RemoteSequence = AcknowledgedSequence = 0;
 	Guests.clear(); HostRoster.clear(); Slot = 0; Capacity = MAX_SEATS;
 	ChatHistory.clear(); ChatSequence = ReceivedChat = 0; LastChat = 0; ChatMuted = false;
-	RemoteCamera = {};
-	RemoteDrag = {};
+	RemoteCameras = {};
 	CameraSent = CameraReceived = 0;
-	CameraSequence = RemoteCameraSequence = 0;
+	CameraSequence = 0;
 	PresenceSent = PresenceReceived = PresenceStarted = 0;
 	PresenceSequence = RemotePresenceSequence = 0;
 	LastForegroundSent = RemoteForeground = true;
@@ -193,25 +192,50 @@ bool AndroidLanProbe::Send_Chat(std::string const & text)
 void AndroidLanProbe::Send_Camera(Camera const & camera, DragBox const & drag)
 {
 	if (!Launch_Ready() || !Is_Co_Commanders() || (CameraSent && Now - CameraSent < 50)) return;
-	if (Hosting && Guests.size() != 1) return;
-	unsigned char bytes[48] = {'O','T','L','P',PROTOCOL,9};
-	Write32(bytes + 8, Hosting ? Guests.front().Nonce : Nonce);
+	unsigned char bytes[49] = {'O','T','L','P',PROTOCOL,9};
+	bytes[48] = static_cast<unsigned char>(Slot);
 	Write32(bytes + 12, ++CameraSequence);
 	for (size_t i = 0; i < camera.size(); ++i) Write32(bytes + 16 + 4 * i, camera[i]);
 	for (size_t i = 0; i < drag.size(); ++i) {
 		int const coordinate = std::clamp(drag[i], -DRAG_COORD_LIMIT, DRAG_COORD_LIMIT);
 		Write32(bytes + 32 + 4 * i, coordinate + DRAG_COORD_LIMIT);
 	}
-	Socket->Send_To(bytes, sizeof(bytes), Hosting ? Guests.front().SeatInfo.Address : Peer);
+	if (Hosting) {
+		for (auto const & guest : Guests) {
+			Write32(bytes + 8, guest.Nonce);
+			Socket->Send_To(bytes, sizeof(bytes), guest.SeatInfo.Address);
+		}
+	} else {
+		Write32(bytes + 8, Nonce);
+		Socket->Send_To(bytes, sizeof(bytes), Peer);
+	}
 	CameraSent = Now;
 }
 
-bool AndroidLanProbe::Peer_Camera(Camera & camera, DragBox * drag) const
+bool AndroidLanProbe::Peer_Camera(size_t slot, Camera & camera, DragBox * drag) const
 {
-	if (!CameraReceived || Now - CameraReceived > 2000) return false;
-	camera = RemoteCamera;
-	if (drag != nullptr) *drag = RemoteDrag;
+	if (slot >= RemoteCameras.size()) return false;
+	auto const & state = RemoteCameras[slot];
+	if (!state.Received || Now - state.Received > 2000) return false;
+	camera = state.View;
+	if (drag) *drag = state.Drag;
 	return true;
+}
+
+bool AndroidLanProbe::Leave_Commander(size_t slot)
+{
+    if(!Launch_Ready() || !Is_Co_Commanders() || !slot || slot==Slot || slot>=MAX_COMMANDERS)return false;
+    if(Hosting){
+        auto member=std::find_if(Guests.begin(),Guests.end(),[&](auto const& g){return g.SeatInfo.Slot==slot;});
+        if(member==Guests.end())return false;
+        Guests.erase(member);
+    }else{
+        auto member=std::find_if(HostRoster.begin(),HostRoster.end(),[&](auto const& p){return p.Slot==slot;});
+        if(member==HostRoster.end())return false;
+        HostRoster.erase(member);
+    }
+    RemoteCameras[slot]={};
+    return true;
 }
 
 void AndroidLanProbe::Send_Commander_Presence(bool foreground)
@@ -323,10 +347,16 @@ void AndroidLanProbe::Tick(uint64_t now)
 			continue;
 		}
 		if (bytes[5] == 9) {
-			if (!Launch_Ready() || !Is_Co_Commanders() || result.Length != 48) continue;
+			if (!Launch_Ready() || !Is_Co_Commanders() || result.Length != 49) continue;
 			if (Hosting ? guest == Guests.end() : nonce != Nonce || !Same(Peer, from)) continue;
 			uint32_t const sequence = Read32(bytes + 12);
-			if (sequence <= RemoteCameraSequence) continue;
+			size_t const origin = bytes[48];
+			if (origin >= RemoteCameras.size() || origin == Slot) continue;
+			if (Hosting && origin != guest->SeatInfo.Slot) continue;
+			if (!Hosting && origin != 0 && std::none_of(HostRoster.begin(), HostRoster.end(),
+				[&](Seat const & seat) { return seat.Slot == origin; })) continue;
+			auto & state = RemoteCameras[origin];
+			if (sequence <= state.Sequence) continue;
 			Camera camera{};
 			for (size_t i = 0; i < camera.size(); ++i) camera[i] = Read32(bytes + 16 + 4 * i);
 			if (camera[0] > 131072 || camera[1] > 131072 || camera[2] == 0 || camera[3] == 0
@@ -336,20 +366,24 @@ void AndroidLanProbe::Tick(uint64_t now)
 				uint32_t const coordinate = Read32(bytes + 32 + 4 * i);
 				if (coordinate <= 2 * DRAG_COORD_LIMIT) drag[i] = int(coordinate) - DRAG_COORD_LIMIT;
 			}
-			RemoteCamera = camera;
-			RemoteDrag = drag;
-			RemoteCameraSequence = sequence;
+			state = {camera, drag, now, sequence};
 			CameraReceived = now;
-			if (Hosting) guest->Seen = now;
-			else LastPeer = now;
+			if (Hosting) {
+				guest->Seen = now;
+				for (auto const & recipient : Guests) {
+					if (&recipient == &*guest) continue;
+					Write32(bytes + 8, recipient.Nonce);
+					Socket->Send_To(bytes, result.Length, recipient.SeatInfo.Address);
+				}
+			} else LastPeer = now;
 			continue;
 		}
 		if (result.Length != 12) continue;
 		if (Hosting) {
-			if (bytes[5] == 1 && !Starting() && Guests.size() + 1 < MAX_SEATS) Send(2, nonce, from);
+			if (bytes[5] == 1 && !Starting() && Guests.size() + 1 < (Is_Co_Commanders() ? MAX_COMMANDERS : MAX_SEATS)) Send(2, nonce, from);
 			if (bytes[5] != 3) continue;
 			if (guest != Guests.end()) { Send(4, nonce, from); continue; }
-			if (Starting() || !ContinuationMaps.empty() || Guests.size() + 1 >= MAX_SEATS) continue;
+			if (Starting() || !ContinuationMaps.empty() || Guests.size() + 1 >= (Is_Co_Commanders() ? MAX_COMMANDERS : MAX_SEATS)) continue;
 			// Gameplay uses a fixed port, so each peer must have a distinct IPv4 address.
 			if (std::any_of(Guests.begin(), Guests.end(), [&](Guest const & member) {
 				return member.SeatInfo.Address.Get_IP() == from.Get_IP();
@@ -430,7 +464,6 @@ bool AndroidLanProbe::Set_Player(std::string const & name, std::string const & s
 AndroidLanProbe::CampaignMission const * AndroidLanProbe::Campaign_Mission(std::string const & map)
 {
 	for (auto const & mission : CampaignMissions) {
-        if (PROTOCOL == 12 && std::string(mission.Id) != CO_COMMANDERS_MAP && std::string(mission.Id) != CO_COMMANDERS_NOD_MAP) continue;
 		if (map == mission.Id) return &mission;
 	}
 	return nullptr;
@@ -458,7 +491,7 @@ bool AndroidLanProbe::Begin_Campaign_Continuation(std::string const & map, uint3
 	std::vector<std::string> allowed)
 {
 	auto const * current = Campaign_Mission(Map);
-	if (PROTOCOL == 12 || !Launch_Ready() || !current) return false;
+	if (!Launch_Ready() || !current) return false;
 	if (allowed.empty()) allowed.push_back(map);
 	for (auto const & candidate : allowed) {
 		auto const * mission = Campaign_Mission(candidate);
@@ -472,8 +505,11 @@ bool AndroidLanProbe::Begin_Campaign_Continuation(std::string const & map, uint3
 	ContinuationMaps = std::move(allowed);
 	PresenceReceived = PresenceSent = PresenceStarted = 0;
 	CameraReceived = CameraSent = 0;
-	RemoteCamera = {};
-	RemoteDrag = {};
+	for (auto & camera : RemoteCameras) {
+		camera.View = {};
+		camera.Drag = {};
+		camera.Received = 0;
+	}
 	RemoteForeground = true;
 	LastPeer = Now;
 	for (auto & guest : Guests) {
@@ -483,7 +519,7 @@ bool AndroidLanProbe::Begin_Campaign_Continuation(std::string const & map, uint3
 	}
 	Invalidate();
 	Local.Available = false;
-	return !Hosting || Set_Map(map, seed, 2);
+	return !Hosting || Set_Map(map, seed, MAX_COMMANDERS);
 }
 
 
@@ -491,11 +527,14 @@ bool AndroidLanProbe::Set_Map(std::string const & map, uint32_t seed, size_t cap
 {
 	if (Starting()) return false;
 	if (Campaign_Scenario(map)) {
-		if (Roster().size() > 2 || Local.Team == SPECTATOR || Playing_Count() != Roster().size()) return false;
-		capacity = 2;
+		if (Roster().size() > MAX_COMMANDERS || Local.Team == SPECTATOR || Playing_Count() != Roster().size()) return false;
+		capacity = MAX_COMMANDERS;
 	}
 	if (!Hosting || capacity < 2 || capacity > MAX_SEATS || capacity < Playing_Count() || !Valid_Text(map, 64)) return false;
-	if (Map != map || Seed != seed) {
+	if (Map != map || Seed != seed || Capacity != capacity) {
+        Ruleset.Flags &= ~MatchRules::ResumeBattle;
+        if (Ruleset.Assigned() && !Ruleset.Shared_AI() && !Campaign_Scenario(map)) Ruleset={};
+        if ((Ruleset.Shared_AI() && Campaign_Scenario(map))) { Ruleset={}; Credits=10000; }
 		if (Map != map) {
 			Local.Spawn = -1;
 			for (auto & guest : Guests) guest.SeatInfo.Info.Spawn = -1;
@@ -520,14 +559,15 @@ bool AndroidLanProbe::Set_Credits(uint32_t credits)
 
 bool AndroidLanProbe::MatchRules::Valid() const
 {
-	constexpr uint32_t supportedFlags = (NoBuildingPastMiddle << 1) - 1;
+    constexpr uint32_t supportedFlags = ((NoBuildingPastMiddle << 1) - 1) | CoopSkirmish | ResumeBattle | Responsibilities;
+    if (Shared_AI() && (Resuming() || !(Flags & Bases))) return false;
 	return !(Flags & ~supportedFlags) && Units <= 9 && ((Flags & Bases) || Units >= 1) && Speed <= 6 && Tech >= 1 && Tech <= 10
-		&& (TruceMinutes == 0 || TruceMinutes == 3 || TruceMinutes == 5 || TruceMinutes == 10 || TruceMinutes == 15);
+		&& (Assigned() || TruceMinutes == 0 || TruceMinutes == 3 || TruceMinutes == 5 || TruceMinutes == 10 || TruceMinutes == 15);
 }
 
 bool AndroidLanProbe::Set_Rules(MatchRules const & rules)
 {
-	if (!Hosting || Starting() || !rules.Valid()) return false;
+	if (!Hosting || Starting() || !rules.Valid() || ((rules.Resuming() || rules.Assigned()) && !rules.Shared_AI() && !Campaign_Scenario(Map))) return false;
 	if (!(Ruleset == rules)) {
 		Ruleset = rules;
 		Invalidate();
@@ -632,7 +672,8 @@ size_t AndroidLanProbe::Playing_Count() const
 bool AndroidLanProbe::Valid_Player_Count() const
 {
 	size_t const players = Playing_Count();
-	if (Is_Co_Commanders()) return Capacity == 2 && players == 2 && Roster().size() == 2;
+    if (Ruleset.Shared_AI() && (Campaign_Scenario(Map) || Capacity!=MAX_COMMANDERS)) return false;
+    if (Is_Co_Commanders()) return players >= 2 && players <= MAX_COMMANDERS && players == Roster().size();
 	return players >= 2 && players <= Capacity;
 }
 
@@ -750,7 +791,8 @@ void AndroidLanProbe::Receive_Lobby(unsigned char const * bytes, Guest * guest)
 		|| !Read_Text(bytes + 78, 64, map) || !Read_Profile(bytes + 176, player.Profile)) return;
 	MatchRules const rules{Read32(bytes + RULES_OFFSET), bytes[RULES_OFFSET + 4], bytes[RULES_OFFSET + 5],
 		bytes[RULES_OFFSET + 6], bytes[RULES_OFFSET + 7]};
-	if (!rules.Valid() || bytes[RULES_OFFSET - 1] > MAX_SEATS) return;
+	if ((rules.Resuming() || rules.Assigned()) && !rules.Shared_AI() && !Campaign_Scenario(map))return;
+    if (!rules.Valid() || bytes[RULES_OFFSET - 1] > MAX_SEATS) return;
 	if (!ContinuationMaps.empty() && std::find(ContinuationMaps.begin(), ContinuationMaps.end(), map) == ContinuationMaps.end()) return;
 	player.Spawn = player.Team == SPECTATOR ? -1 : int(bytes[RULES_OFFSET - 1]) - 1;
 	uint32_t const revision = Read32(bytes + 12), sequence = Read32(bytes + 16);

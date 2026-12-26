@@ -443,14 +443,14 @@ co_commanders::OrderRouting CommanderOrders;
 bool SessionClass::Uses_Campaign_Rules() const
 {
 #if defined(__ANDROID__) || defined(OPENTS_PORTMASTER)
-	if (Android_LAN_Co_Commanders()) return true;
+	if (Android_LAN_Co_Commanders() && !Android_Shared_Skirmish()) return true;
 #endif
 	return Type == GAME_NORMAL;
 }
 
-bool SessionClass::Configure_Co_Commanders(int first, int second, int local, int house)
+bool SessionClass::Configure_Co_Commanders(std::vector<int> const & seats, int local, int house)
 {
-	return CommanderOrders.Configure(first, second, local, house, Houses.Count());
+	return CommanderOrders.Configure(seats, local, house, Houses.Count());
 }
 
 void SessionClass::Reset_Co_Commanders(void)

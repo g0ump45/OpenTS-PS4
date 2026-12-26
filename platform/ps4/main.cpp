@@ -39,6 +39,7 @@ extern "C" int ot_boot_main(int,char **);
 #ifndef OPENTS_PS4_HOST_TEST
 extern "C" void ot_missing_data_screen(const char *logpath);
 #endif
+#include "battlefield_preview.h"
 void Android_Init_Language();
 void Reset_Surfaces();
 bool WindowedMode=false;
@@ -81,7 +82,7 @@ int main(int argc,char **argv) {
 #ifndef OPENTS_PS4_HOST_TEST
     ot_ps4_clock_diagnostics();
 #endif
-    fprintf(stderr,"PS4_ENGINE_START 0.5.8 first-frame startup without historical exports, PS4 branding; Android unchanged\n");
+    fprintf(stderr,"PS4_ENGINE_START 0.5.9-controls-20261212-r2 revised panel, button-only information, no startup guide; protocol 13 retained\n");
     ot_log_stage("DATA_DETECTION");
     const char *data=nullptr;
 #ifdef OPENTS_PS4_HOST_TEST
@@ -132,6 +133,7 @@ int main(int argc,char **argv) {
         fprintf(stderr,"PS4_AUDIO_ENGINE_INIT available=%d\n",AudioEngine.Init());
         fprintf(stderr,"PS4_ENGINE_MAIN_GAME\n");
         ot_log_stage("MAIN_GAME");
+        field2::persist(User_File_Write_Name("FIELD.cfg"),false);
         int status=Main_Game(3,engineargs);
         AudioEngine.End();Map.Shutdown();Reset_Surfaces();Keyboard=nullptr;MouseCursor=nullptr;
         result=status==0?EXIT_SUCCESS:EXIT_FAILURE;

@@ -512,27 +512,26 @@ void WalkLocomotionClass::Movement_AI(bool first_pass)
 		int speed = LinkedTo->Current_Speed();
 		LinkedTo->IsToPathAroundBlockage = false;
 
-		DirType face = ::Direction(LinkedTo->Center_Coord(), HeadToCoord);
-		Do_Turn(face);
-
+		auto const center = LinkedTo->Center_Coord();
+		auto const from = LinkedTo->Get_Coord();
 		Cell old_cell = LinkedTo->Get_Cell();
-#ifdef OPENTS_PS4
 		Coord new_coord;
+#ifdef OPENTS_PS4
 		if (Android_LAN_Active()) {
-			// Android 1.4.4's ARM64 walking code retains the full converted
-			// heading for movement, before the displayed 16-bit facing wraps.
-			auto from = LinkedTo->Get_Coord();
-			auto center = LinkedTo->Center_Coord();
-			double radians = ps4_android::Walking_Radians(std::atan2(
-				double(center.Y) - double(HeadToCoord.Y), double(HeadToCoord.X) - double(center.X)));
-			new_coord = Coord(from.X + std::cos(radians) * speed,
-				from.Y - std::sin(radians) * speed, from.Z);
-		} else {
-			new_coord = Move_Coord(LinkedTo->Get_Coord(), face, speed);
-		}
-#else
-		Coord new_coord = Move_Coord(LinkedTo->Get_Coord(), face, speed);
+			constexpr double step = (360.0 / 65534.0) * 0.01745329251994329576923690768489f;
+			double const direction = std::atan2(double(center.Y) - double(HeadToCoord.Y),
+				double(HeadToCoord.X) - double(center.X));
+			int const heading = static_cast<int>((direction - 3.14159265358979323846 / 2.0) / -step);
+			Do_Turn(DirType(heading));
+			double const radians = (heading - 16383) * -step;
+			new_coord = Coord(from.X + std::cos(radians) * speed, from.Y - std::sin(radians) * speed, from.Z);
+		} else
 #endif
+		{
+			DirType const face = ::Direction(center, HeadToCoord);
+			Do_Turn(face);
+			new_coord = Move_Coord(from, face, speed);
+		}
 		Cell new_cell = new_coord.As_Cell();
 
 		if (old_cell != new_cell) {

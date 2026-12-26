@@ -483,7 +483,7 @@ bool Queue_Options(void)
  *=========================================================================*/
 bool Queue_Exit(void)
 {
-	OutList.push_back(EventClass(PlayerPtr->HeapID, EventClass::EXIT));
+	OutList.push_back(EventClass(Session.Local_Network_Player_ID(), EventClass::EXIT));
 	return(true);
 
 }		/* end of Queue_Exit */
@@ -3465,7 +3465,10 @@ static int Execute_DoList(int max_houses, HousesType base_house,
 				continue;
 			}
 
-			DebugString("Player %s (house %d) has gone out of sync on frame %d\n",
+			DebugString("SYNC_MISMATCH detected=%d compared=%d peer=%d local=%08x remote=%08x\n",
+                Frame, DoList[j].Frame - DoList[j].Data.FrameInfo.Delay, DoList[j].ID,
+                CRC[index], DoList[j].Data.FrameInfo.CRC);
+            DebugString("Player %s (house %d) has gone out of sync on frame %d\n",
 				hptr->IniName.c_str(), DoList[j].ID, Frame);
 #ifdef OPENTS_PS4
             DebugString("PS4_DESYNC frame=%d checked_frame=%d peer_house=%d local_crc=%08x peer_crc=%08x protocol=%u\n",
@@ -3966,10 +3969,8 @@ static void Compute_Game_CRC(void)
 	BuildingClass *bldgp;
 	ObjectClass *objp;
 
-#ifdef OPENTS_PS4
- unsigned stage[5]{};
-#endif
 	GameCRC = 0;
+    unsigned stages[5]{};
 	//------------------------------------------------------------------------
 	// Infantry
 	//------------------------------------------------------------------------
@@ -3978,35 +3979,29 @@ static void Compute_Game_CRC(void)
 		Add_CRC (&GameCRC, (int)infp->PositionCoord.As_Int() + (int)infp->PrimaryFacing.Current().As_Dir256());
 	}
 
-#ifdef OPENTS_PS4
- stage[0] = GameCRC;
-#endif
 	//------------------------------------------------------------------------
 	// Units
 	//------------------------------------------------------------------------
+	stages[0] = GameCRC;
 	for (i = 0; i < Units.Count(); i++) {
 		unitp = (UnitClass *)Units[i];
 		Add_CRC (&GameCRC, (int)unitp->PositionCoord.As_Int() + (int)unitp->PrimaryFacing.Current().As_Dir256() +
 			(int)unitp->SecondaryFacing.Current().As_Dir256());
 	}
 
-#ifdef OPENTS_PS4
- stage[1] = GameCRC;
-#endif
 	//------------------------------------------------------------------------
 	// Buildings
 	//------------------------------------------------------------------------
+	stages[1] = GameCRC;
 	for (i = 0; i < Buildings.Count(); i++) {
 		bldgp = (BuildingClass *)Buildings[i];
 		Add_CRC (&GameCRC, (int)bldgp->PositionCoord.As_Int() + (int)bldgp->PrimaryFacing.Current().As_Dir256());
 	}
 
-#ifdef OPENTS_PS4
- stage[2] = GameCRC;
-#endif
 	//------------------------------------------------------------------------
 	// Map Layers
 	//------------------------------------------------------------------------
+	stages[2] = GameCRC;
 	for (i = 0; i < LAYER_COUNT; i++) {
 		for (j = 0; j < Map.Layer[i].Count(); j++) {
 			objp = Map.Layer[i][j];
@@ -4017,12 +4012,10 @@ static void Compute_Game_CRC(void)
 		}
 	}
 
-#ifdef OPENTS_PS4
- stage[3] = GameCRC;
-#endif
 	//------------------------------------------------------------------------
 	// Logic Layers
 	//------------------------------------------------------------------------
+	stages[3] = GameCRC;
 	for (i = 0; i < Logic.Count(); i++) {
 		objp = Logic[i];
 		if (objp->RTTI == RTTI_ANIM && objp->Fetch_ID() == -2) {
@@ -4031,24 +4024,18 @@ static void Compute_Game_CRC(void)
 		Add_CRC (&GameCRC, (int)objp->PositionCoord.As_Int() + (int)objp->RTTI);
 	}
 
-#ifdef OPENTS_PS4
- stage[4] = GameCRC;
-#endif
 	//------------------------------------------------------------------------
 	//	A random #
 	//------------------------------------------------------------------------
+	stages[4] = GameCRC;
 	Add_CRC(&GameCRC, Scen->RandomNumber);
-	if ((Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) && (Frame < 16 || Frame % 32 == 0)) {
-		DebugString("NET_STATE frame=%d crc=%08x infantry=%d units=%d buildings=%d logic=%d rng=%d/%d\n",
-			Frame, GameCRC, Infantry.Count(), Units.Count(), Buildings.Count(), Logic.Count(),
-			Scen->RandomNumber.Index_1(), Scen->RandomNumber.Index_2());
-	}
 
 
-#ifdef OPENTS_PS4
- if((Session.Type==GAME_IPX||Session.Type==GAME_INTERNET)&&Frame>=880&&Frame<=920)
-  DebugString("PS4_SYNC_STAGES frame=%d infantry=%08x units=%08x buildings=%08x layers=%08x logic=%08x final=%08x rng=%d/%d\n",Frame,stage[0],stage[1],stage[2],stage[3],stage[4],GameCRC,Scen->RandomNumber.Index_1(),Scen->RandomNumber.Index_2());
-#endif
+    if ((Session.Type == GAME_IPX || Session.Type == GAME_INTERNET) && (Frame < 8 || Frame % 64 == 0)) {
+        DebugString("SYNC_STAGES frame=%d infantry=%08x units=%08x buildings=%08x layers=%08x logic=%08x final=%08x rng=%d/%d\n",
+            Frame, stages[0], stages[1], stages[2], stages[3], stages[4], GameCRC,
+            Scen->RandomNumber.Index_1(), Scen->RandomNumber.Index_2());
+    }
 }	/* end of Compute_Game_CRC */
 
 

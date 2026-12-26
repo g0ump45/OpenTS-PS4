@@ -1138,7 +1138,7 @@ Rect ObjectClass::Get_Visual_Rect(void) const
 		shape_rect.Width,
 		shape_rect.Height);
 
-	if (TacticalRect.Is_Overlapping(visual_rect + TacticalRect.TopLeft)) {
+	if (TacticalRect.Is_Overlapping(visual_rect + TacticalRect.Top_Left())) {
 		return(visual_rect);
 	}
 

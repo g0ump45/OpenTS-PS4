@@ -696,7 +696,7 @@ bool BuildingClass::Render(Rect & rect, bool forced, bool extras_only) const
 		IsToDisplay = false;
 		rect = Intersect(rect, TacticalRect);
 
-		if (rect.Is_Overlapping(((BuildingClass *)this)->Get_Render_Rect() + TacticalRect.TopLeft)) {
+		if (rect.Is_Overlapping(((BuildingClass *)this)->Get_Render_Rect() + TacticalRect.Top_Left())) {
 			Point2D point;
 			TacticalMap->Coord_To_Pixel(Render_Coord(), point);
 			if (rect.X > TacticalRect.X) {
@@ -3636,7 +3636,7 @@ void BuildingClass::Grand_Opening(bool captured)
 #endif
 		if (Class->FreeUnit != NULL && !ScenarioInit && !captured && !Debug_Map && (!House->Is_Human_Player() || PurchasePrice == 0 || PurchasePrice >
 #ifdef OPENTS_PS4
-            ps4_android::Free_Unit_Threshold(Android_LAN_Active(), unsigned(AndroidLanProbe::PROTOCOL), Class->Raw_Cost(), House->CostBias)
+            (Android_LAN_Active() ? Class->Raw_Cost() : static_cast<int>(Class->Raw_Cost() * House->CostBias))
 #else
             int(Class->Raw_Cost() * House->CostBias)
 #endif
@@ -9922,7 +9922,7 @@ void BuildingClass::Draw_Radial_Indicator(void) const
 
 				Point2D center;
 				TacticalMap->Coord_To_Pixel(Center_Coord(), center);
-				center += TacticalRect.TopLeft;
+				center += TacticalRect.Top_Left();
 
 				Point2D top_left;
 				top_left.X = center.X - radius;
@@ -9970,7 +9970,7 @@ void BuildingClass::Draw_Radial_Indicator(void) const
 							}
 						}
 
-						LogicalSurface->Draw_Depth_Antialiased_Line(TacticalRect, center - TacticalRect.TopLeft, end - TacticalRect.TopLeft, Class->RadialColor, -500, -500, 0, 0, 1, 0, _transparencies[i]);
+						LogicalSurface->Draw_Depth_Antialiased_Line(TacticalRect, center - TacticalRect.Top_Left(), end - TacticalRect.Top_Left(), Class->RadialColor, -500, -500, 0, 0, 1, 0, _transparencies[i]);
 					}
 				}
 			}
@@ -10034,7 +10034,10 @@ bool BuildingClass::Is_Radar_Visible(DetectedType & detected) const
 
 		int height = Class->Height() * CELL_LEPTON_H - CELL_LEPTON;
 		int width = Class->Width() * CELL_LEPTON_W - CELL_LEPTON;
-		bool shrouded = Map.Is_Shrouded(PositionCoord) && Map.Is_Shrouded(PositionCoord + Coord(width, height)) && MainWindow;
+		bool shrouded = Map.Is_Shrouded(PositionCoord) && Map.Is_Shrouded(PositionCoord + Coord(width, height));
+#if !defined(__ANDROID__) && !defined(OPENTS_PORTMASTER)
+		shrouded = shrouded && MainWindow;
+#endif
 
 		if (Cloak != CLOAKED && TranslucencyLevel != 15 && !IsFogged && !shrouded) {
 			return(true);
